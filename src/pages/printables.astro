@@ -232,45 +232,47 @@ const pack = 'getting-to-know-islam-postcards.zip';
             <li id={card.id}>
               <h3>{card.question}</h3>
               <p>{card.answer}</p>
-              <button
-                type="button"
-                class="postcard-flip"
-                aria-pressed="false"
-                aria-label={`Show the back: ${card.question}`}
-              >
-                <span class="postcard-inner">
-                  <img
-                    src={card.thumb}
-                    width="296"
-                    height="440"
-                    loading="lazy"
-                    alt=""
-                  />
-                  <img
-                    src={card.back}
-                    width="296"
-                    height="440"
-                    loading="lazy"
-                    alt=""
-                    class="postcard-back"
-                  />
-                </span>
-                <span class="postcard-hint" aria-hidden="true">
-                  <IconRotate360 />
-                </span>
-              </button>
-              <button
-                type="button"
-                class="postcard-enlarge"
-                data-viewer-src={card.thumb}
-                data-viewer-alt={`Front: ${card.question}`}
-                data-viewer-back={card.back}
-                data-viewer-back-alt={`Back: ${card.question}`}
-                aria-haspopup="dialog"
-                aria-label={`View both sides full screen: ${card.question}`}
-              >
-                <IconMaximize aria-hidden="true" />
-              </button>
+              <div class="postcard-image">
+                <button
+                  type="button"
+                  class="postcard-flip"
+                  aria-pressed="false"
+                  aria-label={`Show the back: ${card.question}`}
+                >
+                  <span class="postcard-inner">
+                    <img
+                      src={card.thumb}
+                      width="296"
+                      height="440"
+                      loading="lazy"
+                      alt=""
+                    />
+                    <img
+                      src={card.back}
+                      width="296"
+                      height="440"
+                      loading="lazy"
+                      alt=""
+                      class="postcard-back"
+                    />
+                  </span>
+                  <span class="postcard-hint" aria-hidden="true">
+                    <IconRotate360 />
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="postcard-enlarge"
+                  data-viewer-src={card.thumb}
+                  data-viewer-alt={`Front: ${card.question}`}
+                  data-viewer-back={card.back}
+                  data-viewer-back-alt={`Back: ${card.question}`}
+                  aria-haspopup="dialog"
+                  aria-label={`View both sides full screen: ${card.question}`}
+                >
+                  <IconMaximize aria-hidden="true" />
+                </button>
+              </div>
               <a
                 href={card.pdf}
                 download
@@ -333,8 +335,11 @@ const pack = 'getting-to-know-islam-postcards.zip';
   .postcard-list .control {
     width: 100%;
   }
-  .postcard-list li {
+  .postcard-image {
     position: relative;
+    width: min(100%, 9rem);
+    align-self: center;
+    margin-block-start: auto;
   }
   /* Mirrors the flip hint in the opposite corner. */
   .postcard-enlarge {
@@ -365,9 +370,7 @@ const pack = 'getting-to-know-islam-postcards.zip';
   .postcard-flip {
     position: relative;
     display: block;
-    width: min(100%, 9rem);
-    align-self: center;
-    margin-block-start: auto;
+    width: 100%;
     padding: 0;
     border: 0;
     background: none;
