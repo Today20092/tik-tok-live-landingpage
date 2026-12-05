@@ -107,3 +107,7 @@ Use a single-context layout. Before exploring domain concepts or proposing archi
 ## Git workflow
 
 For branches, worktrees, pull requests or merging, read [the Git workflow](docs/branch-workflow.md).
+
+## Shared video and graphics
+
+Reusable video, animation and graphics work lives in the HyperFrames workspace (on the main PC: `C:\Users\User\Documents\hyperframes`, added to this T3 project as an extra folder). Before you use or change anything there, read its `AGENTS.md`, and check `shared/brand`, `shared/compositions` and `shared/assets` before you make new material. Copy the files this project needs; leave the originals in HyperFrames.
