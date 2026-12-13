@@ -176,7 +176,7 @@
     gap: var(--space-4);
   }
   &::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--dialog-backdrop);
     backdrop-filter: blur(4px);
     overflow: hidden;
     overscroll-behavior: contain;

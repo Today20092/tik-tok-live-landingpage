@@ -23,6 +23,7 @@ import { IconSun, IconMoon } from '@tabler/icons-react';
     // Browser chrome follows the page background (light: primary, dark: ink).
     document
       .querySelector('meta[name="theme-color"]')
+      // raw-color-ok: the same two meta values as HubPage.astro.
       ?.setAttribute('content', dark ? '#11191b' : '#335966');
     control?.setAttribute(
       'aria-label',

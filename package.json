@@ -16,7 +16,7 @@
     "test:hadith": "node scripts/check-hadith.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-raw-colors.mjs",
     "format": "prettier --write .",
     "check": "astro check"
   },
