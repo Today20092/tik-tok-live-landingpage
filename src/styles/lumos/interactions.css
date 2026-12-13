@@ -258,26 +258,6 @@ body {
 .u-underline {
   text-decoration-line: underline;
 }
-@media (hover: hover) {
-  .button_ghost:hover {
-    background-color: var(--muted);
-    color: var(--foreground);
-  }
-}
-.button_ghost[aria-expanded='true'] {
-  background-color: var(--muted);
-  color: var(--foreground);
-}
-@media (hover: hover) {
-  .button_ghost:where(.dark, .dark *):hover {
-    background-color: var(--muted);
-  }
-  @supports (color: color-mix(in lab, red, red)) {
-    .button_ghost:where(.dark, .dark *):hover {
-      background-color: color-mix(in oklab, var(--muted) 50%, transparent);
-    }
-  }
-}
 .dialog_div {
   display: flex;
   flex-direction: column;
@@ -356,19 +336,11 @@ body {
   &:has(*:is([data-slot='input-group-control']:focus-visible)) {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
   }
-  &:has(*:is([data-slot='input-group-control']:focus-visible)) {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
-  }
   &:has(*:is([data-slot][aria-invalid='true'])) {
     border-color: var(--destructive);
   }
   &:has(*:is([data-slot][aria-invalid='true'])) {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
-  }
-  &:has(*:is([data-slot][aria-invalid='true'])) {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
   }
   &:has(> [data-align='block-end']) {
     height: auto;
@@ -396,12 +368,6 @@ body {
       background-color: var(--input);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--input) 80%, transparent);
-      }
-    }
-  }
-  &:where(.dark, .dark *) {
-    &:has(*:is([data-slot][aria-invalid='true'])) {
-      @supports (color: color-mix(in lab, red, red)) {
       }
     }
   }
@@ -480,9 +446,6 @@ body {
   &:is(:where(.group\/input-group):has(> input) *) {
     padding-top: calc(var(--spacing) * 2);
   }
-  &:is(.border-b) {
-    padding-bottom: calc(var(--spacing) * 2);
-  }
 }
 .input-group_block-end {
   order: 9999;
@@ -492,9 +455,6 @@ body {
   padding-bottom: calc(var(--spacing) * 2);
   &:is(:where(.group\/input-group):has(> input) *) {
     padding-bottom: calc(var(--spacing) * 2);
-  }
-  &:is(.border-t) {
-    padding-top: calc(var(--spacing) * 2);
   }
 }
 .input-group_inputgroupbuttonvariants {
@@ -650,10 +610,6 @@ body {
   &:focus-visible {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
   }
-  &:focus-visible {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
-  }
   &:disabled {
     pointer-events: none;
   }
@@ -674,10 +630,6 @@ body {
   }
   &[aria-invalid='true'] {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
-  }
-  &[aria-invalid='true'] {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
   }
   @media (width >= 48rem) {
     font-size: var(--text-sm);
@@ -702,12 +654,6 @@ body {
       border-color: var(--destructive);
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
-      }
-    }
-  }
-  &:where(.dark, .dark *) {
-    &[aria-invalid='true'] {
-      @supports (color: color-mix(in lab, red, red)) {
       }
     }
   }
@@ -741,10 +687,6 @@ body {
   &:focus-visible {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
   }
-  &:focus-visible {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
-  }
   &:disabled {
     cursor: not-allowed;
   }
@@ -762,10 +704,6 @@ body {
   }
   &[aria-invalid='true'] {
     box-shadow: 0 0 0 calc(3px + 0px) currentcolor;
-  }
-  &[aria-invalid='true'] {
-    @supports (color: color-mix(in lab, red, red)) {
-    }
   }
   @media (width >= 48rem) {
     font-size: var(--text-sm);
@@ -790,12 +728,6 @@ body {
       border-color: var(--destructive);
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
-      }
-    }
-  }
-  &:where(.dark, .dark *) {
-    &[aria-invalid='true'] {
-      @supports (color: color-mix(in lab, red, red)) {
       }
     }
   }
