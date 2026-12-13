@@ -48,7 +48,7 @@ In a page, import the layout before any styled component, so `global.css` declar
 - No `features/`. Site settings and social links stay in the components that use them.
 - `ui/SupportCard` reads the `links` collection itself, so its callers pass no data.
 - `quotes/QuoteStylePreview` imports `layout/ThemeControl` for the preview page.
-- `404`, `printables`, `search`, `start`, `podcast-preview` and the article routes exceed 80 lines or hold their own styles and scripts. Split one when you next change it substantially.
+- `404`, `search`, `start`, `podcast-preview` and the article routes exceed 80 lines or hold their own styles and scripts. Split one when you next change it substantially.
 - `src/lib/` uses `kebab-case` file names.
 - `ui/ResourceCard` covers link cards. The "Other Quran editions" summary in `ReadingResources` and the CSS examples on `lumos-preview` keep their own markup.
 - The homepage "Articles" band writes its own wrapper: its heading shares a row with a link, so `HubSection` does not fit.
