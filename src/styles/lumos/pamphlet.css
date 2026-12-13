@@ -333,22 +333,23 @@ html:not(.dark):has(.start-page) {
   color: var(--muted-foreground);
 }
 
-/* Stats and bar charts. */
-.pamphlet-stat p {
-  margin: 0;
+/* Dot grids and bar charts. */
+.pamphlet-shares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: var(--space-5);
 }
-.pamphlet-stat_number {
-  color: var(--primary);
-  font-family: var(--font-serif);
-  font-size: var(--text-3xl, 1.875rem);
-  line-height: 1.15;
+.pamphlet-shares li {
+  display: flex;
+  flex-direction: column;
 }
 .pamphlet-dots {
   display: grid;
-  grid-template-columns: repeat(20, 1fr);
+  grid-template-columns: repeat(10, 1fr);
   gap: 0.3rem;
-  max-width: 22rem;
-  margin-top: var(--space-4);
+  width: 100%;
+  max-width: 14rem;
+  margin-top: var(--space-3);
 }
 .pamphlet-dots span {
   aspect-ratio: 1;
