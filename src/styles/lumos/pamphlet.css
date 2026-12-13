@@ -349,7 +349,9 @@ html:not(.dark):has(.start-page) {
   gap: 0.3rem;
   width: 100%;
   max-width: 14rem;
-  margin-top: var(--space-3);
+  /* Bottom-aligned so a wrapped label can't push one grid below the other. */
+  margin-top: auto;
+  padding-top: var(--space-3);
 }
 .pamphlet-dots span {
   aspect-ratio: 1;

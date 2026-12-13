@@ -19,7 +19,7 @@ Muslims follow both because the Qur'an tells them to follow the Prophet ﷺ. The
 
 ## "Living Qur'an" is not the wording of a hadith
 
-In [Sahih Muslim 746a](https://sunnah.com/muslim:746a), Sa'd ibn Hisham asks Aisha about the Prophet's character. She answers: "The character of the Messenger of Allah (ﷺ) was the Qur'an." Quote her words. Use "living Qur'an" only as a later description of them.
+In [Sahih Muslim 746a](https://sunnah.com/muslim:746a), Sa'd ibn Hisham asks Aisha about the Prophet's character. She answers: "The character of the Messenger of Allah (ﷺ) was the Qur'an." Ayoub chose to quote her words and leave "living Qur'an" off the page.
 
 ## The "no harm" hadith
 
