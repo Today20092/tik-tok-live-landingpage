@@ -1,0 +1,35 @@
+---
+import PrintItem from './PrintItem.astro';
+
+const bookmark = `${import.meta.env.BASE_URL}downloads/read-the-quran-bookmark/read-the-quran-bookmark`;
+---
+
+<PrintItem
+  id="read-the-quran-bookmark"
+  title="Read the Qur’an bookmark"
+  previews={[
+    {
+      src: `${bookmark}-front.jpg`,
+      width: 288,
+      height: 1008,
+      alt: 'Bookmark front: an eight-point star strapwork headpiece on deep green.',
+      caption: 'Front of the bookmark',
+    },
+    {
+      src: `${bookmark}-back.jpg`,
+      width: 288,
+      height: 1008,
+      alt: 'Bookmark back: a Start here checklist of Al-Ikhlas (chapter 112, 4 verses), Al-Fatihah (chapter 1, 7 verses) and Maryam (chapter 19, 98 verses), with a QR code for go.ayoubabed.xyz/islam.',
+      caption: 'Back of the bookmark',
+    },
+  ]}
+  download={{
+    href: `${bookmark}-print.pdf`,
+    label: 'Download the Qur’an bookmark (PDF)',
+  }}
+>
+  <p>
+    A bookmark with a short “Start here” reading list, shortest chapter first,
+    and a QR code to read the Qur’an in English.
+  </p>
+</PrintItem>

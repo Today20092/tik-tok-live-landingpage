@@ -1,0 +1,205 @@
+---
+// The postcards as a grid of front previews. Each opens in place to show the
+// short answer, the back and its downloads.
+import { statSync } from 'node:fs';
+import { IconChevronDown, IconMaximize } from '@tabler/icons-react';
+import ArticleImageViewer from '@/components/ui/ArticleImageViewer';
+import { postcards } from '@/data/postcards';
+
+const folder = 'downloads/getting-to-know-islam-postcards';
+const dir = `${import.meta.env.BASE_URL}${folder}`;
+const pack = 'getting-to-know-islam-postcards.zip';
+const packSize = `${Math.round(statSync(`public/${folder}/${pack}`).size / 1024)} KB`;
+---
+
+<section aria-labelledby="getting-to-know-islam-postcards">
+  <h2 id="getting-to-know-islam-postcards">Getting to Know Islam postcards</h2>
+  <p>
+    Sixteen postcards, each with a common question on the front and a short
+    answer on the back. Choose a question to see its answer and download that
+    card.
+  </p>
+  <div class="print-actions" data-not-typeset>
+    <a href={`${dir}/${pack}`} download class="control control-primary">
+      Download all 16 postcards (ZIP, {packSize})
+    </a>
+  </div>
+  <ul class="postcard-list" data-not-typeset>
+    {postcards.map(({ slug, question, answer }) => {
+      const file = `${dir}/postcard-${slug}`;
+      return (
+        <li>
+          <details>
+            <summary>
+              <img
+                src={`${file}.jpg`}
+                width="296"
+                height="440"
+                loading="lazy"
+                alt=""
+              />
+              <h3>{question}</h3>
+              <IconChevronDown aria-hidden="true" />
+            </summary>
+            {/* The id sits inside the closed part, so browsers open the card
+                when a link points to it. */}
+            <div class="postcard-panel" id={`postcard-${slug}`}>
+              <img
+                src={`${file}-back.jpg`}
+                width="296"
+                height="440"
+                loading="lazy"
+                alt={`Back of the postcard: ${question}`}
+              />
+              <div>
+                <p>{answer}</p>
+                <div class="print-actions">
+                  <a
+                    href={`${file}.pdf`}
+                    download
+                    class="control control-outline"
+                    aria-label={`Download postcard PDF: ${question}`}
+                  >
+                    Download postcard PDF
+                  </a>
+                  <button
+                    type="button"
+                    class="control control-outline"
+                    data-viewer-src={`${file}.jpg`}
+                    data-viewer-alt={`Front: ${question}`}
+                    data-viewer-back={`${file}-back.jpg`}
+                    data-viewer-back-alt={`Back: ${question}`}
+                    aria-haspopup="dialog"
+                    aria-label={`Enlarge both sides: ${question}`}
+                  >
+                    <IconMaximize size={18} aria-hidden="true" />
+                    Enlarge both sides
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+<ArticleImageViewer client:idle />
+
+<style>
+  .postcard-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-block: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  @media (width >= 40rem) {
+    .postcard-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+  .postcard-list summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    cursor: pointer;
+    list-style: none;
+  }
+  .postcard-list summary:hover,
+  .postcard-list details[open] > summary {
+    border-color: var(--primary);
+  }
+  .postcard-list details[open] > summary {
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  .postcard-list summary img {
+    width: min(100%, 5.5rem);
+    height: auto;
+  }
+  .postcard-list h3 {
+    margin: 0;
+    font-size: var(--text-main);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .postcard-list summary svg {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+  }
+  .postcard-list details[open] > summary svg {
+    rotate: 180deg;
+  }
+  .postcard-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-block: var(--space-2) var(--space-4);
+    /* A link to a card lands with its tile in view above the answer. */
+    scroll-margin-block-start: 16rem;
+  }
+  .postcard-panel > img {
+    width: 7.5rem;
+    height: auto;
+    align-self: flex-start;
+  }
+  .postcard-panel > div {
+    flex: 1 1 11rem;
+  }
+  .postcard-panel p {
+    max-width: 65ch;
+    margin: 0;
+  }
+
+  /* Without ::details-content, an open card takes the full row. */
+  .postcard-list li:has(details[open]) {
+    grid-column: 1 / -1;
+  }
+  /* With it, tiles stay where they are and the answer opens as a full-width
+     row below them. */
+  @supports selector(::details-content) {
+    .postcard-list {
+      grid-auto-flow: dense;
+    }
+    .postcard-list li,
+    .postcard-list details {
+      display: contents;
+    }
+    .postcard-list details::details-content {
+      grid-column: 1 / -1;
+    }
+    /* Out of the grid while closed, but still found by find-in-page. */
+    .postcard-list details:not([open])::details-content {
+      position: absolute;
+    }
+  }
+</style>
+
+<script>
+  // Browsers that do not open <details> for a linked target, and repeat clicks
+  // on a link after the card was closed.
+  const openLinked = () => {
+    const panel = document.getElementById(location.hash.slice(1));
+    const card = panel?.closest<HTMLDetailsElement>('.postcard-list details');
+    if (!panel || !card) return;
+    card.open = true;
+    panel.scrollIntoView();
+  };
+  openLinked();
+  addEventListener('hashchange', openLinked);
+</script>

@@ -1,6 +1,6 @@
 ---
-// One printable on /printables: front/back previews, the print PDF and where
-// to order it. Add a new printable by adding another <PrintItem>.
+// One printable on /printables: front/back previews and the print PDF.
+// PrintGuide holds the printing steps and print shop settings.
 interface Preview {
   src: string;
   width: number;
@@ -13,10 +13,9 @@ interface Props {
   title: string;
   previews: Preview[];
   download: { href: string; label: string };
-  shop: { href: string; label: string; order: string };
 }
-const { id, title, previews, download, shop } = Astro.props;
-// Tall previews (bookmarks) get narrow columns so front and back sit side by side.
+const { id, title, previews, download } = Astro.props;
+// Tall previews (bookmarks) get narrow columns so they stay short.
 const tall = previews.every((p) => p.height > p.width * 1.5);
 ---
 
@@ -48,13 +47,7 @@ const tall = previews.every((p) => p.height > p.width * 1.5);
     <a href={download.href} download class="control control-outline">
       {download.label}
     </a>
-    <a href={shop.href} class="control control-outline">
-      {shop.label}
-    </a>
   </div>
-  <p>
-    <strong>What to order:</strong> {shop.order}
-  </p>
 
   <slot name="details" />
 </section>
@@ -62,12 +55,12 @@ const tall = previews.every((p) => p.height > p.width * 1.5);
 <style>
   .print-previews {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
     margin-block: var(--space-5);
   }
   .print-previews.is-tall {
-    grid-template-columns: repeat(2, minmax(0, 11rem));
+    grid-template-columns: repeat(2, minmax(0, 7rem));
   }
   .print-previews figure {
     margin: 0;
