@@ -67,6 +67,9 @@ Do not invent contact details. Use the existing public social profiles unless th
 - The printed pamphlet "Getting to Know Islam" (copy, research, print design, QR) lives in a separate T3 project at `C:\Users\User\.t3\projects\islam-pamphlet` (GitHub repo not yet published). Before any task touching the pamphlet, its copy or research, or the pamphlet landing page's content, read that project's `AGENTS.md` and `docs/`. It is the source of truth; [docs/pamphlet/](docs/pamphlet/README.md) holds snapshots.
 - The QR code and printed address are the short link `go.ayoubabed.xyz/islam`, which redirects to the landing page here. Never ask to print the page's own URL; if the page moves, update the short link, not the pamphlet.
 - The landing page is the standalone route `src/pages/start.astro` (`/start`), not an article. Its content is `src/components/start/StartContent.mdx` and its figures are in `PamphletFigure.astro`. Its Qur'an quotations use M. A. S. Abdel Haleem, the site default (Ayoub, December 2026); the printed pamphlet uses _The Clear Quran_.
+- Write `/start` for someone who has finished the pamphlet (Ayoub, December 2026): next steps come first (read the Qur'an, questions, visit a mosque, talk to a person), and the topics the pamphlet already covers come after them. Keep those topics, because the homepage also sends people here who haven't seen the pamphlet.
+- Pamphlets are handed out in Tampa Bay now, and people elsewhere want to print them. Keep mosque links useful outside Tampa first, then local. The Fajr Labs masjid map covers the U.S. only. Questions go to salam@ourjamaah.org.
+- The printed pamphlet stays as it is for now. A later edition may move to Our Jamaah or get a new design.
 - Do not edit the pamphlet project from this repo unless the user asks. Pamphlet edits follow that project's print workflow.
 
 ## Styling

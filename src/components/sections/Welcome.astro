@@ -11,15 +11,19 @@ const base = import.meta.env.BASE_URL;
     with the basics.
   </p>
   <a href={`${base}start/`} class="control control-primary">
-    Getting to know Islam{' '}
-    <IconArrowRight size={16} aria-hidden="true" />
+    Getting to know Islam <IconArrowRight size={16} aria-hidden="true" />
   </a>
 </header>
 <nav class="home-quick-links" aria-label="Quick access">
-  <a href="#books" class="control control-outline">Books from the live</a>
-  <a href={`${base}articles/`} class="control control-outline">Articles</a>
-  <a href={`${base}printables/`} class="control control-outline">Printables</a>
-  <a href="#support" class="control control-outline">Support the work</a>
+  <a href="#books" class="control control-outline">
+    Books from the live
+  </a>
+  <a href={`${base}articles/`} class="control control-outline">
+    Articles
+  </a>
+  <a href={`${base}printables/`} class="control control-outline">
+    Printables
+  </a>
 </nav>
 
 <style>
@@ -38,6 +42,9 @@ const base = import.meta.env.BASE_URL;
     }
     .home-welcome {
       padding-block: var(--space-4) var(--space-2);
+    }
+    .home-welcome .control {
+      margin-top: var(--space-5);
     }
     .home-quick-links {
       display: flex;

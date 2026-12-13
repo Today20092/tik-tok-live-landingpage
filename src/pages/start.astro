@@ -18,18 +18,18 @@ const { contents } = groupContents(getHeadings());
 const videos = (await getCollection('links'))
   .map((entry) => entry.data)
   .filter((link) => link.youtube?.startsWith('videoseries'));
-// The reader's likely reasons for scanning the pamphlet's QR code.
+// Most readers finished the pamphlet, so these are next steps, not its topics.
 const jumps = [
-  ['what-muslims-believe', 'What Muslims believe'],
-  ['questions-people-ask', 'Questions people ask'],
-  ['visiting-a-mosque', 'Visiting a mosque'],
-  ['becoming-muslim', 'Becoming Muslim'],
+  ['read-the-quran', 'Read the Qur’an'],
+  ['questions-people-ask', 'Get a question answered'],
+  ['visiting-a-mosque', 'Visit a mosque'],
+  ['talk-to-someone', 'Talk to a person'],
 ];
 ---
 
 <HubPage
   title="Getting to Know Islam | Islam with Ayoub"
-  description="The companion to the printed pamphlet. What Muslims believe and practice, Muslims in the U.S. and worldwide, common questions, visiting a mosque, and how to become Muslim."
+  description="Next steps after the printed pamphlet. Read the Qur'an, get common questions answered, visit a mosque, talk to a person, and learn what Muslims believe."
   path="start/"
 >
   <ArticleReadingTools />
@@ -62,9 +62,7 @@ const jumps = [
           Getting to Know Islam
         </Heading>
         <p class="start-hero_lede">
-          If you found this page through the pamphlet, start with whatever
-          interests you. Learn what Muslims believe, what happens at a mosque,
-          or what it means to become Muslim.
+          Finished the pamphlet? Here is what you can do next.
         </p>
         <nav aria-label="Jump to a section">
           <ul class="start-hero_jumps">
@@ -78,6 +76,12 @@ const jumps = [
             ))}
           </ul>
         </nav>
+        <p class="start-hero_more">
+          Haven’t read the pamphlet? Start with{' '}
+          <a href="#what-muslims-believe">what Muslims believe</a>. Thinking
+          about Islam for yourself? See{' '}
+          <a href="#becoming-muslim">becoming Muslim</a>.
+        </p>
       </header>
       <ArticleContents sections={contents} />
       <div class="article-page_reading">
@@ -88,3 +92,20 @@ const jumps = [
     </div>
   </Section>
 </HubPage>
+
+<script>
+  // Browsers scroll to a linked <details> but leave it closed.
+  const openLinked = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!(target instanceof HTMLDetailsElement)) return;
+    target.open = true;
+    return target;
+  };
+  const linked = openLinked();
+  // Fonts and source buttons load late and push the answer down the page.
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    linked?.scrollIntoView({ behavior: 'instant' });
+  });
+  window.addEventListener('hashchange', openLinked);
+</script>
