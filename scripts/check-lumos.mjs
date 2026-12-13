@@ -59,7 +59,6 @@ try {
         '/pocket/',
         '/journal/',
         '/focus/',
-        '/kofi-preview/',
       ]) {
         await page.goto(base + route, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
