@@ -306,5 +306,20 @@
       "url": "https://sunnah.com/bukhari/about"
     },
     "checkedOn": "2026-11-20"
+  },
+  "nawawi-32-no-harm": {
+    "reference": "Forty Hadith of an-Nawawi 32",
+    "url": "https://sunnah.com/nawawi40:32",
+    "narrator": "Abu Sa'id al-Khudri",
+    "arabic": "لَا ضَرَرَ وَلَا ضِرَارَ",
+    "translation": "There should be neither harming (darar) nor reciprocating harm (dirar).",
+    "translationSource": "Sunnah.com",
+    "excerpt": false,
+    "grade": {
+      "text": "Hasan · Good",
+      "attributedTo": "An-Nawawi, as recorded with Forty Hadith 32",
+      "url": "https://sunnah.com/nawawi40:32"
+    },
+    "checkedOn": "2026-12-13"
   }
 }

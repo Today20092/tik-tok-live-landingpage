@@ -12,6 +12,7 @@ interface Props {
     | 'muhammad'
     | 'jesus'
     | 'us-share'
+    | 'us-race'
     | 'regions';
 }
 const { name } = Astro.props;
@@ -94,6 +95,10 @@ const jesus = [
     '',
     'The Prophet taught that Jesus will return as a just judge.',
   ],
+];
+const muslimShare: [string, string, number][] = [
+  ['Worldwide', 'About 26 in 100 people', 26],
+  ['In the U.S.', 'About 1 in 100 adults', 1],
 ];
 const usRace: [string, number][] = [
   ['White', 30],
@@ -288,20 +293,40 @@ const worldRegions: [string, number][] = [
 
   {name === 'us-share' && (
     <>
-      <div class="pamphlet-stat">
-        <p class="pamphlet-stat_number">1.2%</p>
-        <p>of U.S. adults identify as Muslim, or about 1 in 100.</p>
-      </div>
-      <div
-        class="pamphlet-dots"
-        role="img"
-        aria-label="A grid of 100 dots with one highlighted: about 1 in 100 U.S. adults is Muslim."
-      >
-        {Array.from({ length: 100 }, (_, i) => (
-          <span class:list={{ 'is-marked': i === 0 }} />
+      <p class="pamphlet-figure_label">How many people are Muslim?</p>
+      <ul class="pamphlet-shares" role="list">
+        {muslimShare.map(([place, share, count]) => (
+          <li>
+            <strong>{place}</strong>
+            <span>{share}</span>
+            <span class="pamphlet-dots" aria-hidden="true">
+              {Array.from({ length: 100 }, (_, i) => (
+                <span class:list={{ 'is-marked': i < count }} />
+              ))}
+            </span>
+          </li>
         ))}
-      </div>
-      <p class="pamphlet-figure_label">U.S. Muslims by race and ethnicity</p>
+      </ul>
+      <figcaption>
+        Each grid has 100 dots. The colored dots are Muslims. The exact U.S.
+        share is 1.2% of adults. Sources: Pew Research Center,{' '}
+        <a href="https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/">
+          world population in 2020
+        </a>{' '}
+        and{' '}
+        <a href="https://www.pewresearch.org/religion/2025/02/26/decline-of-christianity-in-the-us-has-slowed-may-have-leveled-off/">
+          U.S. adults in 2023–24
+        </a>
+        .
+      </figcaption>
+    </>
+  )}
+
+  {name === 'us-race' && (
+    <>
+      <p class="pamphlet-figure_label">
+        U.S. Muslim adults by race and ethnicity
+      </p>
       <ol class="pamphlet-bars">
         {usRace.map(([group, share]) => (
           <li style={`--bar: ${share}%`}>
@@ -314,8 +339,9 @@ const worldRegions: [string, number][] = [
         ))}
       </ol>
       <figcaption>
-        No single group is a majority. The shares add up to less than 100%
-        because smaller groups and people of mixed background aren’t shown.
+        Out of all Muslim adults in the U.S., not out of all Americans. The
+        shares add up to less than 100% because smaller groups and people of
+        mixed background aren’t shown.
         Source:{' '}
         <a href="https://www.pewresearch.org/religion/2025/02/26/decline-of-christianity-in-the-us-has-slowed-may-have-leveled-off/">
           Pew Research Center, Religious Landscape Study
