@@ -74,6 +74,35 @@ html:not(.dark):has(.start-page) {
   flex: none;
 }
 
+.start-hero_more {
+  max-width: 34rem;
+  color: var(--muted-foreground);
+}
+.start-hero_more a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Next-step buttons, the message to copy, and copy buttons in the body. */
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+}
+.start-page .typeset .start-message {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  font-style: normal;
+}
+.pamphlet-faq .start-copy {
+  margin-block: var(--space-3) var(--space-5);
+}
+
 /* Keep subsection headings closer to the text they introduce. */
 .start-page .typeset {
   --typeset-flow: 1.45em;
@@ -417,6 +446,7 @@ html:not(.dark):has(.start-page) {
   margin-bottom: 0;
 }
 .pamphlet-faq {
+  scroll-margin-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 .pamphlet-faq:last-of-type {
@@ -445,8 +475,4 @@ html:not(.dark):has(.start-page) {
 }
 .start-page .typeset .pamphlet-faq > summary + p {
   margin-block-start: var(--space-1);
-}
-
-.start-page .typeset .pamphlet-faq > p:last-child {
-  margin-block-end: var(--space-5);
 }

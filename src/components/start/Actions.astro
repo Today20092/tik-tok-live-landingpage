@@ -1,0 +1,22 @@
+---
+// A row of next-step buttons. The first link is the recommended one.
+interface Props {
+  links: { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="start-actions" data-not-typeset>
+  {links.map(({ label, href }, index) => (
+    <a
+      class:list={[
+        'control',
+        index === 0 ? 'control-primary' : 'control-outline',
+      ]}
+      href={href}
+    >
+      {label}
+    </a>
+  ))}
+</div>
