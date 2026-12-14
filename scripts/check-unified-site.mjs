@@ -27,11 +27,25 @@ for (const [path, activeHref, activeKind] of pages) {
   const anchors = [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
   assert.deepEqual(
     anchors.map((a) => a[2].trim()),
-    ['Books &amp; resources', 'Articles', 'About Ayoub', 'Search']
+    [
+      'Home',
+      'Getting to know Islam',
+      'Articles',
+      'Printables',
+      'About Ayoub',
+      'Search',
+    ]
   );
   assert.deepEqual(
     anchors.map((a) => a[1].match(/href="([^"]+)"/)?.[1]),
-    ['/', '/articles/', '/articles/about-me/', '/search/']
+    [
+      '/',
+      '/start/',
+      '/articles/',
+      '/printables/',
+      '/articles/about-me/',
+      '/search/',
+    ]
   );
   const active = anchors.filter((a) => a[1].includes('aria-current='));
   assert.equal(active.length, 1, `${path}: one active section`);

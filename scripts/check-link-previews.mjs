@@ -27,7 +27,7 @@ try {
       '#article-body a[href="https://quran.com/51/56"]',
       'Qur’an 51:56',
     ],
-    ['/start/', 'a[data-footnote-ref]', 'Note 1'],
+    ['/start/', 'a[data-footnote-ref]:has(+ .link-preview-trigger)', 'Note 2'],
   ]) {
     await page.goto(base + path);
     const link = page.locator(selector).first();
@@ -89,7 +89,9 @@ try {
   }
 
   await page.goto(base + '/start/');
-  const note = page.locator('a[data-footnote-ref]').first();
+  const note = page
+    .locator('a[data-footnote-ref]:has(+ .link-preview-trigger)')
+    .first();
   await note.focus();
   await popup.waitFor({ timeout: 5000 });
   await page.keyboard.press('Enter');
