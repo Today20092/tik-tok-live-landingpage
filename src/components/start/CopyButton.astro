@@ -1,0 +1,44 @@
+---
+// Copies fixed text (a link or a message) and reports the result on its own label.
+import { IconCopy } from '@tabler/icons-react';
+
+interface Props {
+  text: string;
+  label: string;
+}
+
+const { text, label } = Astro.props;
+---
+
+<button
+  type="button"
+  data-copy-text={text}
+  data-not-typeset
+  data-pagefind-ignore
+  class="control control-outline control-small start-copy"
+>
+  <IconCopy size={16} aria-hidden="true" />
+  <span aria-live="polite">{label}</span>
+</button>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-copy-text]')
+    .forEach((button) => {
+      const status = button.querySelector('span')!;
+      const label = status.textContent;
+      let timer = 0;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyText!);
+          status.textContent = 'Copied';
+        } catch {
+          status.textContent = 'Could not copy';
+        }
+        timer = window.setTimeout(() => {
+          status.textContent = label;
+        }, 2500);
+      });
+    });
+</script>

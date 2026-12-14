@@ -1,0 +1,59 @@
+---
+import PrintItem from './PrintItem.astro';
+
+const base = import.meta.env.BASE_URL;
+const artwork = `${base}downloads/getting-to-know-islam/getting-to-know-islam`;
+---
+
+<PrintItem
+  id="getting-to-know-islam"
+  title="Getting to Know Islam"
+  previews={[
+    {
+      src: `${artwork}-outside.jpg`,
+      width: 1584,
+      height: 1224,
+      alt: 'Outside panels showing Muslims in the United States, common questions, and the front cover.',
+      caption: 'Outside of the trifold',
+    },
+    {
+      src: `${artwork}-inside.jpg`,
+      width: 1584,
+      height: 1224,
+      alt: 'Inside panels showing what Muslims believe, the Five Pillars, and Jesus and Mary in Islam.',
+      caption: 'Inside of the trifold',
+    },
+  ]}
+  download={{
+    href: `${artwork}-us-letter.pdf`,
+    label: 'Download the U.S. Letter brochure (PDF)',
+  }}
+>
+  <p>
+    An English trifold introducing Islamic beliefs and practices.{' '}
+    <a href={`${base}start/`}>Read the online companion</a>, or see{' '}
+    <a href="#print-guide">how to print it</a>.
+  </p>
+
+  <Fragment slot="details">
+    <h3 id="usage-rights">Usage rights</h3>
+    <p>
+      <strong>Free to share. Not for resale.</strong>
+    </p>
+    <p>
+      © 2026 Ayoub Abedrabbo. You may download, print, and share unchanged
+      copies of <em>Getting to Know Islam</em> free of charge. Keep the existing
+      credits intact. You may pay a print shop to produce copies for free
+      distribution. Do not sell copies or distribute modified versions without
+      permission. Third-party material remains subject to its own terms.
+    </p>
+    <p>
+      Iftar photo by{' '}
+      <a href="https://unsplash.com/photos/a-person-eating-a-meal-with-many-dishes-on-table-j70UasSzZEQ">
+        Cemrecan Yurtman
+      </a>
+      , used under the{' '}
+      <a href="https://unsplash.com/license">Unsplash License</a>.
+    </p>
+  </Fragment>
+</PrintItem>

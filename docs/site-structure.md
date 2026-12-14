@@ -9,7 +9,7 @@ How this site applies the [Astro site structure research](astro-site-structure-r
 | `src/pages/` | Routes: metadata, route data, layout and section order |
 | `src/layouts/` | `HubPage`: `<html>`, head, structured data, header, share block, footer |
 | `src/components/layout/` | Parts of the page frame: header, footer, theme control, sharing, link previews |
-| `src/components/sections/` | Page bands. `HubSection` is the homepage band wrapper and relies on `home.css`; `PrintItem` is one printable inside the printables page |
+| `src/components/sections/` | Page bands. `HubSection` is the homepage band wrapper and relies on `home.css`; the `Print*` files are the printables page: `PrintItem` is the shared frame for one printable, and `PrintGuide` is the one place for paper, folding and print shop settings |
 | `src/components/article/` | Article-only components |
 | `src/components/quotes/` | Quran and hadith quotations and their preview |
 | `src/components/ui/` | Generic components, and components used by more than one kind of place |

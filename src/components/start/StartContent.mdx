@@ -2,8 +2,272 @@ import PamphletFigure from '@/components/start/PamphletFigure.astro';
 import HadithQuote from '@/components/quotes/HadithQuote.astro';
 import Shahada from '@/components/start/Shahada.astro';
 import LearningVideos from '@/components/ui/LearningVideos.astro';
+import QuranVerse from '@/components/quotes/QuranVerse.astro';
+import Question from '@/components/start/Question.astro';
+import Actions from '@/components/start/Actions.astro';
+import CopyButton from '@/components/start/CopyButton.astro';
+
+export const visitMessage =
+  "Hello. I'm not Muslim, and I'd like to learn more about Islam. Could I visit your mosque? What day and time would be best, and is there anything I should know before I come?";
+
+## Read the Qur'an
+
+The pamphlet suggests Surah Maryam, chapter 19. It tells the story of Mary and the birth of Jesus. Here, a messenger from God has just told Mary that she will have a son.
+
+<QuranVerse verse="19:20" />
+
+<QuranVerse verse="19:21" />
+
+<Actions
+  links={[
+    {
+      label: 'Read the story of Mary and Jesus',
+      href: 'https://quran.com/19/16-36?translations=85',
+    },
+  ]}
+/>
+
+### What to expect when you read
+
+- **It isn't in time order.** Stories and themes come back in different chapters. You don't have to start at page one.
+- **God is the speaker.** Sometimes He says "We." In Arabic, that shows majesty. Muslims believe it still means one God.[^we]
+- **English versions are translations.** The Qur'an is in Arabic, so the wording differs from one translation to another.
+
+For something shorter, read [chapter 1](https://quran.com/1?translations=85). It is seven verses long, and Muslims recite it in their daily prayers.[^fatiha]
+
+### Get your own copy
+
+- **Read or listen online.** [Quran.com](https://go.alphabravomedia.co/islam-quran) has English translations with audio.
+- **Get a free printed copy.** If you're not Muslim and live in the USA, you can [order one free copy of _The Clear Quran_](https://go.alphabravomedia.co/islam-free-clear-quran). [The Quran Project translation](https://go.alphabravomedia.co/islam-quran-project) is also free for non-Muslims. It is written for beginners and has chapter introductions.
+
+## Questions people ask
+
+### God, Jesus and the Prophet
+
+<Question id="is-allah-a-different-god" question="Is Allah a different God?">
+
+No. _Allah_ is the Arabic word for God. Muslims believe He is the same God who spoke to Abraham, Moses and Jesus.
+
+Arabic-speaking Christians also say Allah, and Arabic Bibles use it.[^one-god]
+
+</Question>
+
+<Question id="do-muslims-worship-muhammad" question="Do Muslims worship Muhammad?">
+
+No. Muslims worship God alone. They believe Muhammad received the Qur'an, and they look to his life as an example of how to practice Islam.
+
+The Qur'an calls him a messenger and the final prophet, and it reminds readers that other messengers came before him. Muslims often say "peace be upon him" after his name out of respect.[^faq-muhammad]
+
+</Question>
+
+<Question id="crucifixion" question="Why do Muslims believe Jesus was not crucified?">
+
+Because the Qur'an says so: "They did not kill him, nor did they crucify him, though it was made to appear like that to them." It says God raised him up to Himself.
+
+Christians believe Jesus died on the cross for people's sins. Islam teaches that each person answers for their own deeds. The Qur'an says that "no soul shall bear the burden of another." People can turn to God and ask forgiveness directly.[^faq-crucifixion]
+
+</Question>
+
+<Question id="sunni-and-shia" question="What do Sunni and Shia mean?">
+
+Sunni and Shia are two major traditions within Islam. Both believe in one God, the Qur'an, and Muhammad as God's messenger.
+
+They split over who should lead the community after Muhammad's death.[^faq-sunni]
+
+</Question>
+
+### Other faiths and society
+
+<Question id="violence" question="Does Islam allow violence against innocent people?">
+
+No. The Prophet ﷺ forbade killing women and children, even in war. The Qur'an says that if anyone saves a life, "it is as if he saves the lives of all mankind." It tells believers to act justly even toward people they dislike.
+
+Muslim scholars agree that civilians must not be targeted. Groups that kill civilians in Islam's name go against this teaching.
+
+In a 2017 Pew survey, 76% of U.S. Muslims said targeting and killing civilians is never justified. Among all U.S. adults, 59% said the same.[^faq-violence]
+
+</Question>
+
+<Question id="jihad" question="What does jihad mean?">
+
+_Jihad_ means striving or struggling for God. It covers more than war. The Prophet ﷺ said that a person who strives against their own self is engaged in jihad.
+
+It can also mean fighting, and Islam puts limits on that. The Qur'an says, "Fight in God's cause against those who fight you, but do not overstep the limits." Muslim scholars hold that a state makes that decision, not individuals, and that civilians must not be targeted.[^faq-jihad]
+
+</Question>
+
+<Question id="does-everyone-have-to-become-muslim" question="Does everyone have to become Muslim?">
+
+Muslims invite others to Islam. The Qur'an forbids compulsion in religion.
+
+It calls for justice even toward enemies, and kindness toward people who are at peace with Muslims.[^others]
+
+</Question>
+
+<Question id="other-faiths" question="Can people of other faiths live and worship freely?">
+
+The Qur'an forbids compulsion in religion and tells Muslims to act justly even toward people they dislike. It calls for kindness and fairness toward those who have neither fought Muslims over their faith nor driven them out of their homes.
+
+Jews, Christians and other communities lived and worshiped under many Muslim governments. Their rights and restrictions differed by place and period.
+
+For example, an Ottoman reform edict in 1856 restated protections for religious communities and called for fair representation in their councils. The edict records what the government promised. It doesn't tell us how officials kept those promises.[^faq-freedom]
+
+</Question>
+
+<Question id="sharia" question="What is Sharia, and what does it mean in the United States?">
+
+Sharia is Islamic guidance on how to live. It covers prayer, fasting, charity, business and family life. Muslim scholars call their work of interpreting it _fiqh_.
+
+Interpretations differ. Some governments have written particular interpretations into their laws.
+
+In the U.S., a Muslim might fast during Ramadan or give zakat as part of their faith. Federal and state law decide people's legal rights and duties. The First Amendment protects religious practice and bars the government from setting up a religion.[^faq-sharia]
+
+</Question>
+
+<Question id="political-agenda" question="Does being Muslim imply a political agenda for the United States?">
+
+No. Muslim Americans hold many different political views, and they have a long history here. In 1831, Omar Ibn Said, a Muslim scholar enslaved in North Carolina, wrote his autobiography in Arabic.
+
+In Pew's 2017 survey of U.S. Muslims, 92% said they were proud to be American. A person's religion tells you little about their political goals.[^faq-politics]
+
+</Question>
+
+<Question id="leaving-islam" question="Can someone leave Islam?">
+
+In the United States, yes. The law protects everyone's right to change their religion.
+
+Islam treats leaving the faith as a serious sin. The Qur'an warns of punishment for it in the next life, and it sets no punishment for it in this one. It also says, "There is no compulsion in religion."
+
+Classical schools of Islamic law did set the death penalty, based on hadith, and said only a ruler could order it. Some Muslim scholars today explain that those rulings were about betraying the state, not private belief, and say governments should set them aside. Some countries still have laws against leaving Islam.[^faq-leaving]
+
+</Question>
+
+### Women and family
+
+<Question id="womens-rights" question="What rights does the Qur’an give women?">
+
+The Qur'an promises that God will never let the deeds of any of the faithful go to waste, whether they are men or women. It gives women a share of family inheritance and directs men to give the marriage gift to the bride herself. Inheritance shares depend on the family relationship and can differ between men and women.
+
+The Qur'an tells husbands to treat their wives honorably and permits a wife to seek release from marriage through _khulʿ_. An authentic hadith instructs that a woman be asked for her consent before marriage.
+
+How women experience these rights varies between families and societies.[^faq-women]
+
+</Question>
+
+<Question id="hijab" question="Do all Muslim women wear hijab? What happens if they don’t?">
+
+The Qur'an tells men and women to lower their gaze and guard their chastity. It also instructs women to draw their head coverings over their chests. Many Muslim women wear a headscarf, often called a hijab, as part of their faith. Others wear it sometimes or never, and Pew found all of these among U.S. Muslim women.
+
+The Qur'an's passage on modesty sets no worldly penalty for going without a headscarf. Government rules and social pressure vary by country. A UN investigation found that Iranian authorities used violence to enforce Iran's compulsory hijab law.[^faq-hijab]
+
+</Question>
+
+<Question id="quran-4-34" question="Does the Qur’an give a husband the right to beat his wife?">
+
+[Qur'an 4:34](https://quran.com/4/34?translations=85) deals with conflict between spouses. Many translations use the word "strike," and Muslim scholars disagree about what it allows.
+
+Some classical scholars allowed a limited physical act and put restrictions on it. Others read the verse as nonviolent, or point out that the Prophet's example rules out striking a spouse. Aisha said that Muhammad never struck a woman. The next verse calls for mediators when a marriage is at risk of breaking down.
+
+Egypt's Dar al-Ifta rejects using the verse to justify harming or humiliating a wife. Abuse is serious, and anyone facing it deserves safety and support.[^faq-434]
+
+</Question>
+
+<Question id="aisha-marriage" question="Did the Prophet marry a child?">
+
+In _Sahih al-Bukhari_, Aisha reports that the Prophet married her when she was six and that the marriage was consummated when she was nine. By today's ordinary use of the word, she was a child. The report describes her marriage and gives no general minimum age.
+
+The Qur'an gives no numerical minimum age for marriage. [Qur'an 4:6](https://quran.com/4/6?translations=85) discusses when to return an orphan's property and mentions both marriageable age and sound judgment. Some Muslim scholars draw on it to distinguish physical puberty from maturity for marriage. Classical jurists discussed marriage contracts involving minors. Some distinguished the contract from when the couple could live together, taking physical readiness and risk of harm into account.
+
+The International Islamic Fiqh Academy affirms that countries may set a marriage age to protect welfare, and its resolution calls for consent and safeguards. The UK's Ifta recommends 18 as the minimum even where local law permits an earlier marriage.[^faq-marriage]
+
+</Question>
+
+Don't see your question? [Ask me](#talk-to-someone).
+
+## Visiting a mosque
+
+A mosque (_masjid_) is a place of prayer, and usually a community center too. In the U.S. many are called Islamic centers.
+
+Many mosques welcome visitors. If you're unsure where to go or what to do, ask someone when you arrive.[^mosque]
+
+### Find a mosque near you
+
+- **[Search on Google Maps](https://www.google.com/maps/search/mosque+near+me).** Works anywhere. Most listings have a phone number and directions.
+- **[Fajr Labs masjid map](https://www.fajrlabs.com/masjid-map).** Covers the United States. Search by city. Many listings show prayer times and the mosque's website.
+- **[Tampa Bay masjids](https://masjids.ourjamaah.org/).** Prayer times and directions for local mosques.
+
+### Ask before you go
+
+It helps to call or email first. Some mosques hold visiting hours or open houses. You can send this:
+
+<blockquote class="start-message">{visitMessage}</blockquote>
+
+<CopyButton text={visitMessage} label="Copy message" />
+
+### What to expect
+
+- **Dress modestly.** Men and women usually wear long sleeves and long pants or skirts. Skip shorts and sleeveless tops. Ask whether women visitors should bring a headscarf.
+- **Take off your shoes.** Leave them on the shelves by the prayer hall door. Slip-on shoes and clean socks make this easier.
+- **Washing areas.** You may see people washing before prayer. This is _wudu_, the ritual washing. Visitors who aren't praying don't need to do it.
+- **Men's and women's areas.** A mosque may have separate entrances or prayer areas for men and women.
+- **During prayer.** Sit quietly toward the back and silence your phone. Don't walk in front of anyone who is praying. A group prayer takes about 5 to 10 minutes. The Friday midday prayer (_jumu'ah_) is longer because it includes a sermon.
+- **Greetings.** You'll hear "_As-salamu alaykum_" (peace be upon you). The reply is "_Wa alaykum as-salam_" (and upon you be peace). Many Muslims shake hands only with people of the same gender, so let the other person go first.
+- **Photos.** Ask before you take pictures.
+
+## Talk to someone
+
+I'm Ayoub. I made the pamphlet. I'm a Muslim from Tampa, Florida, and you can read [my story](/articles/about-me/).
+
+Ask me anything about Islam. You don't need to be thinking about becoming Muslim. I'm not a scholar, so if I don't know the answer, I'll tell you.
+
+<Actions
+  links={[
+    {
+      label: 'Email me',
+      href: 'mailto:salam@ourjamaah.org?subject=A%20question%20about%20Islam',
+    },
+    {
+      label: 'Message me on TikTok',
+      href: 'https://go.alphabravomedia.co/islam-tiktok',
+    },
+  ]}
+/>
+
+The address is salam@ourjamaah.org. Our Jamaah is the volunteer group I work with.
+
+Would you rather talk in person? [Visit a mosque](#visiting-a-mosque).
+
+## Becoming Muslim
+
+A person becomes Muslim by believing the _shahada_, the declaration of faith, and saying it sincerely. It is the first of the Five Pillars.[^shahada]
+
+<Shahada />
+
+The first half says that only God deserves worship. The second accepts Muhammad as God's messenger, which means following the guidance he brought.
+
+**You don't need witnesses.** Saying the shahada sincerely, even alone, is enough. Many people choose to say it at a mosque with others there, and some Islamic centers give a certificate. That is a choice, not a requirement.[^witnesses]
+
+### After saying the shahada
+
+Start by learning the daily prayers. Read the Qur'an in a translation you understand. If you have a mosque nearby, ask if it offers classes for new Muslims.
+
+Want to talk first? [Email or message me](#talk-to-someone).
+
+### What changes after you become Muslim
+
+Becoming Muslim wipes out what came before. The Prophet ﷺ told Amr ibn al-As that Islam erases the sins that came before it.[^clean-slate] You do not carry your past into this.
+
+It does not make life easy. Muslims still face hardship, stress and anxiety. The Qur'an says believers will be tested.[^test] The Prophet taught that the prophets were tried hardest, then those nearest to God.[^trials]
+
+What changes is the guidance. The Qur'an covers worship, money, marriage, grief and fear. Muslims learn who God is through His names and attributes. They also learn through the prophets' stories. Those prophets were mocked, afraid and bereaved, and they kept going. The Qur'an says, "Truly it is in the remembrance of God that hearts find peace."[^remembrance]
+
+Some new Muslims feel isolated when family or friends do not share their faith. That is common. [Find a local community](#find-a-mosque-near-you) early rather than waiting until you need one.
+
+Islam teaches that every child is born with the natural inclination to worship one God, and that parents and upbringing shape the religion a person follows.[^fitrah] Muslims see that inclination as what a person returns to, not a claim about your family or your past.
 
 ## What Muslims believe
+
+The pamphlet introduces these topics. This part goes deeper and gives the sources.
 
 ### One God
 
@@ -82,12 +346,11 @@ Each of the five daily prayers has its own time window.
 
 <PamphletFigure name="prayers" />
 
-<details class="pamphlet-faq">
-<summary>How often do Muslims in the U.S. pray?</summary>
+<Question id="how-often-muslims-pray" question="How often do Muslims in the U.S. pray?">
 
 In Pew's 2023–24 survey, 59% of U.S. Muslim adults said they pray several times a day. The survey counted informal prayer too, so it doesn't tell us how many people perform all five daily prayers.[^prayer-survey]
 
-</details>
+</Question>
 
 ### The purpose of life
 
@@ -111,134 +374,6 @@ Muslims see Jesus as a great prophet and the Messiah. They also see him as human
 
 This is a real difference from mainstream Christian belief. Christianity confesses one God in three persons, and Jesus' death and Resurrection are at the center of its faith.[^jesus-difference]
 
-## Questions people ask
-
-### God and the Prophet
-
-<details class="pamphlet-faq">
-<summary>Is Allah a different God?</summary>
-
-No. _Allah_ is the Arabic word for God. Muslims believe He is the same God who spoke to Abraham, Moses and Jesus.
-
-Arabic-speaking Christians also say Allah, and Arabic Bibles use it.[^one-god]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Do Muslims worship Muhammad?</summary>
-
-No. Muslims worship God alone. They believe Muhammad received the Qur'an, and they look to his life as an example of how to practice Islam.
-
-The Qur'an calls him a messenger and the final prophet, and it reminds readers that other messengers came before him. Muslims often say "peace be upon him" after his name out of respect.[^faq-muhammad]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>What do Sunni and Shia mean?</summary>
-
-Sunni and Shia are two major traditions within Islam. Both believe in one God, the Qur'an, and Muhammad as God's messenger.
-
-They split over who should lead the community after Muhammad's death.[^faq-sunni]
-
-</details>
-
-### Other faiths and society
-
-<details class="pamphlet-faq">
-<summary>Does everyone have to become Muslim?</summary>
-
-Muslims invite others to Islam. The Qur'an forbids compulsion in religion.
-
-It calls for justice even toward enemies, and kindness toward people who are at peace with Muslims.[^others]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Can people of other faiths live and worship freely?</summary>
-
-The Qur'an forbids compulsion in religion and tells Muslims to act justly even toward people they dislike. It calls for kindness and fairness toward those who have neither fought Muslims over their faith nor driven them out of their homes.
-
-Jews, Christians and other communities lived and worshiped under many Muslim governments. Their rights and restrictions differed by place and period.
-
-For example, an Ottoman reform edict in 1856 restated protections for religious communities and called for fair representation in their councils. The edict records what the government promised. It doesn't tell us how officials kept those promises.[^faq-freedom]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>What is Sharia, and what does it mean in the United States?</summary>
-
-Sharia is Islamic guidance on how to live. It covers prayer, fasting, charity, business and family life. Muslim scholars call their work of interpreting it _fiqh_.
-
-Interpretations differ. Some governments have written particular interpretations into their laws.
-
-In the U.S., a Muslim might fast during Ramadan or give zakat as part of their faith. Federal and state law decide people's legal rights and duties. The First Amendment protects religious practice and bars the government from setting up a religion.[^faq-sharia]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Does being Muslim imply a political agenda for the United States?</summary>
-
-No. Muslim Americans hold many different political views, and they have a long history here. In 1831, Omar Ibn Said, a Muslim scholar enslaved in North Carolina, wrote his autobiography in Arabic.
-
-In Pew's 2017 survey of U.S. Muslims, 92% said they were proud to be American. A person's religion tells you little about their political goals.[^faq-politics]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>What do U.S. Muslims say about violence against civilians?</summary>
-
-In a 2017 Pew survey, 76% of U.S. Muslims said targeting and killing civilians for a political, social or religious cause is never justified.
-
-The Qur'an tells believers to act justly even toward a group they dislike. In an authentic hadith, the Prophet forbade the killing of women and children in war.[^faq-violence]
-
-</details>
-
-### Women and family
-
-<details class="pamphlet-faq">
-<summary>What rights does the Qur'an give women?</summary>
-
-The Qur'an promises that God will never let the deeds of any of the faithful go to waste, whether they are men or women. It gives women a share of family inheritance and directs men to give the marriage gift to the bride herself. Inheritance shares depend on the family relationship and can differ between men and women.
-
-The Qur'an tells men to give the marriage gift to the bride herself.
-
-The Qur'an tells husbands to treat their wives honorably and permits a wife to seek release from marriage through _khulʿ_. An authentic hadith instructs that a woman be asked for her consent before marriage.
-
-How women experience these rights varies between families and societies.[^faq-women]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Do all Muslim women wear hijab? What happens if they don't?</summary>
-
-The Qur'an tells men and women to lower their gaze and guard their chastity. It also instructs women to draw their head coverings over their chests. Many Muslim women wear a headscarf, often called a hijab, as part of their faith. Others wear it sometimes or never, and Pew found all of these among U.S. Muslim women.
-
-The Qur'an's passage on modesty sets no worldly penalty for going without a headscarf. Government rules and social pressure vary by country. A UN investigation found that Iranian authorities used violence to enforce Iran's compulsory hijab law.[^faq-hijab]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Does the Qur'an give a husband the right to beat his wife?</summary>
-
-[Qur'an 4:34](https://quran.com/4/34?translations=85) deals with conflict between spouses. Many translations use the word "strike," and Muslim scholars disagree about what it allows.
-
-Some classical scholars allowed a limited physical act and put restrictions on it. Others read the verse as nonviolent, or point out that the Prophet's example rules out striking a spouse. Aisha said that Muhammad never struck a woman. The next verse calls for mediators when a marriage is at risk of breaking down.
-
-Egypt's Dar al-Ifta rejects using the verse to justify harming or humiliating a wife. Abuse is serious, and anyone facing it deserves safety and support.[^faq-434]
-
-</details>
-
-<details class="pamphlet-faq">
-<summary>Did the Prophet marry a child?</summary>
-
-In _Sahih al-Bukhari_, Aisha reports that the Prophet married her when she was six and that the marriage was consummated when she was nine. By today's ordinary use of the word, she was a child. The report describes her marriage and gives no general minimum age.
-
-The Qur'an gives no numerical minimum age for marriage. [Qur'an 4:6](https://quran.com/4/6?translations=85) discusses when to return an orphan's property and mentions both marriageable age and sound judgment. Some Muslim scholars draw on it to distinguish physical puberty from maturity for marriage. Classical jurists discussed marriage contracts involving minors. Some distinguished the contract from when the couple could live together, taking physical readiness and risk of harm into account.
-
-The International Islamic Fiqh Academy affirms that countries may set a marriage age to protect welfare, and its resolution calls for consent and safeguards. The UK's Ifta recommends 18 as the minimum even where local law permits an earlier marriage.[^faq-marriage]
-
-</details>
-
 ## Muslims in the U.S. and around the world
 
 About 2.0 billion people were Muslim in 2020. That is roughly 1 in 4 people worldwide (26%).
@@ -255,64 +390,17 @@ U.S. Muslims come from many backgrounds. No single racial or ethnic group is a m
 
 <PamphletFigure name="us-race" />
 
-## Visiting a mosque
-
-A mosque (_masjid_) is a place of prayer, and usually a community center too. In the U.S. many are called Islamic centers.
-
-Many mosques welcome visitors. If you're unsure where to go or what to do, ask someone when you arrive.[^mosque]
-
-- **Plan ahead.** You can [find mosques near you on a map](https://www.google.com/maps/search/mosque+near+me). Many list prayer times and opening hours online. It helps to call or email first. Some hold visiting hours or open houses.
-- **Dress modestly.** Men and women usually wear long sleeves and long pants or skirts. Skip shorts and sleeveless tops. Ask whether women visitors should bring a headscarf.
-- **Take off your shoes.** Leave them on the shelves by the prayer hall door. Slip-on shoes and clean socks make this easier.
-- **Washing areas.** You may see people washing before prayer. This is _wudu_, the ritual washing. Visitors who aren't praying don't need to do it.
-- **Men's and women's areas.** A mosque may have separate entrances or prayer areas for men and women.
-- **During prayer.** Sit quietly toward the back and silence your phone. Don't walk in front of anyone who is praying. A group prayer takes about 5 to 10 minutes. The Friday midday prayer (_jumu'ah_) is longer because it includes a sermon.
-- **Greetings.** You'll hear "_As-salamu alaykum_" (peace be upon you). The reply is "_Wa alaykum as-salam_" (and upon you be peace). Many Muslims shake hands only with people of the same gender, so let the other person go first.
-- **Photos.** Ask before you take pictures.
-
-## Becoming Muslim
-
-A person becomes Muslim by believing the _shahada_, the declaration of faith, and saying it sincerely. It is the first of the Five Pillars.[^shahada]
-
-<Shahada />
-
-The first half says that only God deserves worship. The second accepts Muhammad as God's messenger, which means following the guidance he brought.
-
-**You don't need witnesses.** Saying the shahada sincerely, even alone, is enough. Many people choose to say it at a mosque with others there, and some Islamic centers give a certificate. That is a choice, not a requirement.[^witnesses]
-
-### After saying the shahada
-
-Start by learning the daily prayers. Read the Qur'an in a translation you understand. If you have a mosque nearby, ask if it offers classes for new Muslims.
-
-Want to talk first? You can [reach me on TikTok](https://go.alphabravomedia.co/islam-tiktok).
-
-### What changes after you become Muslim
-
-Becoming Muslim wipes out what came before. The Prophet ﷺ told Amr ibn al-As that Islam erases the sins that came before it.[^clean-slate] You do not carry your past into this.
-
-It does not make life easy. Muslims still face hardship, stress and anxiety. The Qur'an says believers will be tested.[^test] The Prophet taught that the prophets were tried hardest, then those nearest to God.[^trials]
-
-What changes is the guidance. The Qur'an covers worship, money, marriage, grief and fear. Muslims learn who God is through His names and attributes. They also learn through the prophets' stories. Those prophets were mocked, afraid and bereaved, and they kept going. Truly it is in the remembrance of God that hearts find peace.[^remembrance]
-
-Some new Muslims feel isolated when family or friends do not share their faith. That is common. Find a local community early rather than waiting until you need one.
-
-Islam teaches that every child is born with the natural inclination to worship one God, and that parents and upbringing shape the religion a person follows.[^fitrah] Muslims see that inclination as what a person returns to, not a claim about your family or your past.
-
 ## Keep learning
 
-- **Read the Qur'an.** [Quran.com](https://go.alphabravomedia.co/islam-quran) has English translations with audio.
-- **Get a free copy.** If you're not Muslim and live in the USA, you can [order one free copy of _The Clear Quran_](https://go.alphabravomedia.co/islam-free-clear-quran). [The Quran Project translation](https://go.alphabravomedia.co/islam-quran-project) is also free for non-Muslims. It is written for beginners and has chapter introductions.
-- **Start with Surah Maryam.** [Chapter 19](https://quran.com/19?translations=85) tells the story of Mary and Jesus.
+**One thing to do this week:** read [the story of Mary and Jesus](https://quran.com/19/16-36?translations=85) in chapter 19. If it leaves you with a question, [ask me](#talk-to-someone).
+
 - **See the big picture.** [Why Islam isn't a new religion](https://go.alphabravomedia.co/islam-drawing-board) is the diagram I share during my live sessions.
-- **Browse the site.** The [home page](/) lists free Qur'an copies, books and video series about the prophets.
+- **Browse the site.** The [home page](/) has books, articles and more free Qur'an copies.
+- **Share the pamphlet.** [Print _Getting to Know Islam_](/printables/#getting-to-know-islam) at home or at a print shop.
 
 Prefer to watch? Start with one of these series.
 
 <LearningVideos videos={props.videos} variant="inline" />
-
-## Print copies to share
-
-Download [Getting to Know Islam](/printables/#getting-to-know-islam) for home printing or find the files and settings for a print shop.
 
 ## References
 
@@ -362,7 +450,17 @@ English Qur’an links select M. A. S. Abdel Haleem’s translation.
 
 [^faq-politics]: [Library of Congress, Omar Ibn Said Collection](https://www.loc.gov/exhibitions/treasures-from-the-library-of-congress/access-text/personal-narrative/), [Pew's U.S. Muslim identity survey](https://www.pewresearch.org/religious-landscape-study/2017/07/26/identity-assimilation-and-community/) and [Pew's survey of political views](https://www.pewresearch.org/religion/2017/07/26/political-and-social-views/), 2017.
 
-[^faq-violence]: [Pew survey on targeting civilians](https://www.pewresearch.org/religion/2017/07/26/terrorism-and-concerns-about-extremism/), 2017, and [Qur'an 5:8](https://quran.com/5/8?translations=85). Protection of women and children in war: [Sahih al-Bukhari 3015](https://sunnah.com/bukhari:3015).
+[^faq-violence]: [Pew survey on targeting civilians](https://www.pewresearch.org/religion/2017/07/26/terrorism-and-concerns-about-extremism/), 2017, and [Qur'an 5:8](https://quran.com/5/8?translations=85). Saving a life: [Qur'an 5:32](https://quran.com/5/32?translations=85). Protection of women and children in war: [Sahih al-Bukhari 3015](https://sunnah.com/bukhari:3015). Agreement on not targeting civilians: [Yaqeen Institute, "Is Islam a Conquest Ideology?"](https://yaqeeninstitute.org/read/paper/is-islam-a-conquest-ideology-on-jihad-war-peace).
+
+[^we]: [SeekersGuidance, "Why Does Allah Refer to Himself as 'We' in the Qur'an?"](https://seekersguidance.org/answers/general-counsel/why-does-allah-refer-to-himself-as-we-in-the-quran/)
+
+[^fatiha]: [Sahih al-Bukhari 756](https://sunnah.com/bukhari:756), on reciting Al-Fatihah in prayer.
+
+[^faq-crucifixion]: [Qur'an 4:157–158](https://quran.com/4/157-158?translations=85) and [53:38](https://quran.com/53/38?translations=85). Christian belief: [1 Corinthians 15](https://bible.usccb.org/bible/1corinthians/15).
+
+[^faq-jihad]: The struggle against one's own self: [Jami` at-Tirmidhi 1621](https://sunnah.com/tirmidhi:1621), graded sahih by Darussalam. Limits in fighting: [Qur'an 2:190](https://quran.com/2/190?translations=85). Meanings and rules: [Dar al-Ifta, "The Meaning of Jihad in Islam"](https://dar-alifta.org/en/article/details/10/the-meaning-of-jihad-in-islam) and [Yaqeen Institute, "Is Islam a Conquest Ideology?"](https://yaqeeninstitute.org/read/paper/is-islam-a-conquest-ideology-on-jihad-war-peace).
+
+[^faq-leaving]: [Qur'an 2:217](https://quran.com/2/217?translations=85), [4:137](https://quran.com/4/137?translations=85) and [2:256](https://quran.com/2/256?translations=85). The hadith behind the classical rulings: [Sahih al-Bukhari 6922](https://sunnah.com/bukhari:6922). The rulings and how scholars read them: [Jonathan Brown, "The Issue of Apostasy in Islam"](https://yaqeeninstitute.org/read/paper/the-issue-of-apostasy-in-islam), Yaqeen Institute. Laws today: [Pew Research Center](https://www.pewresearch.org/short-reads/2022/01/25/four-in-ten-countries-and-territories-worldwide-had-blasphemy-laws-in-2019-2/), which counted 22 countries with apostasy laws in 2019.
 
 [^faq-women]: [Qur'an 3:195](https://quran.com/3/195?translations=85), [4:4](https://quran.com/4/4?translations=85), [4:7](https://quran.com/4/7?translations=85), [4:11–12](https://quran.com/4/11-12?translations=85), [4:19](https://quran.com/4/19?translations=85) and [2:229](https://quran.com/2/229?translations=85). Consent: [Sahih al-Bukhari 5136](https://sunnah.com/bukhari:5136).
 

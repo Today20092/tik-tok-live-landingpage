@@ -11,6 +11,11 @@ const links = [
     active: current === '',
   },
   {
+    label: 'Getting to know Islam',
+    path: 'start/',
+    active: current === 'start',
+  },
+  {
     label: 'Articles',
     path: 'articles/',
     active:
@@ -132,7 +137,7 @@ const links = [
     .site-header_menu {
       display: none;
     }
-    @media (width < 40rem) {
+    @media (width < 48rem) {
       .site-header {
         padding-top: var(--space-2);
       }
