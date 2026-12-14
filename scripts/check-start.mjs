@@ -1,4 +1,4 @@
-/* global document, navigator */
+/* global document, navigator, setTimeout */
 import assert from 'node:assert/strict';
 import console from 'node:console';
 import { createRequire } from 'node:module';
@@ -19,6 +19,23 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error));
+
+  // A linked answer stays on screen when load ends while the page is moving.
+  for (const delay of [100, 200, 300, 450, 600]) {
+    const slow = await context.newPage();
+    await slow.route(/\.(woff2?|svg|png|webp|jpe?g)/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      await route.continue();
+    });
+    await slow.goto(base + '/start/#violence', { waitUntil: 'load' });
+    await slow.waitForTimeout(1200);
+    const box = await slow.locator('#violence').boundingBox();
+    assert.ok(
+      box.y >= 0 && box.y < 200,
+      `With ${delay}ms assets, the linked answer sits at ${box.y}px`
+    );
+    await slow.close();
+  }
 
   // A shared answer opens, on screen, and copies its own address.
   await page.goto(base + '/start/#violence', { waitUntil: 'networkidle' });

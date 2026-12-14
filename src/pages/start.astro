@@ -34,6 +34,11 @@ const jumps = [
 >
   <ArticleReadingTools />
   <ArticleMarginNotes />
+  <script is:inline>
+    // A smooth scroll still running at load adds its remaining distance to the
+    // correction below, so a linked page opens without one.
+    if (location.hash) document.documentElement.style.scrollBehavior = 'auto';
+  </script>
   <Section
     tag="main"
     paddingTop="small"
@@ -106,6 +111,7 @@ const jumps = [
   window.addEventListener('load', async () => {
     await document.fonts.ready;
     linked?.scrollIntoView({ behavior: 'instant' });
+    document.documentElement.style.scrollBehavior = '';
   });
   window.addEventListener('hashchange', openLinked);
 </script>
