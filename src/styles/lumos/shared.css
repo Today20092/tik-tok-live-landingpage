@@ -44,30 +44,12 @@
 .text-muted {
   color: var(--muted-foreground);
 }
-.text-caption {
-  font-size: var(--text-small);
-  line-height: 1.3333;
-}
 .text-small {
   font-size: var(--text-small);
   line-height: 1.4286;
 }
-.text-main {
-  font-size: var(--text-main);
-  line-height: 1.5;
-}
-.text-large {
-  font-size: var(--text-large);
-  line-height: 1.5556;
-}
 .weight-semibold {
   font-weight: 600;
-}
-.weight-medium {
-  font-weight: 500;
-}
-.weight-bold {
-  font-weight: 700;
 }
 .visually-hidden {
   position: absolute;
@@ -80,7 +62,6 @@
   white-space: nowrap;
   border: 0;
 }
-.is-hidden,
 [hidden]:not([hidden='until-found']) {
   display: none !important;
 }
@@ -95,21 +76,6 @@
 }
 .min-width-0 {
   min-width: 0;
-}
-.width-full {
-  width: 100%;
-}
-.height-full {
-  height: 100%;
-}
-.display-flex {
-  display: flex;
-}
-.display-grid {
-  display: grid;
-}
-.display-block {
-  display: block;
 }
 .control {
   display: inline-flex;
@@ -210,7 +176,7 @@
     gap: var(--space-4);
   }
   &::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--dialog-backdrop);
     backdrop-filter: blur(4px);
     overflow: hidden;
     overscroll-behavior: contain;

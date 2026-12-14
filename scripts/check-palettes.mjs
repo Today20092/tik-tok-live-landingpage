@@ -41,7 +41,6 @@ for (const [name, colors] of palettes) {
     'card',
     'secondary',
     'accent',
-    'support-hover',
   ]) {
     const bg = rgb(colors[background]);
     const pattern = rgb(colors['pattern-color']);

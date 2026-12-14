@@ -131,21 +131,6 @@
   flex-direction: column;
   gap: var(--space-3);
 }
-.quran-verse_p {
-  margin: 0px;
-  text-align: start;
-  font-family: 'Amiri Quran', serif;
-  font-size: var(--text-3xl);
-  line-height: 2.5;
-  line-height: 2.5;
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--tracking-normal);
-  overflow-wrap: normal;
-  @media (width >= 40rem) {
-    font-size: var(--text-4xl);
-    line-height: 2.5;
-  }
-}
 .quran-verse_p-2 {
   margin: 0px;
   font-size: var(--text-large);
@@ -177,21 +162,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-}
-.hadith-quote_p {
-  margin: 0px;
-  text-align: start;
-  font-family: 'Amiri Quran', serif;
-  font-size: var(--text-3xl);
-  line-height: 2.5;
-  line-height: 2.5;
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--tracking-normal);
-  overflow-wrap: normal;
-  @media (width >= 40rem) {
-    font-size: var(--text-4xl);
-    line-height: 2.5;
-  }
 }
 .hadith-quote_p-2 {
   margin: 0px;
@@ -513,14 +483,8 @@
 .u-min-h-11 {
   min-height: calc(var(--spacing) * 11);
 }
-.u-pb-4 {
-  padding-bottom: calc(var(--spacing) * 4);
-}
 .u-mb-6 {
   margin-bottom: calc(var(--spacing) * 6);
-}
-.u-mb-8 {
-  margin-bottom: calc(var(--spacing) * 8);
 }
 
 /* Individual articles can use the margins without widening other site pages. */

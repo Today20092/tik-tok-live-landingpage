@@ -10,28 +10,13 @@
 @import './lumos/pamphlet.css' layer(components);
 
 :root {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 .typeset-article {
@@ -41,15 +26,6 @@
   --typeset-size: clamp(1rem, 0.875rem + 0.5vw, 1.125rem);
   --typeset-leading: 1.8;
   --typeset-flow: 1.4em;
-}
-
-.income-wellbeing-chart {
-  --income-affect: #087e95;
-  --income-life: #a56315;
-}
-.dark .income-wellbeing-chart {
-  --income-affect: #67d3e8;
-  --income-life: #e9b16b;
 }
 
 html {

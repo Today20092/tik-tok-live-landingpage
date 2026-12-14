@@ -1,5 +1,12 @@
 /* Site values override the pinned Lumos defaults in the base layer. */
 :root {
+  /* Lumos swatches, used where the site does not override a theme. */
+  --light-100: #ffffff;
+  --light-300: #d9d9d9;
+  --dark-900: #1f1d1e;
+  --brand-500: #c6fb50;
+  --brand-text: var(--dark-900);
+  /* Ko-fi brand orange and its text. */
   --support-accent: #ff6433;
   --support-foreground: #202020;
   --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
@@ -17,7 +24,6 @@
   --space-7: 1.75rem;
   --space-8: 2rem;
   --site-margin: clamp(1.25rem, 0.65rem + 2vw, 2rem);
-  --site-gutter: var(--space-4);
   --max-width-main: 64rem;
   --max-width-small: 48rem;
   --section-space-small: var(--space-5);
@@ -65,7 +71,15 @@
   --control-height: 2.75rem;
   --focus-width: 0.1875rem;
   --focus-offset: 0.25rem;
+  --shadow-small: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-popover: 0 4px 20px rgb(0 0 0 / 0.2);
+  --mark: oklch(0.86 0.17 95);
   --paper-depth: 4px 4px 0 var(--paper-shadow), 5px 5px 0 var(--paper-edge);
+}
+
+/* Set on the pseudo-element: older browsers do not inherit tokens into it. */
+::backdrop {
+  --dialog-backdrop: rgb(0 0 0 / 0.35);
 }
 
 :root,
@@ -84,17 +98,17 @@
   --muted: #f4f1e8;
   --muted-foreground: #45433e;
   --accent: #e7efee;
-  --accent-foreground: #161918;
   --destructive: #b42318;
   --border: #c8d1cf;
   --input: #737875;
   --ring: #335966;
   --paper-shadow: #e9e6dc;
   --paper-edge: #a7b2ad;
-  --support-hover: #f0ebe0;
   --pattern-color: #527d84;
   /* Pamphlet terracotta: decorative marks only (4.4:1 on the light ground). */
   --highlight: #a76038;
+  --income-affect: #087e95;
+  --income-life: #a56315;
 }
 
 .dark,
@@ -114,16 +128,16 @@
   --muted: #1a2427;
   --muted-foreground: #b4b0a6;
   --accent: #213236;
-  --accent-foreground: #ece9e1;
   --border: #3d5056;
   --input: #7f9095;
   --ring: #9cc6d2;
   --destructive: #ffaca6;
   --paper-shadow: #0b1113;
   --paper-edge: #3d5056;
-  --support-hover: #1f2b2e;
   --pattern-color: #6f9aa3;
   --highlight: #e3a27c;
+  --income-affect: #67d3e8;
+  --income-life: #e9b16b;
 }
 
 :root,
@@ -131,12 +145,8 @@
 .theme-light,
 .theme-dark {
   --text: var(--foreground);
-  --background-2: var(--secondary);
-  --background-3: var(--card);
-  --background-skeleton: var(--secondary);
   --button-background: var(--primary);
   --button-text: var(--primary-foreground);
-  --button-border: transparent;
   --button-background-hover: color-mix(
     in srgb,
     var(--primary),
@@ -171,34 +181,22 @@
   --leading-relaxed: 1.625;
   --text-xl: 1.25rem;
   --text-xl--line-height: calc(1.75 / 1.25);
-  --container-xs: 20rem;
   --text-xs: 0.75rem;
   --text-xs--line-height: calc(1 / 0.75);
   --text-3xl: 1.875rem;
-  --text-3xl--line-height: calc(2.25 / 1.875);
   --text-4xl: 2.25rem;
   --leading-tight: 1.25;
   --color-black: #000;
   --color-white: #fff;
   --text-2xl: 1.5rem;
-  --text-2xl--line-height: calc(2 / 1.5);
   --leading-snug: 1.375;
   --aspect-video: 16 / 9;
   --container-xl: 36rem;
-  --font-weight-normal: 400;
-  --tracking-normal: 0em;
   --container-3xl: 48rem;
   /* Article body measure: about 70-75 characters of 18px Source Sans 3. */
   --article-measure: 40rem;
   --container-6xl: 72rem;
-  --color-stone-900: oklch(21.6% 0.006 56.043);
-  --container-sm: 24rem;
-  --container-md: 28rem;
   --container-2xl: 42rem;
-  --container-4xl: 56rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --tracking-widest: 0.1em;
   --radius-2xl: 1rem;
   --radius-3xl: 1.5rem;
 }
