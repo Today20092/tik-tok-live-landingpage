@@ -11,8 +11,6 @@ const exceptions = new Set([
   'styles/lumos/tokens.css',
   // The pamphlet's own palette: token values scoped to /start.
   'styles/lumos/pamphlet.css',
-  // Temporary: feat/printables-grid is rewriting this page. Remove once its shadows use --shadow-small.
-  'pages/printables.astro',
 ]);
 
 const literal =
