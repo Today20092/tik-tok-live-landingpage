@@ -18,7 +18,9 @@ Actions runs validation only. No deployment API token is stored in GitHub.
 One Pages Function, `functions/api/live.ts`, answers `/api/live` with whether
 Ayoub is live on TikTok. Everything else is static. It reads an unofficial
 TikTok endpoint, so any failure returns `unknown` and the banner keeps its
-neutral wording. `astro dev` does not run it; after `pnpm build`, use
+neutral wording. **TikTok answers Cloudflare with 403** (tested on the preview,
+December 24, 2026), so in production it always returns `unknown` until something
+outside Cloudflare supplies the status. `astro dev` does not run it; after `pnpm build`, use
 `pnpx wrangler pages dev dist`. Run `pnpm test:live` after changing it.
 
 Draft articles are excluded from production. Preview them with `pnpm dev`.
