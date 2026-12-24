@@ -1,6 +1,6 @@
 ---
 import Scene from '@/components/ui/Scene.astro';
-import floorLight from '@/assets/photos/floor-light.jpg';
+import { stars } from '@/lib/stars';
 ---
 
 <!-- LiveStatus turns this button into "Join the live" while he is live. -->
@@ -8,10 +8,54 @@ import floorLight from '@/assets/photos/floor-light.jpg';
   <Scene
     headingId="closing-title"
     href="https://go.alphabravomedia.co/islam-tiktok"
-    image={floorLight}
     clear
     title="Come and listen"
     description="Follow along, and TikTok can tell you when I go live."
     action="Follow on TikTok"
-  />
+  >
+    <!-- The page's night ends here: the stars fade and the horizon warms. -->
+    <div class="dawn" aria-hidden="true">
+      <svg class="dawn_stars" width="100%" height="100%">
+        {stars(40, 99).map(({ x, y, r, glow }) => (
+          <circle cx={x} cy={y} r={r} opacity={glow} />
+        ))}
+      </svg>
+      <div class="dawn_light"></div>
+      <div class="dawn_land"></div>
+    </div>
+  </Scene>
 </div>
+
+<style>
+  @layer components {
+    .dawn,
+    .dawn > * {
+      position: absolute;
+      inset: 0;
+    }
+    .dawn {
+      z-index: -3;
+      overflow: clip;
+      mask: linear-gradient(to bottom, transparent, var(--night) 30%);
+    }
+    .dawn_stars {
+      fill: var(--foreground);
+      opacity: 0.25;
+    }
+    .dawn_light {
+      background: radial-gradient(
+        ellipse 90% 62% at 50% 100%,
+        color-mix(in oklab, var(--lamp) 85%, transparent),
+        color-mix(in oklab, var(--light-sunset) 34%, transparent) 45%,
+        transparent
+      );
+    }
+    /* The dark land meets the footer, so the light ends on a horizon. */
+    .dawn > .dawn_land {
+      inset: auto -10% -4rem;
+      height: 9rem;
+      background: var(--background);
+      border-radius: 50% 50% 0 0;
+    }
+  }
+</style>

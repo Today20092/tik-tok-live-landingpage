@@ -31,7 +31,7 @@ The homepage is always dark (Ayoub, December 2026): `HubPage`'s `night` prop set
 
 ## Motion
 
-`src/scripts/home-motion.ts` owns the homepage's motion, with GSAP ScrollTrigger. There are two kinds, plus a few details that happen once: a shooting star over the desert, and the last light coming up at the end.
+`src/scripts/home-motion.ts` owns the homepage's motion, with GSAP ScrollTrigger. There are two kinds, plus a few details that happen once: a shooting star over the desert, an eight-point star whose stars join up where the night sky begins (`NightSky`), and the dawn that ends the page (`Closing`).
 
 - **Arrivals play once** when they come into view and always finish, on a long ease-out. Tying an arrival to the scroll position left things half-turned where the visitor stopped, and felt rough.
 - **Full-width photos drift** with the scroll behind their words, and the far side of every arch and window shifts as the visitor scrolls or moves the mouse (`--look-x`, `--look-y`), so an opening looks deep. Keep the movement in `OneMessage` 2D: a 3D transform there put each prophet's words on a separate graphics layer, which a phone short of memory can fail to paint.
@@ -39,6 +39,8 @@ The homepage is always dark (Ayoub, December 2026): `HubPage`'s `night` prop set
 The prophets' windows lighting up in order are the big moment, so keep the other arrivals quieter. No effect runs for more than five seconds on its own. Books turn in with the cover ajar and open a little on hover; keep the swing small, because a wide one covers the title beside it. Text never moves or hides, scripture never tilts, and everything sits inside the `prefers-reduced-motion: no-preference` block. CSS owns the resting pose and hover; `--ease-settle` is the shared curve.
 
 `src/scripts/window-light.ts` draws the welcome photo in depth with one WebGL shader and rests five seconds after the visitor stops moving; the photo itself is the fallback. Pages cross-fade with `@view-transition`, and `ArticleCover` keeps one pattern and one transition name per article, so its arch glides from a list into the article. The arch is a pair of doors: ajar when pointed at, focused or pressed, and `open` on the article, where they swing wide during the glide. Nothing delays the page.
+
+The welcome opens with "السلام عليكم" written once in gold, right to left. It is a shape (`src/assets/salam.svg`, drawn from Amiri Quran), so the first screen waits for no font, and the English line under it says the same. The lantern on the live card is lit only while Ayoub is live, so never light it as decoration.
 
 The welcome light follows the visitor's clock: `data-time` on `.home-welcome` picks a tint (`--light-*`) and warmth over the photo and the shader alike. `.lamp-glow` is a faint light that follows the mouse on the homepage and shows for a moment where a finger taps; it passes over text, so keep it faint.
 
