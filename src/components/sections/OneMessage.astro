@@ -77,8 +77,12 @@ const prophets = [
     <ol class="message_prophets">
       {prophets.map(({ name, arabic, brought, words, source, url }, index) => (
         <li style={`--i: ${index}`}>
-          <span class="message_window arch" aria-hidden="true">
-            <span lang="ar" dir="rtl">
+          <span class="message_window" aria-hidden="true">
+            <!-- The wall's thickness, one thin layer behind another. -->
+            {[4, 3, 2, 1].map((layer) => (
+              <span class="message_wall arch" style={`--layer: ${layer}`} />
+            ))}
+            <span class="message_light arch" lang="ar" dir="rtl">
               {arabic}
             </span>
           </span>
@@ -173,9 +177,23 @@ const prophets = [
       gap: var(--space-5);
     }
     .message_window {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      transform: perspective(40rem) rotateY(var(--turn, 20deg));
+    }
+    .message_window > * {
+      position: absolute;
+      inset: 0;
+    }
+    .message_wall {
+      background: color-mix(in oklab, var(--lamp) 38%, var(--night));
+      transform: translateZ(calc(var(--layer) * -0.2rem));
+    }
+    .message_light {
       display: grid;
       place-items: center;
-      aspect-ratio: 4 / 5;
       padding-top: 12%;
       background: linear-gradient(
         to bottom,
@@ -275,27 +293,13 @@ const prophets = [
       }
     }
     @media (width >= 64rem) {
+      /* A gentle curve around the visitor. */
+      .message_window {
+        --turn: calc((2.5 - var(--i)) * 9deg);
+      }
       .message_prophets {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: var(--space-4);
-      }
-    }
-    /* The windows light up in the order the prophets came. */
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .message_window {
-          animation-name: window-lights;
-          animation-timing-function: ease-out;
-          animation-fill-mode: both;
-          animation-timeline: view();
-          animation-range: cover calc(5% + var(--i) * 3%) cover
-            calc(25% + var(--i) * 3%);
-        }
-      }
-    }
-    @keyframes window-lights {
-      from {
-        filter: brightness(0.35);
       }
     }
   }

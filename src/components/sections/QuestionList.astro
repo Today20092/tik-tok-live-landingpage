@@ -113,39 +113,6 @@ const questions = [
       /* Dimmer and warmer, to sit with the other night photos. */
       filter: brightness(0.85) sepia(0.15);
     }
-    /* Cnippet's scroll-image-reveal (ui.cnippet.dev) without its script: the
-       picture rises into the arch as it scrolls to the middle. */
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .questions_photo,
-        .questions_photo img {
-          animation-name: photo-rises;
-          animation-timing-function: linear;
-          animation-fill-mode: both;
-          animation-timeline: view();
-          animation-range: cover 5% cover 45%;
-        }
-        .questions_photo img {
-          animation-name: photo-settles;
-        }
-      }
-    }
-    @keyframes photo-rises {
-      from {
-        clip-path: inset(100% 0 0);
-      }
-      to {
-        clip-path: inset(0);
-      }
-    }
-    @keyframes photo-settles {
-      from {
-        scale: 1.2;
-      }
-      to {
-        scale: 1;
-      }
-    }
     @media (width >= 48rem) {
       .questions {
         grid-template-columns: 19rem minmax(0, 1fr);

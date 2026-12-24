@@ -42,6 +42,6 @@ import { IconSun, IconMoon } from '@tabler/icons-react';
   });
   // Keep other open tabs in step with the remembered choice.
   window.addEventListener('storage', (event) => {
-    if (event.key === 'theme') apply(event.newValue === 'dark');
+    if (event.key === 'theme') apply(event.newValue !== 'light');
   });
 </script>

@@ -75,7 +75,7 @@ const structuredData = {
 };
 ---
 
-<html lang="en" class={night ? 'dark night' : undefined}>
+<html lang="en" class:list={['dark', { night }]}>
   <head>
     <meta charset="utf-8" />
     <link
@@ -104,20 +104,20 @@ const structuredData = {
       href={serifFont}
       crossorigin
     />
-    {/* raw-color-ok: meta tags cannot read CSS tokens; matches dark --background and light --primary. */}
-    <meta name="theme-color" content={night ? '#0d2832' : '#245769'} />
+    {/* raw-color-ok: meta tags cannot read CSS tokens; matches dark --background. */}
+    <meta name="theme-color" content="#0d2832" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Light is the default; dark is an explicit, remembered choice (see docs/lumos-design-system.md). -->
-    <meta name="color-scheme" content={night ? 'dark' : 'light'} />
+    <!-- Dark is the default; light is an explicit, remembered choice (see docs/lumos-design-system.md). -->
+    <meta name="color-scheme" content="dark" />
     {!night && <script is:inline>
       try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="color-scheme"]').content = 'dark';
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="color-scheme"]').content = 'light';
           const bar = document.querySelector('meta[name="theme-color"]');
-          // raw-color-ok: runs before the styles load; matches dark --background.
-          bar.content = '#0d2832';
+          // raw-color-ok: runs before the styles load; matches light --primary.
+          bar.content = '#245769';
         }
       } catch {
         /* The default palette remains usable without storage. */

@@ -50,6 +50,9 @@
   --pattern-deep: oklch(0.3835 0.0563 170.6);
   --pattern-clay: oklch(0.4787 0.1096 42.3);
   --pattern-ink: oklch(0.3601 0.0397 221.5);
+  /* Spines of the two live books, a shade below their covers. */
+  --book-clear: oklch(0.25 0.065 15);
+  --book-hadith: oklch(0.38 0.11 22);
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;

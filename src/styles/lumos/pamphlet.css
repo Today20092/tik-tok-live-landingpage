@@ -18,7 +18,7 @@ html:not(.dark):has(.start-page) {
   margin-bottom: var(--space-8);
 }
 .start-hero_art {
-  width: 4.75rem;
+  width: 7.5rem;
   height: auto;
 }
 .start-hero_rule {

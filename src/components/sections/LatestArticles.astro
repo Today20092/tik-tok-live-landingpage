@@ -2,15 +2,12 @@
 import { getCollection } from 'astro:content';
 import { IconArrowRight } from '@tabler/icons-react';
 import { readingTime } from '@/lib/reading-time';
-import rosettes from '@/assets/patterns/rosettes.svg?url';
-import tenfold from '@/assets/patterns/tenfold.svg?url';
-import twelvefold from '@/assets/patterns/twelvefold.svg?url';
+import ArticleCover from '@/components/article/ArticleCover.astro';
 
 const articles = (
   await getCollection('articles', ({ data }) => !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const base = import.meta.env.BASE_URL;
-const patterns = [twelvefold, rosettes, tenfold];
 ---
 
 {articles.length > 0 && (
@@ -29,14 +26,10 @@ const patterns = [twelvefold, rosettes, tenfold];
       </a>
     </div>
     <ol class="article-tiles">
-      {articles.slice(0, 3).map((article, index) => (
+      {articles.slice(0, 3).map((article) => (
         <li>
           <a href={`${base}articles/${article.id}/`} class="article-tile">
-            <span
-              class="article-tile_cover arch"
-              style={`--pattern: url("${patterns[index]}")`}
-              aria-hidden="true"
-            />
+            <ArticleCover id={article.id} />
             <span class="article-tile_text">
               <h3>{article.data.title}</h3>
               <span class="article-tile_time">
@@ -67,27 +60,6 @@ const patterns = [twelvefold, rosettes, tenfold];
       height: 100%;
       color: var(--foreground);
     }
-    .article-tile_cover {
-      position: relative;
-      aspect-ratio: 1;
-      overflow: clip;
-      background: var(--tile, var(--pattern-deep));
-    }
-    .article-tile_cover::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--lamp);
-      mask: var(--pattern) center / 9rem;
-      opacity: 0.75;
-      transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    li:nth-child(2) .article-tile_cover {
-      --tile: var(--pattern-clay);
-    }
-    li:nth-child(3) .article-tile_cover {
-      --tile: var(--pattern-ink);
-    }
     .article-tile_text {
       min-width: 0;
       overflow-wrap: anywhere;
@@ -105,14 +77,6 @@ const patterns = [twelvefold, rosettes, tenfold];
       .article-tile:hover h3 {
         text-decoration: underline;
         text-underline-offset: 0.2em;
-      }
-      .article-tile:hover .article-tile_cover::before {
-        scale: 1.12;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .article-tile_cover::before {
-        transition: none;
       }
     }
     @media (width >= 48rem) {

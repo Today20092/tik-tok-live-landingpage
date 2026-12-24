@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import HubPage from '@/layouts/HubPage.astro';
 import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import Scene from '@/components/ui/Scene.astro';
 import ArticleList from '@/components/article/ArticleList.astro';
-import { IconSearch } from '@tabler/icons-react';
+import bookStand from '@/assets/photos/book-stand.jpg';
 import { categorySlug } from '@/lib/category';
 const base = import.meta.env.BASE_URL;
 const articles = (
@@ -26,18 +26,16 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
     gap="0"
     class="page-section article-index"
   >
-    <header class="u-pb-7">
-      <Heading tag="h1" class="page-title">
-        Articles & understanding
-      </Heading>
-      <p class="index_p">Reading notes and explanations from the live.</p>
-      <a
-        href={`${base}search/`}
-        class="control control-outline article-index-search"
-      >
-        <IconSearch size={18} aria-hidden="true" /> Search the site
-      </a>
-    </header>
+    <Scene
+      opening
+      clear
+      headingId="articles-index-title"
+      image={bookStand}
+      title="Articles & understanding"
+      description="Reading notes and explanations from the live."
+      href={`${base}search/`}
+      action="Search the site"
+    />
     {articles.length ? (
       [...groups].map(([category, entries]) => (
         <section
@@ -65,19 +63,15 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
 
 <style>
   @layer components {
-    .article-index-search {
-      margin-top: var(--space-5);
-    }
     .article-index-group {
       scroll-margin-top: var(--space-5);
-      padding-top: var(--space-6);
-      border-top: 1px solid var(--border);
+      padding-top: var(--space-8);
     }
     .article-index-group + .article-index-group {
-      margin-top: var(--space-8);
+      margin-top: 3.5rem;
     }
     .article-index-group > h2 {
-      margin: 0 0 var(--space-4);
+      margin: 0 0 var(--space-6);
       font-size: var(--text-2xl);
       line-height: var(--leading-tight);
     }

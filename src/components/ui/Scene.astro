@@ -1,6 +1,6 @@
 ---
 // A full-width photo scene with a title, a short line and one link. Its edges
-// fade into the night page, so it needs a page with HubPage's `night` theme.
+// fade into the dark page; on a light page it stays a dark band.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
@@ -14,6 +14,8 @@ interface Props {
   action?: string;
   /** Which part of the photo to keep, as a CSS object-position. */
   position?: string;
+  /** The page's own title, at the top of a page. */
+  opening?: boolean;
   /** Keep the text off the subject: above it, or beside it on wide screens. */
   clear?: boolean;
 }
@@ -26,11 +28,16 @@ const {
   action,
   position = '50% 50%',
   clear = false,
+  opening = false,
 } = Astro.props;
+const Title = opening ? 'h1' : 'h2';
 ---
 
 <section
-  class:list={['scene', { 'scene--clear': clear }]}
+  class:list={[
+    'scene dark',
+    { 'scene--clear': clear, 'scene--opening': opening },
+  ]}
   aria-labelledby={headingId}
 >
   <div class="scene_photo">
@@ -41,18 +48,19 @@ const {
       sizes={
         clear ? '(width >= 48rem) 68vw, 150vw' : '(width >= 48rem) 100vw, 230vw'
       }
-      loading="lazy"
+      loading={opening ? 'eager' : 'lazy'}
       style={`object-position: ${position}`}
     />
   </div>
   <div class="scene_text">
-    <h2 id={headingId} class="scene_title">
+    <Title id={headingId} class="scene_title">
       {title}
-    </h2>
+    </Title>
     <p>{description}</p>
     {href && (
       <a href={href} class="control control-primary">
-        {action} <span aria-hidden="true">↗</span>
+        {action}
+        {href.startsWith('http') && <span aria-hidden="true">↗</span>}
       </a>
     )}
   </div>
@@ -68,6 +76,9 @@ const {
       margin-inline: calc(50% - 50vw);
       overflow: clip;
       background: var(--background);
+    }
+    .scene {
+      color: var(--foreground);
     }
     .scene_photo {
       position: absolute;
@@ -137,7 +148,16 @@ const {
       filter: contrast(1.15);
       mix-blend-mode: screen;
     }
+    .scene--opening.scene--clear {
+      min-height: 24rem;
+    }
+    .scene--opening .scene_text {
+      padding-block: var(--space-8);
+    }
     @media (width >= 48rem) {
+      .scene--opening.scene--clear {
+        min-height: 26rem;
+      }
       .scene_text {
         padding-inline: var(--space-8);
       }
@@ -161,27 +181,6 @@ const {
             transparent
           );
         mask-composite: intersect;
-      }
-    }
-    /* The camera settles as the scene passes. */
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .scene_photo img {
-          /* Longhands: the minifier folds a shorthand and the timeline into one
-             declaration that browsers reject. */
-          animation-name: scene-drift;
-          animation-timing-function: linear;
-          animation-fill-mode: both;
-          animation-timeline: view();
-        }
-      }
-    }
-    @keyframes scene-drift {
-      from {
-        scale: 1.12;
-      }
-      to {
-        scale: 1;
       }
     }
   }

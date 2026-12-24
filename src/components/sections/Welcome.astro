@@ -11,15 +11,17 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <header class="home-welcome">
-  <Image
-    src={windowLight}
-    alt=""
-    class="home-welcome_photo"
-    widths={[480, 750, 1000, 1500]}
-    sizes="(width >= 48rem) 50vw, (width >= 26rem) 27rem, 104vw"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <!-- scripts/window-light.ts draws the same photo in depth over this one. -->
+  <div class="home-welcome_light" aria-hidden="true">
+    <Image
+      src={windowLight}
+      alt=""
+      widths={[480, 750, 1000, 1500]}
+      sizes="(width >= 48rem) 50vw, (width >= 26rem) 27rem, 104vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
   <div class="home-welcome_inner">
     <h1 class="home-welcome_title">Learn about Islam with me, live</h1>
     <p class="home-welcome_intro">
@@ -64,19 +66,27 @@ const base = import.meta.env.BASE_URL;
     }
     /* The window stands to the right of the title; its light falls on the floor
        above the live card, then fades into the page. */
-    .home-welcome_photo {
+    .home-welcome_light {
       position: absolute;
       top: 0;
       right: max(-33%, -8.5rem);
       z-index: -1;
       width: min(104%, 27rem);
-      max-width: none;
-      height: auto;
+      aspect-ratio: 1500 / 2265;
       /* Drops the photo's black into the page colour. */
       filter: contrast(1.15) brightness(1) blur(0);
       mix-blend-mode: screen;
       mask: linear-gradient(to bottom, var(--night) 68%, transparent 88%);
       animation: light-arrives 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .home-welcome_light > :global(*) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .home-welcome_light > :global(canvas) {
+      animation: canvas-arrives 1.2s ease-out;
     }
     .home-welcome_title {
       max-width: 57%;
@@ -130,7 +140,7 @@ const base = import.meta.env.BASE_URL;
     }
     /* Enlarged text needs the whole width, so the photo steps back. */
     @container (width < 20rem) {
-      .home-welcome_photo {
+      .home-welcome_light {
         opacity: 0.2;
       }
       .home-welcome_title,
@@ -161,7 +171,7 @@ const base = import.meta.env.BASE_URL;
         grid-template-columns: minmax(0, 35rem);
         padding: 5rem var(--space-8) 4.5rem;
       }
-      .home-welcome_photo {
+      .home-welcome_light {
         top: 0;
         right: max(-9rem, calc(50% - 38rem));
         width: auto;
@@ -177,13 +187,18 @@ const base = import.meta.env.BASE_URL;
         font-size: var(--text-main);
       }
     }
+    @keyframes canvas-arrives {
+      from {
+        opacity: 0;
+      }
+    }
     @keyframes light-arrives {
       from {
         filter: contrast(1.15) brightness(0.25) blur(6px);
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .home-welcome_photo {
+      .home-welcome_light {
         animation: none;
       }
     }

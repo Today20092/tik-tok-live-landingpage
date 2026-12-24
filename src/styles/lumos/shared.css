@@ -348,3 +348,18 @@ html:has(.contents-sheet[open]) {
     scale: none;
   }
 }
+
+@layer components {
+  /* The arch from the pamphlet and postcards, stretched to any picture. */
+  .arch {
+    mask: url('../../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* Warm light pooled behind an object on the night page. */
+  .lamplight {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--lamp) 22%, transparent),
+      transparent
+    );
+  }
+}
