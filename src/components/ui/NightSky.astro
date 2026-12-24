@@ -1,17 +1,20 @@
 ---
 // Deeper night with stars, behind whatever is inside. The stars stay still while
 // the content scrolls in front of them, which is what makes the sky look far.
-const stars = (count: number, seed: number) => {
-  // Seeded, so every build draws the same sky.
-  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  return Array.from({ length: count }, () => ({
-    x: `${(next() * 100).toFixed(1)}%`,
-    y: `${(next() * 100).toFixed(1)}%`,
-    r: (0.5 + next() ** 3 * 1.1).toFixed(2),
-    glow: (0.25 + next() * 0.6).toFixed(2),
-  }));
-};
+import { stars } from '@/lib/stars';
+
 const layers = [stars(90, 7), stars(28, 2026)];
+// The eight points of the khatam, the star two turned squares make.
+const points = Array.from({ length: 8 }, (_, i) => {
+  const angle = (i * Math.PI) / 4;
+  return [50 + 42 * Math.sin(angle), 50 - 42 * Math.cos(angle)].map((n) =>
+    n.toFixed(2)
+  );
+});
+const squares = [0, 1].map(
+  (first) =>
+    `M${[0, 2, 4, 6].map((i) => points[i + first].join(' ')).join('L')}Z`
+);
 ---
 
 <div class="night-sky">
@@ -26,6 +29,14 @@ const layers = [stars(90, 7), stars(28, 2026)];
       ))}
     </div>
   </div>
+  <svg class="night-sky_khatam" viewBox="0 0 100 100" aria-hidden="true">
+    {squares.map((d) => (
+      <path d={d} pathLength="100" />
+    ))}
+    {points.map(([cx, cy]) => (
+      <circle cx={cx} cy={cy} r="1.6" />
+    ))}
+  </svg>
   <slot />
 </div>
 
@@ -53,22 +64,36 @@ const layers = [stars(90, 7), stars(28, 2026)];
       top: 0;
       height: 100svh;
     }
-    .night-sky svg {
+    .night-sky_view svg {
       position: absolute;
       inset: 0;
       fill: var(--foreground);
     }
+    /* Stars that join into one figure as the visitor arrives. */
+    .night-sky_khatam {
+      display: block;
+      width: 11rem;
+      margin: var(--space-8) auto 0;
+      overflow: visible;
+      fill: var(--foreground);
+    }
+    .night-sky_khatam path {
+      fill: none;
+      stroke: var(--lamp);
+      stroke-width: 0.6;
+      stroke-linejoin: round;
+    }
     /* Beside text on a phone, a bright star reads as a stray dot. */
     @media (width < 48rem) {
-      .night-sky svg {
+      .night-sky_view svg {
         opacity: 0.5;
       }
-      .night-sky circle:nth-child(2n) {
+      .night-sky_view circle:nth-child(2n) {
         display: none;
       }
     }
     /* The nearer stars move a little as the visitor looks around. */
-    .night-sky svg:last-child {
+    .night-sky_view svg:last-child {
       fill: var(--lamp);
       transform: translate3d(
         calc(var(--look-x, 0) * 0.75rem),

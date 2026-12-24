@@ -26,6 +26,14 @@ import portrait from '@/assets/ayoub-portrait.jpg';
       There's no set time. Follow to get notified.
     </p>
   </div>
+  <!-- Hangs from the card's edge; its flame is lit only while he is live. -->
+  <svg class="live-status_lantern" viewBox="0 0 40 84" aria-hidden="true">
+    <path d="M20 0V22M10 34 20 20 30 34V66L25 74H15L10 66ZM10 34H30M10 66H30"></path>
+    <path
+      class="live-status_flame"
+      d="M20 37C29 48 28 62 20 62S11 48 20 37Z"
+    ></path>
+  </svg>
   <a
     class="control control-primary live-status_action"
     href="https://go.alphabravomedia.co/islam-tiktok"
@@ -93,8 +101,9 @@ import portrait from '@/assets/ayoub-portrait.jpg';
 <style>
   @layer components {
     .live-status {
+      position: relative;
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: var(--space-3) var(--space-4);
       padding: var(--space-4);
@@ -144,6 +153,43 @@ import portrait from '@/assets/ayoub-portrait.jpg';
         box-shadow: 0 0 0 0.75rem transparent;
       }
     }
+    .live-status_lantern {
+      align-self: start;
+      width: 2.25rem;
+      margin-top: calc(-1 * var(--space-4));
+      overflow: visible;
+      fill: none;
+      stroke: color-mix(in oklab, var(--lamp) 55%, var(--card));
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+    .live-status_flame {
+      fill: var(--lamp);
+      stroke: none;
+      opacity: 0;
+      transition: opacity 2.5s var(--ease-settle);
+    }
+    /* Its light on the card, under the words. */
+    .live-status::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 5rem at calc(100% - 2.125rem) 3.25rem,
+        color-mix(in oklab, var(--lamp) 21%, transparent),
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 2.5s var(--ease-settle);
+    }
+    .live-status > * {
+      position: relative;
+    }
+    [data-live='live'] .live-status_flame,
+    .live-status[data-live='live']::before {
+      opacity: 1;
+    }
     .live-status_note {
       color: var(--muted-foreground);
       font-size: var(--text-small);
@@ -165,12 +211,21 @@ import portrait from '@/assets/ayoub-portrait.jpg';
     [data-live='live'] .live-status_portrait img {
       outline-color: var(--destructive);
     }
+    /* Enlarged text needs the room. */
+    @container (width < 20rem) {
+      .live-status_lantern {
+        display: none;
+      }
+    }
     @media (width >= 40rem) {
       .live-status {
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
       }
       .live-status_action {
         grid-column: auto;
+      }
+      .live-status_lantern {
+        order: 1;
       }
     }
   }
