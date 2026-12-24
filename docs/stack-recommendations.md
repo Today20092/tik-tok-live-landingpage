@@ -22,7 +22,7 @@ The highest-value additions are not npm packages:
 | Interactivity | React 19 via `@astrojs/react` | Keep, but hydrate only what truly needs browser state. |
 | Styling | Tailwind CSS 4 through `@tailwindcss/vite` | Keep. Already configured in the supported Vite shape. |
 | Content | Astro Content Layer collections with Zod schemas | Keep. It already validates link and drawing data at build time. |
-| Icons | `lucide-react` | Keep. Replacing an existing icon family would add churn without user value. |
+| Icons | `@tabler/icons-react` | The one icon family in use. |
 | SEO | Canonical, description, Open Graph, Twitter cards, JSON-LD, robots, sitemap | Keep the manual metadata; no SEO package is needed. |
 | Hosting | Static output intended for Cloudflare Pages | Keep static output; no Cloudflare adapter is needed. |
 | UI kit | `components.json` initialized for shadcn/ui, no generated UI components | Treat as an available tool, not a required layer. |

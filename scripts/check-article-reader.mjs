@@ -196,7 +196,7 @@ try {
     );
   };
   await checkNotes(true);
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await checkNotes(true);
   await page.setViewportSize({ width: 1100, height: 960 });
   await checkNotes(false);

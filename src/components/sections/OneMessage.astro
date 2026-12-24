@@ -1,0 +1,344 @@
+---
+// The desert scene and, under it, Ayoub's live diagram redrawn for the site:
+// one God, six prophets in the order they lived, one message. Text stays HTML so
+// it wraps, enlarges and reads in order. Windows and light, never figures.
+import '@fontsource/amiri-quran/arabic-400.css';
+import Scene from '@/components/ui/Scene.astro';
+import desertNight from '@/assets/photos/desert-night.jpg';
+
+const quran = (ref: string) => ({
+  source: `Quran ${ref}`,
+  url: `https://quran.com/${ref.replace(':', '/')}?translations=85`,
+});
+const bible = (ref: string) => ({
+  source: ref,
+  url: `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=ESV`,
+});
+// Quotations checked at these sources on December 24, 2026.
+const prophets = [
+  {
+    name: 'Noah',
+    arabic: 'نوح',
+    brought: 'God’s revelation',
+    words: '…serve God: you have no god other than Him.',
+    ...quran('7:59'),
+  },
+  {
+    name: 'Abraham',
+    arabic: 'إبراهيم',
+    brought: 'The Scrolls',
+    words: 'Serve God and be mindful of Him…',
+    ...quran('29:16'),
+  },
+  {
+    name: 'Moses',
+    arabic: 'موسى',
+    brought: 'The Torah',
+    words: 'The LORD our God, the LORD is one.',
+    ...bible('Deuteronomy 6:4'),
+  },
+  {
+    name: 'David',
+    arabic: 'داود',
+    brought: 'The Psalms',
+    words: '…you alone are God.',
+    ...bible('Psalm 86:10'),
+  },
+  {
+    name: 'Jesus',
+    arabic: 'عيسى',
+    brought: 'The Gospel',
+    words: '…you, the only true God…',
+    ...bible('John 17:3'),
+  },
+  {
+    name: 'Muhammad',
+    arabic: 'محمد',
+    brought: 'The Quran',
+    words: 'He is God the One…',
+    ...quran('112:1'),
+  },
+];
+---
+
+<div id="one-message">
+  <Scene
+    headingId="start-title"
+    image={desertNight}
+    position="62% 50%"
+    star
+    title="Why Islam isn't a new religion"
+    description="Muslims believe God sent many prophets, all with one message."
+  />
+  <figure class="message" aria-labelledby="message-title">
+    <h3 id="message-title" class="message_from">
+      One God
+    </h3>
+    <div class="message_beam" aria-hidden="true"></div>
+    <ol class="message_prophets">
+      {prophets.map(({ name, arabic, brought, words, source, url }, index) => (
+        <li style={`--i: ${index}`}>
+          <span class="message_window" aria-hidden="true">
+            <span class="message_glow" />
+            <span class="message_frame niche">
+              <span class="message_opening arch">
+                <span class="message_light arch" lang="ar" dir="rtl">
+                  {arabic}
+                </span>
+              </span>
+            </span>
+          </span>
+          <div class="message_words">
+            <h4>{name}</h4>
+            <p class="message_brought">{brought}</p>
+            <blockquote cite={url}>“{words}”</blockquote>
+            <a href={url}>{source}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="message_beam message_beam--down" aria-hidden="true"></div>
+    <div class="message_one">
+      <p>One message</p>
+      <blockquote cite={quran('21:25').url}>
+        “There is no god but Me, so serve Me.”
+      </blockquote>
+      <a href={quran('21:25').url}>Quran 21:25, revealed to every messenger</a>
+    </div>
+    <figcaption>
+      Six of many messengers (<a href={quran('40:78').url}>Quran 40:78</a>), in
+      the order they lived. Peace be upon them all. Muhammad is the last (
+      <a href={quran('33:40').url}>33:40</a>). Scriptures:{' '}
+      <a href={quran('87:18-19').url}>87:18–19</a>,{' '}
+      <a href={quran('5:44').url}>5:44</a>,{' '}
+      <a href={quran('4:163').url}>4:163</a>,{' '}
+      <a href={quran('5:46').url}>5:46</a>. Quran translated by M. A. S. Abdel
+      Haleem; Bible: ESV.
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  @layer components {
+    #one-message {
+      scroll-margin-top: 0;
+    }
+    .message {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      margin: 0;
+      padding-block: var(--space-4) clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+      text-align: center;
+    }
+    .message > :global(*) {
+      min-width: 0;
+      margin: 0;
+    }
+    .message_from {
+      font: 600 var(--text-scene) / 1.1 var(--font-serif);
+      letter-spacing: -0.02em;
+    }
+    /* Light from the One God above, and rising from the one message below.
+       Each glow ends inside its own box, so no edge shows. */
+    .message_beam {
+      width: 100%;
+      height: 15rem;
+      margin-block: -7rem -5.5rem;
+      z-index: -1;
+      background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--lamp) 36%, transparent),
+        transparent
+      );
+    }
+    .message_beam--down {
+      height: 6rem;
+      margin-block: 0;
+      background: radial-gradient(
+        ellipse 32% 100% at 50% 100%,
+        color-mix(in oklab, var(--lamp) 60%, transparent),
+        transparent
+      );
+    }
+    .message_prophets {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+    .message_prophets li {
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: min(6.5rem, 34%) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-5);
+    }
+    .message_window {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+    }
+    /* Its light, spilling over the sill onto the floor, behind the words. */
+    .message_glow {
+      position: absolute;
+      z-index: -1;
+      inset: 84% 2% -30% -34%;
+      background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--lamp) 38%, transparent),
+        transparent
+      );
+    }
+    .message_frame {
+      height: 100%;
+    }
+    /* The depth of the wall: its sides, with the lit end set further back. */
+    .message_opening {
+      position: absolute;
+      inset: 6% 7% 0;
+      overflow: clip;
+      container-type: size;
+      perspective: 26rem;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--lamp) 22%, var(--night)),
+        color-mix(in oklab, var(--lamp) 62%, var(--night))
+      );
+    }
+    .message_light {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding-top: 12%;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--lamp) 72%, var(--highlight)),
+        var(--lamp) 55%,
+        var(--foreground)
+      );
+      color: var(--primary-foreground);
+      font-family: 'Amiri Quran', serif;
+      /* Follows the window, so the longest name stays inside it. */
+      font-size: 27cqi;
+      line-height: 1.6;
+      /* Looking around moves the far end of the opening, as in a real wall. */
+      transform: translate3d(
+        calc(var(--turn, 0.4rem) + var(--look-x, 0) * 0.45rem),
+        calc(0.35rem + var(--look-y, 0) * 0.35rem),
+        -3rem
+      );
+    }
+    .message_words {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .message_words > * {
+      margin: 0;
+    }
+    .message_words h4 {
+      font: 600 var(--text-2xl) / var(--leading-tight) var(--font-serif);
+    }
+    .message_brought {
+      color: var(--lamp);
+      font-weight: 600;
+    }
+    .message_words blockquote {
+      margin-top: var(--space-2);
+      padding: 0;
+      border: 0;
+      font-size: var(--text-main);
+    }
+    .message a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .message_words a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .message_one {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+      width: min(40rem, 100%);
+      padding: var(--space-6) var(--space-5);
+      background: var(--lamp);
+      color: var(--primary-foreground);
+      border-radius: var(--radius-small);
+      box-shadow: var(--shadow-raised);
+      overflow-wrap: anywhere;
+    }
+    .message_one > * {
+      margin: 0;
+    }
+    .message_one p {
+      font-weight: 600;
+    }
+    .message_one blockquote {
+      padding: 0;
+      border: 0;
+      font: 600 clamp(1.625rem, 1.2rem + 2vw, 2.5rem) / 1.15 var(--font-serif);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .message_one a {
+      font-size: var(--text-small);
+    }
+    .message_one a:focus-visible {
+      outline-color: var(--primary-foreground);
+    }
+    .message figcaption {
+      max-width: 60ch;
+      margin-top: var(--space-5);
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+      /* Room to tap one reference without touching the next. */
+      line-height: 1.9;
+    }
+    @media (width >= 48rem) {
+      .message_beam {
+        height: 24rem;
+        margin-block: -11rem -10rem;
+      }
+      .message_beam--down {
+        height: 9rem;
+        margin-block: 0;
+      }
+      .message_prophets {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-8) var(--space-6);
+        text-align: center;
+      }
+      .message_prophets li {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        justify-items: center;
+        gap: var(--space-4);
+      }
+      .message_window {
+        width: min(100%, 9rem);
+      }
+    }
+    @media (width >= 64rem) {
+      /* Seen from the middle, so each shows its far side. */
+      .message_window {
+        --turn: calc((2.5 - var(--i)) * 0.4rem);
+      }
+      .message_prophets {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+    }
+  }
+</style>

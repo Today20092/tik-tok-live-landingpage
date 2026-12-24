@@ -1,62 +1,255 @@
 ---
-import { IconArrowRight } from '@tabler/icons-react';
+import { Image } from 'astro:assets';
+import {
+  IconBook2,
+  IconCompass,
+  IconMessageQuestion,
+} from '@tabler/icons-react';
+import LiveStatus from '@/components/live/LiveStatus.astro';
+import windowLight from '@/assets/photos/window-light.jpg';
 const base = import.meta.env.BASE_URL;
 ---
 
 <header class="home-welcome">
-  <h1 class="live-intro_title">Discover Islam with Ayoub</h1>
-  <p class="live-intro_description">
-    Explore what Islam teaches, put its guidance into practice in everyday life,
-    and share what you learn. Whatever brings you here, you're welcome to start
-    with the basics.
-  </p>
-  <a href={`${base}start/`} class="control control-primary">
-    Getting to know Islam <IconArrowRight size={16} aria-hidden="true" />
-  </a>
+  <!-- Before the first paint: the light and the greeting follow the visitor's clock. -->
+  <script is:inline>
+    {
+      const hour = new Date().getHours();
+      document.currentScript.parentElement.dataset.time =
+        hour < 5 || hour >= 20
+          ? 'night'
+          : hour < 8
+            ? 'dawn'
+            : hour < 17
+              ? 'day'
+              : 'sunset';
+    }
+  </script>
+  <!-- scripts/window-light.ts draws the same photo in depth over this one. -->
+  <div class="home-welcome_light" aria-hidden="true">
+    <Image
+      src={windowLight}
+      alt=""
+      widths={[480, 750, 1000, 1500]}
+      sizes="(width >= 48rem) 50vw, (width >= 26rem) 27rem, 104vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="home-welcome_inner">
+    <p class="home-welcome_greeting">Peace be upon you</p>
+    <h1 class="home-welcome_title">Learn about Islam with me, live</h1>
+    <p class="home-welcome_intro">
+      I'm Ayoub. I read the Quran and hadith on TikTok and take your questions.
+      I'm still learning too.
+    </p>
+    <LiveStatus />
+    <nav class="home-quick-links" aria-label="Quick access">
+      <a href="#live-quran">
+        <IconBook2 size={28} stroke={1.5} aria-hidden="true" />
+        Which Quran is this?
+      </a>
+      <a href="#questions">
+        <IconMessageQuestion size={28} stroke={1.5} aria-hidden="true" />
+        Common questions
+      </a>
+      <a href={`${base}start/#what-muslims-believe`}>
+        <IconCompass size={28} stroke={1.5} aria-hidden="true" />
+        New to Islam
+      </a>
+    </nav>
+  </div>
 </header>
-<nav class="home-quick-links" aria-label="Quick access">
-  <a href="#books" class="control control-outline">
-    Books from the live
-  </a>
-  <a href={`${base}articles/`} class="control control-outline">
-    Articles
-  </a>
-  <a href={`${base}printables/`} class="control control-outline">
-    Printables
-  </a>
-</nav>
 
 <style>
   @layer components {
-    .live-intro_title {
-      margin-top: 0;
+    /* Full-width night scene inside the page column. */
+    .home-welcome {
+      position: relative;
+      isolation: isolate;
+      container-type: inline-size;
+      margin-inline: calc(50% - 50vw);
+      overflow: clip;
+      background: var(--background);
+    }
+    .home-welcome_inner {
+      display: grid;
+      gap: var(--space-5);
+      max-width: 64rem;
+      margin-inline: auto;
+      padding: 3rem var(--space-5) var(--space-8);
+    }
+    /* The window stands to the right of the title; its light falls on the floor
+       above the live card, then fades into the page. */
+    .home-welcome_light {
+      position: absolute;
+      top: 0;
+      right: max(-33%, -8.5rem);
+      z-index: -1;
+      width: min(104%, 27rem);
+      aspect-ratio: 1500 / 2265;
+      /* Drops the photo's black into the page colour. */
+      filter: contrast(1.15) brightness(var(--level, 1))
+        saturate(var(--warmth, 1)) blur(0);
+      mix-blend-mode: screen;
+      mask: linear-gradient(to bottom, var(--night) 68%, transparent 88%);
+      animation: light-arrives 1.8s var(--ease-settle);
+    }
+    .home-welcome_light > :global(*) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .home-welcome_light > :global(canvas) {
+      animation: canvas-arrives 1.2s ease-out;
+    }
+    /* Tints the photo and the canvas alike. */
+    .home-welcome_light::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--daylight, var(--light-day));
+      mix-blend-mode: multiply;
+    }
+    .home-welcome[data-time='dawn'] {
+      --daylight: var(--light-dawn);
+      --warmth: 0.85;
+    }
+    .home-welcome[data-time='day'] {
+      --level: 1.12;
+      --warmth: 0.8;
+    }
+    .home-welcome[data-time='sunset'] {
+      --daylight: var(--light-sunset);
+      --warmth: 1.25;
+    }
+    .home-welcome[data-time='night'] {
+      --daylight: var(--light-moon);
+      --warmth: 0.35;
+    }
+    .home-welcome_greeting {
+      max-width: 57%;
+      margin: 0 0 calc(-1 * var(--space-2));
+      color: var(--lamp);
+      font: 500 var(--text-xl) / var(--leading-snug) var(--font-serif);
+    }
+    .home-welcome_title {
+      max-width: 57%;
+      margin: 0;
       font-family: var(--font-serif);
-      font-size: var(--text-4xl);
-      line-height: var(--leading-tight);
+      font-size: clamp(2.125rem, 1.2rem + 4.2vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
-    .live-intro_description {
-      max-width: 60ch;
-      margin-top: var(--space-3);
-      color: var(--muted-foreground);
+    .home-welcome_intro {
+      max-width: 55%;
+      margin: 0;
+      font-size: var(--text-main);
     }
-    .home-welcome {
-      padding-block: var(--space-4) var(--space-2);
-    }
-    .home-welcome .control {
-      margin-top: var(--space-5);
+    @media (width < 48rem) {
+      /* Leaves the light on the floor uncovered. */
+      .home-welcome_intro {
+        margin-bottom: 7.5rem;
+      }
     }
     .home-quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-top: var(--space-4);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .home-welcome .control,
-    .home-quick-links .control {
-      max-width: 100%;
-      white-space: normal;
+    .home-quick-links a {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      color: var(--foreground);
+      font-size: var(--text-small);
+      font-weight: 600;
+      line-height: var(--leading-snug);
+      text-decoration: none;
       overflow-wrap: anywhere;
+    }
+    .home-quick-links a + a {
+      border-left: 1px solid var(--border);
+    }
+    .home-quick-links a:first-child {
+      padding-left: 0;
+    }
+    .home-quick-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .home-quick-links :global(svg) {
+      color: var(--lamp);
+    }
+    /* Enlarged text needs the whole width, so the photo steps back. */
+    @container (width < 20rem) {
+      .home-welcome_light {
+        opacity: 0.2;
+      }
+      .home-welcome_greeting,
+      .home-welcome_title,
+      .home-welcome_intro {
+        max-width: none;
+      }
+      .home-welcome_intro {
+        margin-bottom: 0;
+      }
+      .home-quick-links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .home-quick-links a + a {
+        border-left: 0;
+      }
+      .home-quick-links a {
+        padding-left: 0;
+      }
+    }
+    @media (width >= 48rem) {
+      .home-welcome_title {
+        max-width: none;
+      }
+      .home-welcome_intro {
+        max-width: 28rem;
+      }
+      .home-welcome_inner {
+        grid-template-columns: minmax(0, 35rem);
+        padding: 5rem var(--space-8) 4.5rem;
+      }
+      .home-welcome_light {
+        top: 0;
+        right: max(-9rem, calc(50% - 38rem));
+        width: auto;
+        height: 122%;
+        mask-image: linear-gradient(
+          to bottom,
+          var(--night) 58%,
+          transparent 81%
+        );
+      }
+      .home-quick-links a {
+        padding-block: var(--space-2);
+        font-size: var(--text-main);
+      }
+    }
+    @keyframes canvas-arrives {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes light-arrives {
+      from {
+        filter: contrast(1.15) brightness(0.25) saturate(var(--warmth, 1))
+          blur(6px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-welcome_light {
+        animation: none;
+      }
     }
   }
 </style>
