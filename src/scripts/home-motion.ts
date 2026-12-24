@@ -44,22 +44,67 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       }
     );
 
-  // Books turn in from their spine. The CSS owns the resting pose and hover.
+  // Books turn in and close. The CSS owns the resting pose and hover.
   for (const book of all('.book3d_body'))
-    gsap.from(book, {
-      rotationY: 58,
-      duration: 2,
-      clearProps: 'transform',
-      scrollTrigger: onceSeen(book.parentElement!),
+    gsap
+      .timeline({
+        defaults: { duration: 2, clearProps: 'transform' },
+        scrollTrigger: onceSeen(book.parentElement!),
+      })
+      .from(book, { rotationY: 52 })
+      .from(book.querySelector('.book3d_front'), { rotationY: -22 }, 0);
+
+  // One shooting star over the desert.
+  for (const star of all('.scene_star'))
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: star, start: 'top 60%', once: true },
+      })
+      .fromTo(
+        star,
+        { x: 260, y: -115 },
+        { x: -340, y: 150, duration: 1.3, ease: 'power1.in' }
+      )
+      .to(star, { opacity: 0.9, duration: 0.35, ease: 'none' }, 0)
+      .to(star, { opacity: 0, duration: 0.5, ease: 'none' }, 0.8);
+
+  // The last light comes up as the visitor reaches it.
+  for (const end of all('[data-live-end] .scene_photo'))
+    gsap.from(end, {
+      opacity: 0.15,
+      duration: 2.6,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: end, start: 'top 70%', once: true },
     });
 
-  for (const arch of all('.questions_photo'))
-    gsap.from(arch.querySelector('img'), {
-      scale: 1.3,
-      yPercent: 8,
-      duration: 2.2,
-      scrollTrigger: onceSeen(arch),
-    });
+  // Looking into the openings: scrolling looks up and down, a mouse looks
+  // sideways. CSS turns `--look-x` and `--look-y` (-1 to 1) into movement.
+  for (const opening of all('.message_window, .questions_photo, .article-tile'))
+    gsap.fromTo(
+      opening,
+      { '--look-y': 1 },
+      {
+        '--look-y': -1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: opening,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      }
+    );
+  const looking = all(
+    '.message_prophets, .questions_photo, .article-tiles, .night-sky_view'
+  );
+  const look = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return;
+    const x = 1 - (event.clientX / innerWidth) * 2;
+    for (const place of looking)
+      if (ScrollTrigger.isInViewport(place))
+        gsap.to(place, { '--look-x': x, duration: 1.2, overwrite: 'auto' });
+  };
+  addEventListener('pointermove', look, { passive: true });
 
   // The page's big moment: light falls from the One God, then the windows
   // light up one after another, in the order the prophets came.
@@ -103,7 +148,12 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .from(cards[0], { xPercent: 82, rotation: 9 }, 0)
       .from(cards[2], { xPercent: -82, rotation: -9 }, 0);
   }
+  return () => removeEventListener('pointermove', look);
 });
 
 // Opening an answer or a shop list moves everything below it.
-document.addEventListener('toggle', () => ScrollTrigger.refresh(), true);
+document.addEventListener(
+  'toggle',
+  () => gsap.delayedCall(0.6, () => ScrollTrigger.refresh()),
+  true
+);

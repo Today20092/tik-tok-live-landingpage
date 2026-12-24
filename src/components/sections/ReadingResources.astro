@@ -264,6 +264,10 @@ const paidEditions = [
     .book_copy p {
       color: var(--muted-foreground);
     }
+    /* What kind of book it is. */
+    .book_copy p + p {
+      color: var(--foreground);
+    }
     .book_copy a {
       display: inline-flex;
       align-items: center;

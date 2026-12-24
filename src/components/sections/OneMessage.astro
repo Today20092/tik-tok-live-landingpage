@@ -66,6 +66,7 @@ const prophets = [
     headingId="start-title"
     image={desertNight}
     position="62% 50%"
+    star
     title="Why Islam isn't a new religion"
     description="Muslims believe God sent many prophets, all with one message."
   />
@@ -228,7 +229,12 @@ const prophets = [
       /* Follows the window, so the longest name stays inside it. */
       font-size: 27cqi;
       line-height: 1.6;
-      transform: translate3d(var(--turn, 0.4rem), 0.35rem, -3rem);
+      /* Looking around moves the far end of the opening, as in a real wall. */
+      transform: translate3d(
+        calc(var(--turn, 0.4rem) + var(--look-x, 0) * 0.45rem),
+        calc(0.35rem + var(--look-y, 0) * 0.35rem),
+        -3rem
+      );
     }
     .message_words {
       min-width: 0;
@@ -297,6 +303,8 @@ const prophets = [
       margin-top: var(--space-5);
       color: var(--muted-foreground);
       font-size: var(--text-small);
+      /* Room to tap one reference without touching the next. */
+      line-height: 1.9;
     }
     @media (width >= 48rem) {
       .message_beam {

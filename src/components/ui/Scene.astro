@@ -16,6 +16,8 @@ interface Props {
   position?: string;
   /** The page's own title, at the top of a page. */
   opening?: boolean;
+  /** One shooting star crosses the sky when the scene arrives. */
+  star?: boolean;
   /** Keep the text off the subject: above it, or beside it on wide screens. */
   clear?: boolean;
 }
@@ -29,6 +31,7 @@ const {
   position = '50% 50%',
   clear = false,
   opening = false,
+  star = false,
 } = Astro.props;
 const Title = opening ? 'h1' : 'h2';
 ---
@@ -51,6 +54,7 @@ const Title = opening ? 'h1' : 'h2';
       loading={opening ? 'eager' : 'lazy'}
       style={`object-position: ${position}`}
     />
+    {star && <span class="scene_star" aria-hidden="true" />}
   </div>
   <div class="scene_text">
     <Title id={headingId} class="scene_title">
@@ -99,6 +103,17 @@ const Title = opening ? 'h1' : 'h2';
       height: 100%;
       max-width: none;
       object-fit: cover;
+    }
+    .scene_star {
+      position: absolute;
+      top: 34%;
+      left: 58%;
+      width: 9rem;
+      height: 2px;
+      border-radius: 1px;
+      background: linear-gradient(to right, var(--foreground), transparent);
+      opacity: 0;
+      rotate: -24deg;
     }
     /* Holds text contrast whatever part of the photo is behind it. */
     .scene:not(.scene--clear)::before {
@@ -181,6 +196,11 @@ const Title = opening ? 'h1' : 'h2';
             transparent
           );
         mask-composite: intersect;
+      }
+    }
+    @media (width >= 64rem) {
+      .scene--clear .scene_text > .scene_title {
+        max-width: 26rem;
       }
     }
   }

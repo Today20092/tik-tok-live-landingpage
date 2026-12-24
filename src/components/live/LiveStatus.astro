@@ -67,6 +67,11 @@ import portrait from '@/assets/ayoub-portrait.jpg';
         ? 'https://www.tiktok.com/@ayoubabedrabbo/live'
         : 'https://go.alphabravomedia.co/islam-tiktok';
     }
+    const end = document.querySelector<HTMLAnchorElement>('[data-live-end] a');
+    if (end && live) {
+      end.href = 'https://www.tiktok.com/@ayoubabedrabbo/live';
+      end.textContent = 'Join the live';
+    }
   }
 
   async function refresh() {
@@ -118,9 +123,26 @@ import portrait from '@/assets/ayoub-portrait.jpg';
       border: 2px solid var(--input);
       border-radius: 50%;
     }
+    /* Nothing is known yet, so there is no state to mark. */
+    [data-live='unknown'] .live-status_dot {
+      display: none;
+    }
     [data-live='live'] .live-status_dot {
       border-color: var(--destructive);
       background: var(--destructive);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-live='live'] .live-status_dot {
+        animation: live-pulse 1.6s ease-out 3;
+      }
+    }
+    @keyframes live-pulse {
+      from {
+        box-shadow: 0 0 0 0 var(--destructive);
+      }
+      to {
+        box-shadow: 0 0 0 0.75rem transparent;
+      }
     }
     .live-status_note {
       color: var(--muted-foreground);

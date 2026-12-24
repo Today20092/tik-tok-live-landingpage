@@ -30,9 +30,8 @@ html:not(.dark):has(.start-page) {
 }
 .start-hero_title {
   font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
-  color: var(--primary);
   text-wrap: balance;
 }
 .start-hero_lede {

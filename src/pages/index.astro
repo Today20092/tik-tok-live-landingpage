@@ -10,6 +10,7 @@ import LatestArticles from '@/components/sections/LatestArticles.astro';
 import MoreLearning from '@/components/sections/MoreLearning.astro';
 import PrintablesTeaser from '@/components/sections/PrintablesTeaser.astro';
 import Closing from '@/components/sections/Closing.astro';
+import NightSky from '@/components/ui/NightSky.astro';
 import SupportCard from '@/components/ui/SupportCard.astro';
 import '@/styles/home.css';
 ---
@@ -34,8 +35,10 @@ import '@/styles/home.css';
           </HubSection>
         </div>
         <OneMessage />
-        <LatestArticles />
-        <MoreLearning />
+        <NightSky>
+          <LatestArticles />
+          <MoreLearning />
+        </NightSky>
         <PrintablesTeaser />
         <div id="support">
           <SupportCard />

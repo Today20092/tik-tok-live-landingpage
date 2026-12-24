@@ -116,6 +116,12 @@ const questions = [
       height: 100%;
       object-fit: cover;
       object-position: 50% 70%;
+      transform: translate3d(
+          calc(var(--look-x, 0) * 3%),
+          calc(var(--look-y, 0) * 3%),
+          0
+        )
+        scale(1.1);
       /* Dimmer and warmer, to sit with the other night photos. */
       filter: brightness(0.85) sepia(0.15);
     }

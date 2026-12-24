@@ -4,7 +4,7 @@ import HubPage from '@/layouts/HubPage.astro';
 import Section from '@/components/lumos/Section.astro';
 import Scene from '@/components/ui/Scene.astro';
 import ArticleList from '@/components/article/ArticleList.astro';
-import bookStand from '@/assets/photos/book-stand.jpg';
+import lanternBooks from '@/assets/photos/lantern-books.jpg';
 import { categorySlug } from '@/lib/category';
 const base = import.meta.env.BASE_URL;
 const articles = (
@@ -30,7 +30,8 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
       opening
       clear
       headingId="articles-index-title"
-      image={bookStand}
+      image={lanternBooks}
+      position="70% 60%"
       title="Articles & understanding"
       description="Reading notes and explanations from the live."
       href={`${base}search/`}
@@ -63,6 +64,35 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
 
 <style>
   @layer components {
+    /* The candle settles as the page opens, then burns still. */
+    @media (prefers-reduced-motion: no-preference) {
+      .article-index :global(.scene_photo) {
+        animation: candle 4.5s ease-in-out;
+      }
+    }
+    @keyframes candle {
+      0% {
+        opacity: 0.35;
+      }
+      14% {
+        opacity: 0.95;
+      }
+      24% {
+        opacity: 0.74;
+      }
+      38% {
+        opacity: 1;
+      }
+      52% {
+        opacity: 0.84;
+      }
+      64% {
+        opacity: 0.98;
+      }
+      80% {
+        opacity: 0.91;
+      }
+    }
     .article-index-group {
       scroll-margin-top: var(--space-5);
       padding-top: var(--space-8);

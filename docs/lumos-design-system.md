@@ -12,13 +12,14 @@ Use the shared tokens for color, spacing, type, widths, corners, shadows and con
 
 One light shines from the upper right, as in the welcome photo, so every shadow falls down and to the left. Shadows, edges and stone colours are tokens that change with the theme.
 
-| For                                      | Use                                                                                                                              |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Cards, panels, postcards, printed sheets | `--shadow-raised`, which includes the lit edge; leave out the border                                                             |
-| Filled buttons                           | `--shadow-control`, already in `.control-primary`                                                                                |
-| Books                                    | `ui/Book.astro`: cover, spine, page edges and floor shadow                                                                       |
-| Pictures and patterns in an arch         | `.niche` around an `.arch`: a stone frame with the picture set back inside. Put the shadow on the niche, because a mask clips it |
-| A warm pool of light behind an object    | `.lamplight`                                                                                                                     |
+| For                                             | Use                                                                                                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Cards, panels, postcards, printed sheets        | `--shadow-raised`, which includes the lit edge; leave out the border                                                             |
+| Filled buttons                                  | `--shadow-control`, already in `.control-primary`                                                                                |
+| Books                                           | `ui/Book.astro`: cover, spine, page edges and floor shadow                                                                       |
+| Pictures and patterns in an arch                | `.niche` around an `.arch`: a stone frame with the picture set back inside. Put the shadow on the niche, because a mask clips it |
+| A warm pool of light behind an object           | `.lamplight`                                                                                                                     |
+| A long stretch of text sections on the homepage | `ui/NightSky.astro`: stars that stay still while the content scrolls past                                                        |
 
 Keep these flat, so the raised things stand out: running text, question and shop lists, citations, outlined buttons, the footer and article text.
 
@@ -30,16 +31,18 @@ The homepage is always dark (Ayoub, December 2026): `HubPage`'s `night` prop set
 
 ## Motion
 
-`src/scripts/home-motion.ts` owns the homepage's motion, with GSAP ScrollTrigger. There are two kinds:
+`src/scripts/home-motion.ts` owns the homepage's motion, with GSAP ScrollTrigger. There are two kinds, plus a few details that happen once: a shooting star over the desert, and the last light coming up at the end.
 
 - **Arrivals play once** when they come into view and always finish, on a long ease-out. Tying an arrival to the scroll position left things half-turned where the visitor stopped, and felt rough.
-- **Full-width photos drift** with the scroll behind their words.
+- **Full-width photos drift** with the scroll behind their words, and the far side of every arch and window shifts as the visitor scrolls or moves the mouse (`--look-x`, `--look-y`), so an opening looks deep.
 
-The prophets' windows lighting up in order are the big moment, so keep the other arrivals quieter. Text never moves or hides, scripture never tilts, and everything sits inside the `prefers-reduced-motion: no-preference` block. CSS owns the resting pose and hover; `--ease-settle` is the shared curve.
+The prophets' windows lighting up in order are the big moment, so keep the other arrivals quieter. No effect runs for more than five seconds on its own. Books turn in with the cover ajar and open a little on hover; keep the swing small, because a wide one covers the title beside it. Text never moves or hides, scripture never tilts, and everything sits inside the `prefers-reduced-motion: no-preference` block. CSS owns the resting pose and hover; `--ease-settle` is the shared curve.
 
 `src/scripts/window-light.ts` draws the welcome photo in depth with one WebGL shader and rests five seconds after the visitor stops moving; the photo itself is the fallback. Pages cross-fade with `@view-transition`, and `ArticleCover` keeps one pattern and one transition name per article, so its arch glides from a list into the article.
 
 The first time a browser ever draws the page, the graphics driver prepares its shaders and frames can pause. Measure smoothness on a second visit in the same browser.
+
+Lists that open (`details`) grow smoothly through `interpolate-size` in `shared.css`; browsers without it open them at once.
 
 ## Pages and components
 

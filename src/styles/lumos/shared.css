@@ -389,6 +389,25 @@ html:has(.contents-sheet[open]) {
     background: linear-gradient(215deg, var(--shade-cast), transparent 38%);
     pointer-events: none;
   }
+  /* Answers and lists open smoothly where the browser can animate to a natural
+     height; elsewhere they open at once. */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      details:is(.shop-list, .support-more, .pamphlet-faq, .question-list > *) {
+        interpolate-size: allow-keywords;
+        &::details-content {
+          block-size: 0;
+          overflow: clip;
+          transition:
+            block-size 500ms var(--ease-settle),
+            content-visibility 500ms allow-discrete;
+        }
+        &[open]::details-content {
+          block-size: auto;
+        }
+      }
+    }
+  }
   /* Warm light pooled behind an object on the night page. */
   .lamplight {
     background: radial-gradient(

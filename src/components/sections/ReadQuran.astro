@@ -12,7 +12,7 @@ const freeCopies = [
   {
     title: 'The Clear Quran',
     image: clearQuran,
-    note: 'For non-Muslims in the USA. One free copy per order.',
+    note: 'English only. For non-Muslims in the USA. One free copy per order.',
     label: 'Request a free copy',
     url: linkUrl('Mail'),
   },
@@ -62,6 +62,7 @@ const freeCopies = [
   @layer components {
     #free-copies-title {
       margin: 0 0 var(--space-5);
+      padding-top: var(--space-5);
       font: 600 var(--text-xl) / var(--leading-tight) var(--font-serif);
     }
     .free-copies {
