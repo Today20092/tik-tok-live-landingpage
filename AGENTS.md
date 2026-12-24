@@ -23,7 +23,7 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 
 ## Runtime and verification
 
-- Astro 7 static site, React 19 islands, plain CSS with shared tokens, Lucide React, and Astro Content Layer collections.
+- Astro 7 static site, React 19 islands, plain CSS with shared tokens plus Tailwind v4 for new components, Lucide React, and Astro Content Layer collections.
 - Use the pinned pnpm version. Run `pnpm verify` before a pull request: types, lint, build, content checks and page tests. `pnpm dev` and `pnpm preview` serve the site. Do not create an npm lockfile.
 - Before changing Astro configuration, integrations, content APIs, or framework behavior, consult the current official Astro documentation. Astro's docs MCP is the preferred source when available; generated changes still need review and a passing build.
 - For content schemas, import `z` from `astro/zod` and collection utilities from `astro:content`/`astro/loaders`. This keeps schemas aligned with Astro's bundled Zod version.

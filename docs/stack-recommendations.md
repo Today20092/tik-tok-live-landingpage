@@ -1,6 +1,6 @@
 # Stack recommendations for the Quran live-session link hub
 
-> Out of date on styling: the site no longer uses Tailwind. See [the design system](design-system.md).
+> For how styling works now, see [the design system](design-system.md).
 
 _Research date: 2026-09-11. Sources are official project documentation, source repositories, and the current repository._
 

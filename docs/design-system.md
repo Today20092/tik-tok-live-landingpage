@@ -1,6 +1,6 @@
 # Design system
 
-Plain CSS with shared tokens, and no CSS framework. Until December 2026 the site used a copy of Lumos; its unused parts were removed and the rest became the site's own.
+Shared tokens, our own CSS for the existing design, and Tailwind v4 for new components. Until December 2026 the site used a copy of Lumos; its unused parts were removed and the rest became the site's own.
 
 ## Tokens
 
@@ -31,7 +31,16 @@ Light is the default. Dark is a remembered choice in the theme control; do not f
 | `hub.css`, `home.css`, `articles.css`, `interactions.css`, `search.css`, `pamphlet.css` | One area of the site each |
 | `typeset.css` | Article prose |
 
-Component styles go in a scoped `<style>` inside `@layer components`. The layer order is `base`, then `components`. Later files in `global.css` win over `shared.css`.
+Component styles go in a scoped `<style>` inside `@layer components`. The layer order is `theme`, `base`, `components`, `utilities`. Later files in `global.css` win over `shared.css`.
+
+## Tailwind and ReUI
+
+Use Tailwind classes in new components and in ones copied from shadcn or ReUI. Leave working styles alone; do not convert them for its own sake.
+
+- `global.css` maps Tailwind's names to `tokens.css`. Its default colours are switched off, so `bg-primary` works and `bg-red-500` does nothing.
+- Tailwind's reset is left out, because `base.css` is the reset. Utilities are the last layer, so they win over component styles.
+- Preview a component with `pnpm dlx shadcn@latest add @reui/<name> --dry-run`. Never let it overwrite `ui/button.tsx`, which holds the site's own button styles. Its code imports `cn` from `@/lib/utils`; do not install a package called `cn`.
+- Prefer a plain Astro version when the component needs no JavaScript.
 
 A standard page uses `ui/PageMain` for its `<main>`, margins and width.
 

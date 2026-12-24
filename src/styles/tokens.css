@@ -62,6 +62,7 @@
   --muted: #f4f1e8;
   --muted-foreground: #45433e;
   --accent: #e7efee;
+  --accent-foreground: #161918;
   --destructive: #b42318;
   --border: #c8d1cf;
   --input: #737875;
@@ -91,6 +92,7 @@
   --muted: #1a2427;
   --muted-foreground: #b4b0a6;
   --accent: #213236;
+  --accent-foreground: #ece9e1;
   --border: #3d5056;
   --input: #7f9095;
   --ring: #9cc6d2;
