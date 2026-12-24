@@ -105,8 +105,13 @@
 .control-primary {
   background: var(--button-background);
   color: var(--button-text);
+  box-shadow: var(--shadow-control);
   &:hover {
     background: var(--button-background-hover);
+  }
+  &:active {
+    box-shadow: var(--shadow-small);
+    translate: 0 1px;
   }
 }
 .control-outline {
@@ -255,9 +260,9 @@ html:has(.contents-sheet[open]) {
   width: 100%;
   min-height: 5rem;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--edge-line);
+  border: 0;
   border-radius: var(--radius-small);
-  box-shadow: var(--paper-depth);
+  box-shadow: var(--shadow-raised);
   background: var(--secondary);
   color: var(--secondary-foreground);
   text-decoration: none;
@@ -353,6 +358,36 @@ html:has(.contents-sheet[open]) {
   /* The arch from the pamphlet and postcards, stretched to any picture. */
   .arch {
     mask: url('../../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* An opening cut into a wall: a stone frame around whatever arch is inside.
+     The shadow sits on this unmasked box, because a mask would clip it. */
+  .niche {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    filter: drop-shadow(-2px 3px 3px var(--shade-contact))
+      drop-shadow(-8px 14px 14px var(--shade-cast));
+  }
+  .niche::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      215deg,
+      color-mix(in oklab, var(--lamp) 55%, var(--stone)),
+      var(--stone) 38%,
+      color-mix(in oklab, var(--stone) 55%, var(--background))
+    );
+    mask: url('../../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* The edge of the opening shades what stands behind it. */
+  .niche > .arch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(215deg, var(--shade-cast), transparent 38%);
+    pointer-events: none;
   }
   /* Warm light pooled behind an object on the night page. */
   .lamplight {

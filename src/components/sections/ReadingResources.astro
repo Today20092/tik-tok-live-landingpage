@@ -5,6 +5,7 @@ import {
   IconChevronDown,
   IconShoppingBag,
 } from '@tabler/icons-react';
+import Book from '@/components/ui/Book.astro';
 import SellerRow from '@/components/ui/SellerRow.astro';
 import { linkUrl } from '@/lib/links';
 import cover from '@/assets/books/riyad-as-salihin.webp';
@@ -102,18 +103,16 @@ const paidEditions = [
   <p class="page-intro">Printed books, for sale. You don't need one to join.</p>
   <div class="books lamplight">
     <article id="live-quran" class="book">
-      <span class="book_cover book_cover--clear">
-        <span class="book_body">
-          <span class="book_front">
-            <Image
-              src={clearLiveCover}
-              alt="Burgundy and gold cover of The Clear Quran with Arabic Text"
-              width={832}
-              loading={nested ? 'lazy' : 'eager'}
-            />
-          </span>
-        </span>
-      </span>
+      <div class="book_cover book_cover--clear">
+        <Book spine="--book-clear">
+          <Image
+            src={clearLiveCover}
+            alt="Burgundy and gold cover of The Clear Quran with Arabic Text"
+            width={832}
+            loading={nested ? 'lazy' : 'eager'}
+          />
+        </Book>
+      </div>
       <div class="book_copy">
         <ResourceHeading class="book_title">The Clear Quran</ResourceHeading>
         <p>Translated by Dr. Mustafa Khattab</p>
@@ -124,18 +123,16 @@ const paidEditions = [
       </div>
     </article>
     <article class="book">
-      <span class="book_cover book_cover--hadith">
-        <span class="book_body">
-          <span class="book_front">
-            <Image
-              src={cover}
-              alt="Red cover of Riyad as-Salihin"
-              width={400}
-              loading={nested ? 'lazy' : 'eager'}
-            />
-          </span>
-        </span>
-      </span>
+      <div class="book_cover book_cover--hadith">
+        <Book spine="--book-hadith">
+          <Image
+            src={cover}
+            alt="Red cover of Riyad as-Salihin"
+            width={400}
+            loading={nested ? 'lazy' : 'eager'}
+          />
+        </Book>
+      </div>
       <div class="book_copy">
         <ResourceHeading class="book_title">
           Meadows of the Righteous
@@ -232,48 +229,8 @@ const paidEditions = [
       scroll-margin-top: var(--space-8);
     }
     .book_cover {
-      position: relative;
-      width: min(100%, 13rem);
-      aspect-ratio: 0.69;
-      perspective: 60rem;
-    }
-    /* A real book: front, spine and page edges, turned by home-motion.ts. */
-    .book_body {
-      --thickness: 1.75rem;
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transform: rotateY(22deg);
-    }
-    .book_body::before,
-    .book_body::after {
-      content: '';
-      position: absolute;
-      inset-block: 0;
-      width: var(--thickness);
-    }
-    .book_body::before {
-      left: 0;
-      background: var(--spine);
-      transform: translateX(-50%) rotateY(-90deg);
-    }
-    .book_body::after {
-      right: 0;
-      background: var(--paper-300);
-      transform: translateX(50%) rotateY(90deg);
-    }
-    .book_cover--clear {
-      --spine: var(--book-clear);
-    }
-    .book_cover--hadith {
-      --spine: var(--book-hadith);
-    }
-    .book_front {
-      position: absolute;
-      inset: 0;
-      overflow: clip;
-      border-radius: 1px 3px 3px 1px;
-      transform: translateZ(calc(var(--thickness) / 2));
+      width: min(86%, 12rem);
+      margin: var(--space-3) 0 var(--space-4) auto;
     }
     /* The artwork files have empty margins; show only the cover. */
     .book_cover img {

@@ -68,9 +68,8 @@
   padding: var(--space-4);
   background: var(--secondary);
   color: var(--secondary-foreground);
-  border: 1px solid var(--edge-line);
   border-radius: var(--radius-small);
-  box-shadow: var(--paper-depth);
+  box-shadow: var(--shadow-raised);
 }
 .learning-videos_a {
   position: relative;

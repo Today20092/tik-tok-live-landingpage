@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL;
         <IconMessageQuestion size={28} stroke={1.5} aria-hidden="true" />
         Common questions
       </a>
-      <a href={`${base}start/`}>
+      <a href={`${base}start/#what-muslims-believe`}>
         <IconCompass size={28} stroke={1.5} aria-hidden="true" />
         New to Islam
       </a>
@@ -77,7 +77,7 @@ const base = import.meta.env.BASE_URL;
       filter: contrast(1.15) brightness(1) blur(0);
       mix-blend-mode: screen;
       mask: linear-gradient(to bottom, var(--night) 68%, transparent 88%);
-      animation: light-arrives 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: light-arrives 1.8s var(--ease-settle);
     }
     .home-welcome_light > :global(*) {
       position: absolute;

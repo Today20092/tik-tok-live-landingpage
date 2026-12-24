@@ -53,6 +53,7 @@
   /* Spines of the two live books, a shade below their covers. */
   --book-clear: oklch(0.25 0.065 15);
   --book-hadith: oklch(0.38 0.11 22);
+  --book-black: oklch(0.3 0.006 85);
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;
@@ -107,10 +108,9 @@
   --control-height: 2.75rem;
   --focus-width: 0.1875rem;
   --focus-offset: 0.25rem;
-  --shadow-small: 0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
-  --shadow-popover: 0 4px 20px oklch(0 0 0 / 0.2);
+  /* Everything that arrives or turns slows down on this curve. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
   --mark: oklch(0.86 0.17 95);
-  --paper-depth: 4px 4px 0 var(--edge-shadow), 5px 5px 0 var(--edge-line);
 }
 
 /* Set on the pseudo-element: older browsers do not inherit tokens into it. */
@@ -138,8 +138,10 @@
   --border: var(--night-100);
   --input: var(--night-450);
   --ring: var(--night-550);
-  --edge-shadow: var(--paper-200);
-  --edge-line: var(--night-200);
+  --edge-lit: var(--paper-0);
+  --shade-contact: oklch(0.19 0.03 225 / 0.2);
+  --shade-cast: oklch(0.19 0.03 225 / 0.2);
+  --stone: var(--paper-200);
   --pattern-color: oklch(0.561 0.0486 208.7);
   /* Pamphlet terracotta: decorative marks only (4.4:1 on the light ground). */
   --highlight: oklch(0.5619 0.1073 48.8);
@@ -168,17 +170,18 @@
   --input: var(--night-400);
   --ring: var(--lamp);
   --destructive: oklch(0.8232 0.0987 24);
-  --edge-shadow: var(--night-900);
-  --edge-line: var(--night-500);
+  --edge-lit: oklch(0.86 0.095 83 / 0.28);
+  --shade-contact: oklch(0.11 0.02 225 / 0.7);
+  --shade-cast: oklch(0.11 0.02 225 / 0.6);
+  --stone: oklch(0.47 0.03 85);
   --pattern-color: oklch(0.6582 0.0485 212);
   --highlight: oklch(0.7658 0.0931 51.2);
   --income-affect: oklch(0.811 0.1032 212.1);
   --income-life: oklch(0.7974 0.1092 71.4);
 }
 
-/* The homepage has no paper edges or margin pattern; its photos carry it. */
+/* The homepage has no margin pattern; its photos carry it. */
 .night {
-  --paper-depth: 0 0 transparent;
   --pattern-color: transparent;
 }
 
@@ -194,6 +197,17 @@
     var(--primary),
     var(--background) 10%
   );
+  /* Depth: one light, up and to the right, as in the welcome photo. Every
+     shadow falls down and to the left of its object: a tight one where it
+     touches, a wide one where it is cast. */
+  --shadow-small: -1px 2px 4px var(--shade-contact);
+  --shadow-raised:
+    inset -1px 1px 0 var(--edge-lit), -2px 3px 5px var(--shade-contact),
+    -10px 18px 32px -8px var(--shade-cast);
+  --shadow-control:
+    inset 0 1px 0 color-mix(in oklab, var(--paper-0) 45%, transparent),
+    -1px 2px 3px var(--shade-contact), -4px 8px 14px -4px var(--shade-cast);
+  --shadow-popover: -8px 16px 36px var(--shade-cast);
   --selection-background: var(--primary);
   --selection-text: var(--primary-foreground);
 }

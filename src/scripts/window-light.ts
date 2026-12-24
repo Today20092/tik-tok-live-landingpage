@@ -8,6 +8,7 @@ uniform sampler2D photo;
 uniform vec2 size;
 uniform vec3 eye;
 uniform float time;
+uniform float detail;
 out vec4 color;
 const vec2 PHOTO = vec2(1500., 2265.);
 const vec2 HORIZON = vec2(690., 640.);
@@ -19,7 +20,7 @@ vec2 seen(vec3 p) {
   return (HORIZON + FOCAL * vec2(p.x, -p.y) / -p.z) / PHOTO;
 }
 float inside(vec2 uv, vec2 low, vec2 high) {
-  vec2 edge = step(low, uv) * step(uv, high);
+  vec2 edge = smoothstep(low, low + .03, uv) * smoothstep(high, high - .03, uv);
   return edge.x * edge.y;
 }
 // What a point in the room receives through the window.
@@ -39,9 +40,9 @@ vec3 dust(vec3 p, float seed) {
   vec2 grid = p.xy * 16. + vec2(time * .12, time * -.07) + seed;
   vec2 cell = floor(grid);
   vec2 spot = .2 + .6 * vec2(hash(cell + seed), hash(cell - seed));
-  float size = .025 + .05 * hash(cell * 1.7);
+  float size = .06 + .12 * hash(cell * 1.7);
   float mote = smoothstep(size, 0., distance(fract(grid), spot));
-  return beam(p, 2.) * mote * step(.55, hash(cell + 9.));
+  return beam(p, 2.) * mote * mote * .7 * step(.7, hash(cell + 9.));
 }
 void main() {
   vec2 pixel = gl_FragCoord.xy / size * PHOTO;
@@ -53,19 +54,20 @@ void main() {
   float hit = min(wall, ground);
   vec3 p = eye + ray * hit;
   vec2 uv = seen(p);
-  vec3 light = texture(photo, uv).rgb * inside(uv, vec2(0.), vec2(1.));
+  // One level of detail: the automatic one jumps where wall meets floor.
+  vec3 light = textureLod(photo, uv, detail).rgb * inside(uv, vec2(0.), vec2(1.));
   // The carved screen has thickness: its bars cover more of each opening.
   if (wall < ground) for (float i = 1.; i < 4.; i++) {
     vec2 deeper = seen(vec3(p.xy - eye.xy * .03 * i, -WALL));
-    light *= smoothstep(.02, .3, texture(photo, deeper).r);
+    light *= smoothstep(.02, .3, textureLod(photo, deeper, detail).r);
   }
   float jitter = hash(gl_FragCoord.xy);
   vec3 air = vec3(0.);
-  for (float i = 0.; i < 20.; i++) {
-    vec3 q = eye + ray * hit * (i + jitter) / 20.;
+  for (float i = 0.; i < 14.; i++) {
+    vec3 q = eye + ray * hit * (i + jitter) / 14.;
     air += beam(q, 3.5) * exp(-1.1 * (q.z + WALL));
   }
-  light += air * hit * .05;
+  light += air * hit * .071;
   light += dust(eye + ray * hit * .45, 3.) + dust(eye + ray * hit * .7, 11.);
   color = vec4(light, 1.);
 }`;
@@ -82,6 +84,8 @@ export async function windowLight(box: HTMLElement) {
   const gl = canvas.getContext('webgl2', { antialias: false });
   if (!image || !gl) return;
   await image.decode();
+  // Decodes off the main thread, so the page keeps scrolling meanwhile.
+  const picture = await createImageBitmap(image);
 
   const program = gl.createProgram();
   for (const [type, source] of [
@@ -97,12 +101,19 @@ export async function windowLight(box: HTMLElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+  const photoHeight = picture.height;
+  picture.close();
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const [sizeAt, eyeAt, timeAt] = ['size', 'eye', 'time'].map(uniform);
+  const [sizeAt, eyeAt, timeAt, detailAt] = [
+    'size',
+    'eye',
+    'time',
+    'detail',
+  ].map(uniform);
 
   const eye = { x: 0, y: 0, z: 0 };
   const pointer = { x: 0, y: 0 };
@@ -128,6 +139,7 @@ export async function windowLight(box: HTMLElement) {
     gl.uniform2f(sizeAt, canvas.width, canvas.height);
     gl.uniform3f(eyeAt, eye.x, eye.y, eye.z);
     gl.uniform1f(timeAt, time);
+    gl.uniform1f(detailAt, Math.max(Math.log2(photoHeight / canvas.height), 0));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (visible && now < restAt) running = requestAnimationFrame(draw);
   };

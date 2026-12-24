@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Book from '@/components/ui/Book.astro';
 import ResourceCard from '@/components/ui/ResourceCard.astro';
 import Scene from '@/components/ui/Scene.astro';
 import { linkUrl } from '@/lib/links';
@@ -47,7 +48,9 @@ const freeCopies = [
           class="free-copy"
         >
           <span slot="start" class="free-copy_cover">
-            <Image src={book.image} alt="" width={300} loading="lazy" />
+            <Book spine="--book-black">
+              <Image src={book.image} alt="" width={300} loading="lazy" />
+            </Book>
           </span>
         </ResourceCard>
       ))}
@@ -72,22 +75,23 @@ const freeCopies = [
     .free-copies > :global(.free-copy) {
       padding: 0;
       background: none;
-      border: 0;
+      box-shadow: none;
     }
     /* The artwork has white margins; show only the cover. */
     .free-copy_cover {
       flex: none;
-      width: min(6.5rem, 34%);
-      aspect-ratio: 5 / 7;
-      overflow: clip;
-      border-radius: 3px;
+      width: min(6rem, 32%);
+      margin: var(--space-2) var(--space-2) var(--space-3) var(--space-4);
+    }
+    .free-copy_cover :global(.book3d) {
+      --thickness: 1.25rem;
     }
     .free-copy_cover img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      scale: 1.2;
+      scale: 1.21;
     }
   }
 </style>

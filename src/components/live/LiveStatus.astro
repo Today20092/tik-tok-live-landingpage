@@ -27,7 +27,7 @@ import portrait from '@/assets/ayoub-portrait.jpg';
     </p>
   </div>
   <a
-    class="control control-outline live-status_action"
+    class="control control-primary live-status_action"
     href="https://go.alphabravomedia.co/islam-tiktok"
   >
     <IconBrandTiktok size={18} aria-hidden="true" />
@@ -63,8 +63,6 @@ import portrait from '@/assets/ayoub-portrait.jpg';
         set('note', `Last live: ${last}. Follow to get notified.`);
       }
       set('action', live ? 'Join the live' : 'Follow on TikTok');
-      link.classList.toggle('control-primary', live);
-      link.classList.toggle('control-outline', !live);
       link.href = live
         ? 'https://www.tiktok.com/@ayoubabedrabbo/live'
         : 'https://go.alphabravomedia.co/islam-tiktok';
@@ -95,12 +93,12 @@ import portrait from '@/assets/ayoub-portrait.jpg';
       align-items: center;
       gap: var(--space-3) var(--space-4);
       padding: var(--space-4);
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-small);
+      background: linear-gradient(215deg, var(--accent), var(--card) 70%);
+      border-radius: var(--radius-main);
+      box-shadow: var(--shadow-raised);
     }
     .live-status[data-live='live'] {
-      border-color: var(--destructive);
+      outline: 1px solid var(--destructive);
     }
     .live-status p {
       margin: 0;

@@ -22,32 +22,36 @@ const { pattern, tile } = looks[Math.max(published.indexOf(id), 0) % 3];
 ---
 
 <span
-  class="article-cover arch"
+  class="article-cover niche"
   style={`--pattern: url("${pattern}"); --tile: var(${tile}); view-transition-name: cover-${id}`}
   aria-hidden="true"
-></span>
+>
+  <span class="article-cover_tile arch"></span>
+</span>
 
 <style>
   @layer components {
     .article-cover {
-      position: relative;
-      display: block;
       aspect-ratio: 1;
+    }
+    .article-cover_tile {
+      position: absolute;
+      inset: 5% 5% 0;
       overflow: clip;
       background: var(--tile);
     }
-    .article-cover::before {
+    .article-cover_tile::before {
       content: '';
       position: absolute;
       inset: 0;
       background: var(--lamp);
       mask: var(--pattern) center / max(5.5rem, 50%);
       opacity: 0.75;
-      transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: scale 700ms var(--ease-settle);
     }
     @media (hover: hover) {
-      :global(a:hover) > .article-cover::before,
-      :global(.article-list_item:hover) .article-cover::before {
+      :global(a:hover) > .article-cover .article-cover_tile::before,
+      :global(.article-list_item:hover) .article-cover_tile::before {
         scale: 1.12;
       }
     }

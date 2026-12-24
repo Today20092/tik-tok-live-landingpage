@@ -50,14 +50,16 @@ const questions = [
 ---
 
 <div class="questions">
-  <div class="questions_photo arch">
-    <Image
-      src={mosqueLight}
-      alt=""
-      widths={[400, 800, 1100]}
-      sizes="(width >= 48rem) 20rem, 90vw"
-      loading="lazy"
-    />
+  <div class="questions_photo niche">
+    <div class="questions_view arch">
+      <Image
+        src={mosqueLight}
+        alt=""
+        widths={[400, 800, 1100]}
+        sizes="(width >= 48rem) 20rem, 90vw"
+        loading="lazy"
+      />
+    </div>
   </div>
   <div>
     <div class="question-list">
@@ -102,6 +104,10 @@ const questions = [
       height: auto;
       aspect-ratio: 4 / 5;
       margin-inline: auto;
+    }
+    .questions_view {
+      position: absolute;
+      inset: 0.75rem 0.75rem 0;
       overflow: clip;
     }
     .questions_photo img {

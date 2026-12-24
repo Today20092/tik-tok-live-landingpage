@@ -78,12 +78,13 @@ const prophets = [
       {prophets.map(({ name, arabic, brought, words, source, url }, index) => (
         <li style={`--i: ${index}`}>
           <span class="message_window" aria-hidden="true">
-            <!-- The wall's thickness, one thin layer behind another. -->
-            {[4, 3, 2, 1].map((layer) => (
-              <span class="message_wall arch" style={`--layer: ${layer}`} />
-            ))}
-            <span class="message_light arch" lang="ar" dir="rtl">
-              {arabic}
+            <span class="message_glow" />
+            <span class="message_frame niche">
+              <span class="message_opening arch">
+                <span class="message_light arch" lang="ar" dir="rtl">
+                  {arabic}
+                </span>
+              </span>
             </span>
           </span>
           <div class="message_words">
@@ -143,17 +144,18 @@ const prophets = [
        Each glow ends inside its own box, so no edge shows. */
     .message_beam {
       width: 100%;
-      height: 6rem;
-      margin-block: 0 -1.5rem;
+      height: 15rem;
+      margin-block: -7rem -5.5rem;
       z-index: -1;
       background: radial-gradient(
         closest-side,
-        color-mix(in oklab, var(--lamp) 40%, transparent),
+        color-mix(in oklab, var(--lamp) 36%, transparent),
         transparent
       );
     }
     .message_beam--down {
-      margin-bottom: 0;
+      height: 6rem;
+      margin-block: 0;
       background: radial-gradient(
         ellipse 32% 100% at 50% 100%,
         color-mix(in oklab, var(--lamp) 60%, transparent),
@@ -171,6 +173,7 @@ const prophets = [
       text-align: left;
     }
     .message_prophets li {
+      isolation: isolate;
       display: grid;
       grid-template-columns: min(6.5rem, 34%) minmax(0, 1fr);
       align-items: center;
@@ -180,18 +183,37 @@ const prophets = [
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      transform-style: preserve-3d;
-      transform: perspective(40rem) rotateY(var(--turn, 20deg));
     }
-    .message_window > * {
+    /* Its light, spilling over the sill onto the floor, behind the words. */
+    .message_glow {
       position: absolute;
-      inset: 0;
+      z-index: -1;
+      inset: 84% 2% -30% -34%;
+      background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--lamp) 38%, transparent),
+        transparent
+      );
     }
-    .message_wall {
-      background: color-mix(in oklab, var(--lamp) 38%, var(--night));
-      transform: translateZ(calc(var(--layer) * -0.2rem));
+    .message_frame {
+      height: 100%;
+    }
+    /* The depth of the wall: its sides, with the lit end set further back. */
+    .message_opening {
+      position: absolute;
+      inset: 6% 7% 0;
+      overflow: clip;
+      container-type: size;
+      perspective: 26rem;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--lamp) 22%, var(--night)),
+        color-mix(in oklab, var(--lamp) 62%, var(--night))
+      );
     }
     .message_light {
+      position: absolute;
+      inset: 0;
       display: grid;
       place-items: center;
       padding-top: 12%;
@@ -203,8 +225,10 @@ const prophets = [
       );
       color: var(--primary-foreground);
       font-family: 'Amiri Quran', serif;
-      font-size: 2rem;
+      /* Follows the window, so the longest name stays inside it. */
+      font-size: 27cqi;
       line-height: 1.6;
+      transform: translate3d(var(--turn, 0.4rem), 0.35rem, -3rem);
     }
     .message_words {
       min-width: 0;
@@ -246,6 +270,7 @@ const prophets = [
       background: var(--lamp);
       color: var(--primary-foreground);
       border-radius: var(--radius-small);
+      box-shadow: var(--shadow-raised);
       overflow-wrap: anywhere;
     }
     .message_one > * {
@@ -275,7 +300,12 @@ const prophets = [
     }
     @media (width >= 48rem) {
       .message_beam {
+        height: 24rem;
+        margin-block: -11rem -10rem;
+      }
+      .message_beam--down {
         height: 9rem;
+        margin-block: 0;
       }
       .message_prophets {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -293,9 +323,9 @@ const prophets = [
       }
     }
     @media (width >= 64rem) {
-      /* A gentle curve around the visitor. */
+      /* Seen from the middle, so each shows its far side. */
       .message_window {
-        --turn: calc((2.5 - var(--i)) * 9deg);
+        --turn: calc((2.5 - var(--i)) * 0.4rem);
       }
       .message_prophets {
         grid-template-columns: repeat(6, minmax(0, 1fr));
