@@ -205,7 +205,6 @@ const prophets = [
       inset: 6% 7% 0;
       overflow: clip;
       container-type: size;
-      perspective: 26rem;
       background: linear-gradient(
         to bottom,
         color-mix(in oklab, var(--lamp) 22%, var(--night)),
@@ -229,12 +228,14 @@ const prophets = [
       /* Follows the window, so the longest name stays inside it. */
       font-size: 27cqi;
       line-height: 1.6;
-      /* Looking around moves the far end of the opening, as in a real wall. */
-      transform: translate3d(
-        calc(var(--turn, 0.4rem) + var(--look-x, 0) * 0.45rem),
-        calc(0.35rem + var(--look-y, 0) * 0.35rem),
-        -3rem
-      );
+      /* Looking around moves the far end of the opening, as in a real wall.
+         Kept 2D: a 3D transform gives every prophet's words their own graphics
+         layer, and a phone short of memory can leave one blank. */
+      transform: scale(calc(26 / 29))
+        translate(
+          calc(var(--turn, 0.4rem) + var(--look-x, 0) * 0.45rem),
+          calc(0.35rem + var(--look-y, 0) * 0.35rem)
+        );
     }
     .message_words {
       min-width: 0;

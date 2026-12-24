@@ -77,14 +77,40 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .to(star, { opacity: 0.9, duration: 0.35, ease: 'none' }, 0)
       .to(star, { opacity: 0, duration: 0.5, ease: 'none' }, 0.8);
 
-  // The last light comes up as the visitor reaches it.
-  for (const end of all('[data-live-end] .scene_photo'))
-    gsap.from(end, {
-      opacity: 0.15,
-      duration: 2.6,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: end, start: 'top 70%', once: true },
-    });
+  // The eight-point star: its stars come out, then light joins them up.
+  for (const khatam of all('.night-sky_khatam'))
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: khatam, start: 'top 75%', once: true },
+      })
+      .from(khatam.querySelectorAll('circle'), {
+        opacity: 0,
+        duration: 0.8,
+        ease: 'none',
+        stagger: 0.12,
+      })
+      .fromTo(
+        khatam.querySelectorAll('path'),
+        { strokeDasharray: '0 100' },
+        {
+          strokeDasharray: '100 0',
+          duration: 2.6,
+          ease: 'power2.inOut',
+          stagger: 0.4,
+          clearProps: 'strokeDasharray',
+        },
+        0.8
+      );
+
+  // The night ends at the foot of the page: stars fade as the dawn comes up.
+  for (const dawn of all('.dawn'))
+    gsap
+      .timeline({
+        defaults: { duration: 4.5, ease: 'power1.inOut' },
+        scrollTrigger: { trigger: dawn, start: 'top 55%', once: true },
+      })
+      .from(dawn.querySelector('.dawn_light'), { opacity: 0, yPercent: 30 })
+      .from(dawn.querySelector('.dawn_stars'), { opacity: 1 }, 0);
 
   // Looking into the openings: scrolling looks up and down, a mouse looks
   // sideways. CSS turns `--look-x` and `--look-y` (-1 to 1) into movement.
@@ -207,9 +233,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   };
 });
 
-// Opening an answer or a shop list moves everything below it.
-document.addEventListener(
-  'toggle',
-  () => gsap.delayedCall(0.6, () => ScrollTrigger.refresh()),
-  true
-);
+// An opened answer, the live card or a late font moves everything below it.
+// Measures again once the page settles, or windows light too late or stay dark.
+new ResizeObserver(() => ScrollTrigger.refresh(true)).observe(document.body);
