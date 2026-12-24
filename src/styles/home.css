@@ -5,6 +5,24 @@
   .night .site-shell {
     overflow-x: clip;
   }
+  /* Follows the pointer (scripts/home-motion.ts). Faint, because it passes over text. */
+  .lamp-glow {
+    position: fixed;
+    top: -18rem;
+    left: -18rem;
+    z-index: 30;
+    width: 36rem;
+    height: 36rem;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--lamp) 13%, transparent),
+      color-mix(in oklab, var(--lamp) 5%, transparent) 45%,
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
   .night .site-header_row {
     border-color: transparent;
   }
@@ -33,10 +51,10 @@
     font-size: var(--text-xl);
     line-height: var(--leading-tight);
   }
-  /* Support and sharing stay quiet, so the closing scene ends the page. */
+  /* On the page itself rather than on a card. */
   .pocket-hub .support-card {
-    margin-block: 0 var(--space-6);
-    padding: 0;
+    margin-block: 0;
+    padding: clamp(3.5rem, 2.25rem + 5vw, 7rem) 0;
     background: none;
     border: 0;
   }

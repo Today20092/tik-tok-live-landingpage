@@ -92,7 +92,7 @@ const pageTitle =
         </a>
       </nav>
       <header class="article-page_header">
-        {article.id !== 'about-me' && <ArticleCover id={article.id} />}
+        {article.id !== 'about-me' && <ArticleCover id={article.id} open />}
         {article.data.draft && (
           <p class="article-page_draft">
             Draft preview · Not included in the published site

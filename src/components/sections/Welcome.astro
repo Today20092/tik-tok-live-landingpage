@@ -11,6 +11,20 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <header class="home-welcome">
+  <!-- Before the first paint: the light and the greeting follow the visitor's clock. -->
+  <script is:inline>
+    {
+      const hour = new Date().getHours();
+      document.currentScript.parentElement.dataset.time =
+        hour < 5 || hour >= 20
+          ? 'night'
+          : hour < 8
+            ? 'dawn'
+            : hour < 17
+              ? 'day'
+              : 'sunset';
+    }
+  </script>
   <!-- scripts/window-light.ts draws the same photo in depth over this one. -->
   <div class="home-welcome_light" aria-hidden="true">
     <Image
@@ -23,6 +37,7 @@ const base = import.meta.env.BASE_URL;
     />
   </div>
   <div class="home-welcome_inner">
+    <p class="home-welcome_greeting">Peace be upon you</p>
     <h1 class="home-welcome_title">Learn about Islam with me, live</h1>
     <p class="home-welcome_intro">
       I'm Ayoub. I read the Quran and hadith on TikTok and take your questions.
@@ -74,7 +89,8 @@ const base = import.meta.env.BASE_URL;
       width: min(104%, 27rem);
       aspect-ratio: 1500 / 2265;
       /* Drops the photo's black into the page colour. */
-      filter: contrast(1.15) brightness(1) blur(0);
+      filter: contrast(1.15) brightness(var(--level, 1))
+        saturate(var(--warmth, 1)) blur(0);
       mix-blend-mode: screen;
       mask: linear-gradient(to bottom, var(--night) 68%, transparent 88%);
       animation: light-arrives 1.8s var(--ease-settle);
@@ -87,6 +103,37 @@ const base = import.meta.env.BASE_URL;
     }
     .home-welcome_light > :global(canvas) {
       animation: canvas-arrives 1.2s ease-out;
+    }
+    /* Tints the photo and the canvas alike. */
+    .home-welcome_light::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--daylight, var(--light-day));
+      mix-blend-mode: multiply;
+    }
+    .home-welcome[data-time='dawn'] {
+      --daylight: var(--light-dawn);
+      --warmth: 0.85;
+    }
+    .home-welcome[data-time='day'] {
+      --level: 1.12;
+      --warmth: 0.8;
+    }
+    .home-welcome[data-time='sunset'] {
+      --daylight: var(--light-sunset);
+      --warmth: 1.25;
+    }
+    .home-welcome[data-time='night'] {
+      --daylight: var(--light-moon);
+      --warmth: 0.35;
+    }
+    .home-welcome_greeting {
+      max-width: 57%;
+      margin: 0 0 calc(-1 * var(--space-2));
+      color: var(--lamp);
+      font: 500 var(--text-xl) / var(--leading-snug) var(--font-serif);
     }
     .home-welcome_title {
       max-width: 57%;
@@ -143,6 +190,7 @@ const base = import.meta.env.BASE_URL;
       .home-welcome_light {
         opacity: 0.2;
       }
+      .home-welcome_greeting,
       .home-welcome_title,
       .home-welcome_intro {
         max-width: none;
@@ -194,7 +242,8 @@ const base = import.meta.env.BASE_URL;
     }
     @keyframes light-arrives {
       from {
-        filter: contrast(1.15) brightness(0.25) blur(6px);
+        filter: contrast(1.15) brightness(0.25) saturate(var(--warmth, 1))
+          blur(6px);
       }
     }
     @media (prefers-reduced-motion: reduce) {

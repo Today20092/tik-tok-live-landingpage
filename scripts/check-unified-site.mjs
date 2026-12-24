@@ -34,6 +34,7 @@ for (const [path, activeHref, activeKind] of pages) {
       'Printables',
       'About Ayoub',
       'Search',
+      'Support',
     ]
   );
   assert.deepEqual(

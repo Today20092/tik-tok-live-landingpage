@@ -106,6 +106,33 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   };
   addEventListener('pointermove', look, { passive: true });
 
+  // A lamp in the visitor's hand: its light follows the mouse, and shows for a
+  // moment where a finger touches.
+  const glow = document.createElement('div');
+  glow.className = 'lamp-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.append(glow);
+  const glowTo = (['x', 'y'] as const).map((axis) =>
+    gsap.quickTo(glow, axis, { duration: 0.9, ease: 'power3.out' })
+  );
+  const shine = (event: PointerEvent) => {
+    const mouse = event.pointerType === 'mouse';
+    if (!mouse && event.type === 'pointermove') return;
+    const place = [event.clientX, event.clientY];
+    // Starts where the pointer is instead of flying in from the corner.
+    const dark = !Number(gsap.getProperty(glow, 'opacity'));
+    glowTo.forEach((to, i) =>
+      dark || !mouse ? to(place[i], place[i]) : to(place[i])
+    );
+    if (mouse && !dark) return;
+    gsap.to(glow, { opacity: 1, duration: 0.6, overwrite: 'auto' });
+    if (!mouse) gsap.to(glow, { opacity: 0, duration: 1.4, delay: 0.5 });
+  };
+  const dim = () => gsap.to(glow, { opacity: 0, overwrite: 'auto' });
+  addEventListener('pointermove', shine, { passive: true });
+  addEventListener('pointerdown', shine, { passive: true });
+  document.documentElement.addEventListener('mouseleave', dim);
+
   // The page's big moment: light falls from the One God, then the windows
   // light up one after another, in the order the prophets came.
   for (const beam of all('.message_beam'))
@@ -117,7 +144,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         : '50% 0%',
       scrollTrigger: onceSeen(beam),
     });
-  const windows = all('.message_light');
+  const windows = all('.message_light, .support-window_light');
   gsap.set(windows, { opacity: 0.12 });
   ScrollTrigger.batch(windows, {
     start: 'top 85%',
@@ -148,7 +175,13 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .from(cards[0], { xPercent: 82, rotation: 9 }, 0)
       .from(cards[2], { xPercent: -82, rotation: -9 }, 0);
   }
-  return () => removeEventListener('pointermove', look);
+  return () => {
+    removeEventListener('pointermove', look);
+    removeEventListener('pointermove', shine);
+    removeEventListener('pointerdown', shine);
+    document.documentElement.removeEventListener('mouseleave', dim);
+    glow.remove();
+  };
 });
 
 // Opening an answer or a shop list moves everything below it.

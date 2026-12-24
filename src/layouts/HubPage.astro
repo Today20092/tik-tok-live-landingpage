@@ -174,7 +174,11 @@ const structuredData = {
         <slot />
       </div>
       {isArticle && (
-        <div class="page-width">
+        <div class="page-width article-support" data-pagefind-ignore>
+          <p>
+            Everything here is free. If it helped you, you can help me continue
+            the lives, the articles and the dawah tables.
+          </p>
           <SupportCard compact />
         </div>
       )}

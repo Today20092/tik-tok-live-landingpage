@@ -30,7 +30,7 @@ Ayoub shares the site with viewers of his live Quran reading sessions. Visitors 
 
 ## Brand Commitments
 
-Use clear, direct, accurate copy suitable for people with different levels of familiarity with Islam. The look is cinematic and warm, with real depth and smooth motion; the design system describes it. Keep support invitations voluntary and claims verifiable.
+Use clear, direct, accurate copy suitable for people with different levels of familiarity with Islam. The look is cinematic and warm, with real depth and smooth motion; the design system describes it. Ask for support clearly and once per page, always voluntary and with verifiable claims; the design system holds the limits.
 
 ## Evidence on Hand
 
