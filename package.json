@@ -16,9 +16,11 @@
     "test:hadith": "node scripts/check-hadith.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint . && node scripts/check-raw-colors.mjs",
+    "lint": "eslint . && node scripts/check-raw-colors.mjs && node scripts/check-palettes.mjs",
     "format": "prettier --write .",
-    "check": "astro check"
+    "check": "astro check",
+    "test:pages": "playwright test",
+    "verify": "pnpm check && pnpm lint && pnpm build && node scripts/check-mobile-hub.mjs && pnpm test:quran && pnpm test:search && pnpm test:audit && pnpm test:pages"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -39,7 +41,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.6",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "clsx": "^2.1.1",

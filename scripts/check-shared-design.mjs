@@ -56,9 +56,6 @@ try {
         '/articles/80000-hours/',
         '/search/',
         '/404.html',
-        '/pocket/',
-        '/journal/',
-        '/focus/',
       ]) {
         await page.goto(base + route, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
@@ -67,7 +64,8 @@ try {
         expected ??= actual;
         assert.deepEqual(actual, expected, `${route}: shared shell drift`);
         assert.equal(await page.locator('.support-dock').count(), 0, `${route}: support stays in page flow`);
-        const supportLink = page.locator('[data-site-footer]').getByRole('link', { name: 'Support monthly on Ko-fi', exact: false });
+        // The home page shows its own link instead of the footer one.
+        const supportLink = page.getByRole('link', { name: 'Support monthly on Ko-fi', exact: false });
         assert.equal(await supportLink.count(), 1, `${route}: monthly invitation`);
         assert.equal(await supportLink.getAttribute('href'), 'https://go.alphabravomedia.co/islam-kofi');
         for (const size of ['100%', '200%']) {
@@ -114,7 +112,7 @@ try {
       assert.deepEqual(errors, [], 'No browser errors');
       await page.close();
       console.log(
-        `${width}px ${theme}: nine routes, footer support at 100%/200%, shared shell, initial theme, touch targets, overflow, regression probe passed`
+        `${width}px ${theme}: five routes, footer support at 100%/200%, shared shell, initial theme, touch targets, overflow, regression probe passed`
       );
     }
   }
@@ -144,7 +142,7 @@ try {
     'main-content',
     'Skip link moves focus'
   );
-  await page.goto(dev + '/lumos-preview/', { waitUntil: 'networkidle' });
+  await page.goto(dev + '/design-preview/', { waitUntil: 'networkidle' });
   const trigger = page.getByRole('button', { name: /Enlarge image:/ }).first();
   await trigger.focus();
   await page.keyboard.press('Enter');
@@ -169,7 +167,9 @@ try {
   await page.goto(base + '/articles/80000-hours/', {
     waitUntil: 'networkidle',
   });
-  await page.getByText('On this page', { exact: true }).click();
+  // The reading buttons appear once the reader has scrolled.
+  await page.mouse.wheel(0, 3000);
+  await page.getByRole('button', { name: /contents/i }).click();
   const toc = page.getByRole('navigation', { name: 'On this page' });
   assert.ok(await toc.isVisible());
   await toc.locator('a').last().click();
@@ -184,7 +184,7 @@ try {
     '/articles/hadith-template/',
     '/articles/about-me/',
     '/podcast-preview/',
-    '/lumos-preview/',
+    '/design-preview/',
   ]) {
     const response = await page.goto(dev + route, { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, route);

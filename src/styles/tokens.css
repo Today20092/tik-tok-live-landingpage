@@ -1,11 +1,6 @@
-/* Site values override the pinned Lumos defaults in the base layer. */
+/* The only file for design values. Colours are listed once per theme: `:root` is
+   light and `.dark` replaces them. Components use the names, never the values. */
 :root {
-  /* Lumos swatches, used where the site does not override a theme. */
-  --light-100: #ffffff;
-  --light-300: #d9d9d9;
-  --dark-900: #1f1d1e;
-  --brand-500: #c6fb50;
-  --brand-text: var(--dark-900);
   /* Ko-fi brand orange and its text. */
   --support-accent: #ff6433;
   --support-foreground: #202020;
@@ -13,7 +8,6 @@
   --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
   --font-heading: var(--font-serif);
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  --primary-family: var(--font-sans);
   --space-unit: 0.25rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -24,51 +18,22 @@
   --space-7: 1.75rem;
   --space-8: 2rem;
   --site-margin: clamp(1.25rem, 0.65rem + 2vw, 2rem);
+  --site-width: calc(100% - var(--site-margin) * 2);
   --max-width-main: 64rem;
   --max-width-small: 48rem;
-  --section-space-small: var(--space-5);
   --section-space-medium: var(--space-8);
-  --section-space-large: 2.5rem;
-  --h1-min: 30;
-  --h1-max: 36;
-  --h2-min: 24;
-  --h2-max: 30;
-  --h3-min: 18;
-  --h3-max: 20;
-  --h4-min: 18;
-  --h4-max: 18;
-  --h5-min: 16;
-  --h5-max: 16;
-  --h6-min: 16;
-  --h6-max: 16;
-  --h1-font-family: var(--font-serif);
-  --h2-font-family: var(--font-serif);
-  --h3-font-family: var(--font-serif);
-  --h4-font-family: var(--font-serif);
-  --h5-font-family: var(--font-serif);
-  --h6-font-family: var(--font-serif);
-  --h1-font-weight: 600;
-  --h2-font-weight: 600;
-  --h3-font-weight: 600;
-  --h1-line-height: 1.25;
-  --h2-line-height: 1.375;
-  --h3-line-height: 1.375;
-  --h1-letter-spacing: -0.025em;
-  --h2-letter-spacing: -0.025em;
-  --h3-letter-spacing: -0.025em;
-  --text-main-min: 16;
+  /* Heading sizes grow with the screen, from 320px to 1440px wide. */
+  --heading-1: clamp(1.875rem, 1.767857rem + 0.535714vw, 2.25rem);
+  --heading-2: clamp(1.5rem, 1.392857rem + 0.535714vw, 1.875rem);
+  --heading-3: clamp(1.125rem, 1.089286rem + 0.178571vw, 1.25rem);
   --text-main: 1rem;
   --text-small: 0.875rem;
   --text-large: 1.125rem;
-  --text-main-max: 16;
-  --text-small-min: 14;
-  --text-small-max: 14;
-  --text-large-min: 18;
-  --text-large-max: 18;
   --radius-small: 0.5rem;
   --radius-main: 1rem;
   --radius: var(--radius-main);
   --control-height: 2.75rem;
+  --hover-duration: 200ms;
   --focus-width: 0.1875rem;
   --focus-offset: 0.25rem;
   --shadow-small: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -82,8 +47,7 @@
   --dialog-backdrop: rgb(0 0 0 / 0.35);
 }
 
-:root,
-.theme-light {
+:root {
   color-scheme: light;
   --background: #fbfaf6;
   --foreground: #161918;
@@ -111,8 +75,7 @@
   --income-life: #a56315;
 }
 
-.dark,
-.theme-dark {
+.dark {
   color-scheme: dark;
   /* Teal ink: the light palette inverted, warm ivory text on blue-teal night. */
   --background: #11191b;
@@ -140,11 +103,9 @@
   --income-life: #e9b16b;
 }
 
+/* Built from the colours above, so repeated for a dark area on a light page. */
 :root,
-.dark,
-.theme-light,
-.theme-dark {
-  --text: var(--foreground);
+.dark {
   --button-background: var(--primary);
   --button-text: var(--primary-foreground);
   --button-background-hover: color-mix(
@@ -152,14 +113,6 @@
     var(--primary),
     var(--background) 10%
   );
-  --selection-background: var(--primary);
-  --selection-text: var(--primary-foreground);
-}
-
-.theme-brand {
-  --background: var(--primary);
-  --text: var(--primary-foreground);
-  --foreground: var(--primary-foreground);
 }
 
 /* Fixed sizes for compact controls and alternate editorial layouts. */

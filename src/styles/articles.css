@@ -36,11 +36,6 @@
     line-height: var(--leading-snug);
   }
 }
-/* Compact lists use full line boxes; Lumos prose trimming crowds these gaps. */
-.article-list :is(.article-list_heading, p)::before,
-.article-list :is(.article-list_heading, p)::after {
-  content: none;
-}
 .article-list_link {
   border-radius: calc(var(--radius) - 4px);
   text-decoration-color: var(--primary);
@@ -314,11 +309,6 @@
   margin-inline: auto;
   max-width: var(--container-3xl);
 }
-/* Article spacing uses full line boxes, including prose and quotation text. */
-.article-page :is(h1, h2, h3, h4, h5, h6, p)::before,
-.article-page :is(h1, h2, h3, h4, h5, h6, p)::after {
-  content: none;
-}
 .article-page_breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -501,7 +491,7 @@
 .article-reader {
   background: var(--background);
 }
-.article-reader > .container {
+.article-reader > .page-container {
   container: article-frame / inline-size;
   max-width: calc(var(--container-3xl) + 34rem);
 }
@@ -775,4 +765,7 @@
     position: static;
     width: auto;
   }
+}
+.margin-block-8 {
+  margin-block: var(--space-8);
 }

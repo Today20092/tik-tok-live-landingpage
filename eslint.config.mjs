@@ -3,6 +3,7 @@ import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginReact from "eslint-plugin-react";
 import eslintPluginReactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
+import boundaries from './eslint.boundaries.mjs';
 
 export default [
   js.configs.recommended,
@@ -28,6 +29,7 @@ export default [
     },
   },
   {
-    ignores: ["dist", ".astro", "node_modules", ".scratch"],
+    ignores: ["dist", "test-results", ".astro", "node_modules", ".scratch"],
   },
+  ...boundaries,
 ];

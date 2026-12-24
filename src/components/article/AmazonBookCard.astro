@@ -20,13 +20,13 @@ const disclosureId = `${id}-disclosure`;
     rel="sponsored noopener noreferrer"
     target="_blank"
     aria-describedby={disclosureId}
-    aria-label={`View ${title} on Amazon (affiliate link, opens in a new tab)`}
   >
     <Fragment slot="start">
       <IconBook size={24} strokeWidth={1.5} aria-hidden="true" />
     </Fragment>
     <span class="resource-card_description">
-      {author} · View on Amazon · Affiliate link
+      {author} · View on Amazon · Affiliate link{' '}
+      <span class="visually-hidden">(opens in a new tab)</span>
     </span>
     <Fragment slot="end">
       <IconArrowUpRight size={20} aria-hidden="true" />

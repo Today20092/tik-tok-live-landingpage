@@ -1,7 +1,6 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import PrintBrochure from '@/components/sections/PrintBrochure.astro';
 import PrintBookmark from '@/components/sections/PrintBookmark.astro';
 import PrintPostcards from '@/components/sections/PrintPostcards.astro';
@@ -19,16 +18,10 @@ const base = import.meta.env.BASE_URL;
   path="printables/"
   inlineSupport
 >
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="small"
-    gap="0"
-    class="page-section"
-  >
-    <Heading tag="h1" class="page-title">
+  <PageMain>
+    <h1 class="page-title">
       Free Islamic printables
-    </Heading>
+    </h1>
     <div class="typeset print-page">
       <p>
         Download free English PDFs for dawah tables and conversations about
@@ -66,7 +59,7 @@ const base = import.meta.env.BASE_URL;
         </div>
       </section>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <style>

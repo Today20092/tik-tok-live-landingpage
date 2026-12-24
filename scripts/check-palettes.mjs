@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 
 const css = readFileSync(
-  new URL('../src/styles/lumos/tokens.css', import.meta.url),
+  new URL('../src/styles/tokens.css', import.meta.url),
   'utf8'
 );
 const global = readFileSync(
@@ -24,11 +24,11 @@ const luminance = (color) =>
 const contrast = (a, b) =>
   (Math.max(luminance(a), luminance(b)) + 0.05) /
   (Math.min(luminance(a), luminance(b)) + 0.05);
-const light = tokens(css.match(/\.theme-light\s*\{([^}]+)\}/)[1]);
+const light = tokens(css.match(/:root\s*\{\s*color-scheme: light;([^}]+)\}/)[1]);
 const palettes = [
   ['light', light],
   // Dark inherits any token it does not override.
-  ['dark', { ...light, ...tokens(css.match(/\.theme-dark\s*\{([^}]+)\}/)[1]) }],
+  ['dark', { ...light, ...tokens(css.match(/\.dark\s*\{\s*color-scheme: dark;([^}]+)\}/)[1]) }],
 ];
 const patternOpacity = Number(
   global.match(/\[data-site-shell\]::before\s*\{[^}]*opacity:\s*([\d.]+)/)[1]

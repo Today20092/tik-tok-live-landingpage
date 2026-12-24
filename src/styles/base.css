@@ -1,0 +1,128 @@
+/* Browser reset and default text styles. Values come from tokens.css. */
+:root {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  font-size: var(--text-main);
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:not([class]) {
+  text-decoration: underline;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img,
+video {
+  width: 100%;
+  object-fit: cover;
+}
+img {
+  height: auto;
+  overflow: clip;
+  user-select: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  text-align: inherit;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+  /* Safari drops the list role for `none`; an empty marker keeps it. */
+  list-style-type: '';
+}
+
+:is(h1, h2, h3, h4, h5, h6, p) {
+  /* Keeps child margins inside the block; page spacing relies on it. */
+  display: flow-root;
+  overflow-wrap: break-word;
+}
+p {
+  text-wrap: pretty;
+}
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+:is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
+}
+:is(h4, h5, h6) {
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: var(--heading-1);
+  line-height: 1.25;
+}
+h2 {
+  font-size: var(--heading-2);
+}
+h3 {
+  font-size: var(--heading-3);
+}
+h4 {
+  font-size: var(--text-large);
+}
+:is(h5, h6) {
+  font-size: var(--text-main);
+}
+
+:target {
+  scroll-margin-block: 2rem;
+}
+:focus-visible {
+  outline: var(--focus-width) solid var(--foreground);
+  outline-offset: var(--focus-offset);
+}
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}

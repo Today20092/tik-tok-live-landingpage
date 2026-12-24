@@ -6,9 +6,9 @@ Welcome to the **Islamic Education** landing page project! This is a modern, res
 
 This project is a static site built using a modern web development stack:
 
-- **[Astro](https://astro.build/)** (v6) - The blazing-fast web framework for content-driven websites.
-- **[React](https://react.dev/)** (v18) - For interactive UI components.
-- **[Tailwind CSS](https://tailwindcss.com/)** (v4) - For utility-first styling.
+- **[Astro](https://astro.build/)** (v7) - The blazing-fast web framework for content-driven websites.
+- **[React](https://react.dev/)** (v19) - For interactive UI components.
+- **Plain CSS** with shared design tokens (see [the design system](docs/design-system.md)).
 - **Vite** - For fast bundling and development.
 
 The site features a beautiful dynamic design with an authentic Islamic geometric background (12-pointed star/dodecagram pattern), smooth theme toggling (Light/Dark mode), and beautifully styled interactive cards for links and YouTube embeds.
@@ -78,9 +78,9 @@ npm run preview
 ## 📂 Project Structure
 
 - `src/pages/index.astro`: The main landing page.
-- `src/components/`: Astro components and React islands, grouped into `layout/`, `sections/`, `article/`, `quotes/`, `ui/`, `lumos/` and `start/`.
+- `src/components/`: Astro components and React islands, grouped into `layout/`, `sections/`, `article/`, `quotes/`, `ui/` and `start/`.
 - `src/content/`: Contains the markdown/json files that power the content of the site (articles and links).
-- `src/styles/global.css`: Global styles and Tailwind imports.
+- `src/styles/global.css`: Global styles; design values are in `tokens.css`.
 - `public/`: Static assets like favicons.
 
 ## 🌙 Features

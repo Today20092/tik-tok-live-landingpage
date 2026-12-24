@@ -1,9 +1,3 @@
-/* Migrated site layouts measure spacing with full text line boxes. */
-.site-shell :is(h1, h2, h3, h4, h5, h6, p)::before,
-.site-shell :is(h1, h2, h3, h4, h5, h6, p)::after {
-  content: none;
-}
-
 .page-width {
   width: 100%;
   max-width: var(--max-width-main);
@@ -19,19 +13,32 @@
   padding-block: var(--section-space-medium) var(--space-4);
 }
 .page-section {
-  background: transparent;
+  padding-block: var(--space-5);
 }
-.page-section > .container {
+.page-section > .page-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--site-width);
   max-width: calc(var(--max-width-main) - var(--site-margin) * 2);
-  align-items: stretch;
-  gap: 0;
+  margin-inline: auto;
+}
+.article-index {
+  padding-bottom: 0;
+}
+.search-page {
+  padding-top: var(--space-8);
 }
 .page-title {
+  margin-top: var(--space-7);
   font: 600 clamp(1.875rem, 1.7rem + 0.7vw, 2.25rem)/1.25 var(--font-serif);
   letter-spacing: -0.025em;
 }
+.page-container > .page-title {
+  margin-top: 0;
+}
 .section-title {
-  font-size: var(--h3);
+  font-size: var(--heading-3);
   font-family: var(--font-serif);
   font-weight: 600;
   line-height: 1.375;
@@ -51,7 +58,9 @@
 .weight-semibold {
   font-weight: 600;
 }
-.visually-hidden {
+/* Astro labels footnotes with `sr-only`. */
+.visually-hidden,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -242,11 +251,6 @@ html:has(.contents-sheet[open]) {
 }
 .typeset > .article-section-heading + * {
   margin-block-start: 1em;
-}
-/* Text-trimming pseudo-elements must not occupy heading grid cells. */
-.article-section-heading::before,
-.article-section-heading::after {
-  content: none;
 }
 .resource-card {
   display: flex;

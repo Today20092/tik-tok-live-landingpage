@@ -31,3 +31,6 @@ pnpm-debug.log*
 
 # Local design-review captures and session state
 .impeccable/
+
+# Browser test output
+test-results/
