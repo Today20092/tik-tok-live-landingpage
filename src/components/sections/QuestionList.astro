@@ -1,33 +1,47 @@
 ---
+import { Image } from 'astro:assets';
+import {
+  IconBook2,
+  IconDoorEnter,
+  IconMountain,
+  IconUsers,
+  IconWorld,
+} from '@tabler/icons-react';
+import mosqueLight from '@/assets/photos/mosque-light.jpg';
 // Short answers taken from the full, sourced ones on /start, which owns them.
 const base = import.meta.env.BASE_URL;
 const questions = [
   {
     id: 'is-allah-a-different-god',
+    icon: IconWorld,
     question: 'Is Allah a different God?',
     answer:
       'No. Allah is the Arabic word for God. Muslims believe He is the same God who spoke to Abraham, Moses and Jesus.',
   },
   {
     id: 'do-muslims-worship-muhammad',
+    icon: IconBook2,
     question: 'Do Muslims worship Muhammad?',
     answer:
       "No. Muslims worship God alone. They believe Muhammad received the Qur'an, and they look to his life as an example of how to practice Islam.",
   },
   {
     id: 'jihad',
+    icon: IconMountain,
     question: 'What does jihad mean?',
     answer:
       'Jihad means striving or struggling for God. It covers more than war.',
   },
   {
     id: 'does-everyone-have-to-become-muslim',
+    icon: IconUsers,
     question: 'Does everyone have to become Muslim?',
     answer:
       "Muslims invite others to Islam. The Qur'an forbids compulsion in religion.",
   },
   {
     id: 'becoming-muslim',
+    icon: IconDoorEnter,
     question: 'How do I become Muslim?',
     answer:
       'A person becomes Muslim by believing the shahada, the declaration of faith, and saying it sincerely.',
@@ -35,32 +49,70 @@ const questions = [
 ];
 ---
 
-<div class="question-list">
-  {questions.map(({ id, question, answer }) => (
-    <details>
-      <summary>{question}</summary>
-      <p>{answer}</p>
-      <a href={`${base}start/#${id}`}>
-        Full answer and sources
-        <span class="visually-hidden">: {question}</span>
+<div class="questions">
+  <Image
+    src={mosqueLight}
+    alt=""
+    class="questions_photo arch"
+    widths={[400, 800, 1100]}
+    sizes="(width >= 48rem) 20rem, 90vw"
+    loading="lazy"
+  />
+  <div>
+    <div class="question-list">
+      {questions.map(({ id, icon: Icon, question, answer }) => (
+        <details>
+          <summary>
+            <Icon size={24} stroke={1.5} aria-hidden="true" />
+            <span>{question}</span>
+          </summary>
+          <p>{answer}</p>
+          <a href={`${base}start/#${id}`}>
+            Full answer and sources
+            <span class="visually-hidden">: {question}</span>
+          </a>
+        </details>
+      ))}
+    </div>
+    <div class="question-list_actions">
+      <a href={`${base}start/#talk-to-someone`} class="control control-primary">
+        Ask me your question
       </a>
-    </details>
-  ))}
-</div>
-<div class="question-list_actions">
-  <a href={`${base}start/#talk-to-someone`} class="control control-primary">
-    Ask me your question
-  </a>
-  <a
-    href={`${base}start/#questions-people-ask`}
-    class="control control-outline"
-  >
-    See all questions
-  </a>
+      <a
+        href={`${base}start/#questions-people-ask`}
+        class="control control-outline"
+      >
+        See all questions
+      </a>
+    </div>
+  </div>
 </div>
 
 <style>
   @layer components {
+    .questions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+    /* The arch from the pamphlet and postcards. */
+    .questions_photo {
+      width: 100%;
+      height: 17rem;
+      object-fit: cover;
+      object-position: 50% 58%;
+    }
+    @media (width >= 48rem) {
+      .questions {
+        grid-template-columns: 19rem minmax(0, 1fr);
+        gap: var(--space-8);
+      }
+      .questions_photo {
+        height: 100%;
+        min-height: 28rem;
+        max-height: 34rem;
+      }
+    }
     .question-list {
       border-top: 1px solid var(--border);
     }
@@ -70,7 +122,6 @@ const questions = [
     .question-list summary {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: var(--space-4);
       min-height: 3.25rem;
       padding-block: var(--space-2);
@@ -83,8 +134,17 @@ const questions = [
     .question-list summary::-webkit-details-marker {
       display: none;
     }
+    .question-list summary :global(svg) {
+      flex: none;
+      color: var(--primary);
+    }
+    .question-list summary span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .question-list summary::after {
       content: '+';
+      margin-left: auto;
       flex: none;
       color: var(--primary);
       font-size: var(--text-2xl);

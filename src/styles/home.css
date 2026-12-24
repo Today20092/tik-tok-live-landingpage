@@ -1,6 +1,14 @@
 /* Styles shared by the homepage sections. The repeated `.pocket-hub` ancestors
    set specificity so these win over component defaults. */
 @layer components {
+  /* The arch from the pamphlet and postcards, stretched to any picture. */
+  .arch {
+    mask: url('../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* The night scene above already separates the first section. */
+  .pocket-hub .home-welcome + .hub-section {
+    border-top: 0;
+  }
   .pocket-hub .pocket-hub_content {
     padding-top: var(--space-4);
   }

@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import HubSection from './HubSection.astro';
-import ResourceCard from '@/components/ui/ResourceCard.astro';
+import PhotoCard from '@/components/ui/PhotoCard.astro';
+import desertNight from '@/assets/photos/desert-night.jpg';
 
 const introduction = (await getCollection('links')).find(
   ({ data }) => data.icon === 'PencilLine'
@@ -11,10 +12,11 @@ if (!introduction)
 ---
 
 <HubSection headingId="start-title" title="Explore the basics">
-  <ResourceCard
+  <PhotoCard
     href={introduction.data.url}
-    title="Start here: why Islam isn't a new religion"
-    description="The diagram I share on live, introducing how Islam connects with earlier prophets."
-    action="Open the diagram"
+    image={desertNight}
+    title="Why Islam isn't a new religion"
+    description="How Islam connects with the earlier prophets."
+    action="Open my live diagram"
   />
 </HubSection>

@@ -3,9 +3,13 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { IconChevronDown } from '@tabler/icons-react';
 import ResourceCard from '@/components/ui/ResourceCard.astro';
+import PhotoCard from '@/components/ui/PhotoCard.astro';
 import SellerRow from '@/components/ui/SellerRow.astro';
 import cover from '@/assets/books/riyad-as-salihin.webp';
 import clearLiveCover from '@/assets/books/clear-quran-arabic-english.png';
+import clearFreeCover from '@/assets/books/clear-quran-generated.png';
+import projectCover from '@/assets/books/quran-project-generated.png';
+import bookStand from '@/assets/photos/book-stand.jpg';
 import haleemCover from '@/assets/books/abdel-haleem-paperback-generated.png';
 import parallelCover from '@/assets/books/abdel-haleem-hardcover-generated.png';
 interface Props {
@@ -76,12 +80,14 @@ const quranSellers = [
 const freeCopies = [
   {
     title: 'The Clear Quran',
+    image: clearFreeCover,
     note: 'For non-Muslims in the USA. One free copy per order.',
     label: 'Request a free copy',
     url: resource('Mail'),
   },
   {
     title: 'The Quran Project',
+    image: projectCover,
     note: 'One free copy for non-Muslims. Check delivery eligibility and postage.',
     label: 'Check eligibility',
     url: resource('PackageOpen'),
@@ -116,13 +122,10 @@ const paidEditions = [
   >
     Books I read on live
   </ReadingHeading>
-  <p class="page-intro">
-    These are printed books for sale. You don't need to buy one to join.
-  </p>
+  <p class="page-intro">Printed books, for sale. You don't need one to join.</p>
   <p id="live-books-disclosure" class="reading-caption">
-    Links marked "paid link" are affiliate links. As an Amazon Associate I earn
-    from qualifying purchases. Prices and stock checked {pricesChecked}, before
-    shipping. They can change.
+    "Paid link" means an affiliate link: As an Amazon Associate I earn from
+    qualifying purchases.
   </p>
   <div class="reading-live-books">
     <div class="reading-feature">
@@ -144,12 +147,10 @@ const paidEditions = [
         <p class="reading-label">Hadith collection</p>
         <p class="reading-subtitle">Riyad as-Salihin · Imam an-Nawawi</p>
         <p>
-          Reports of what Prophet Muhammad said and did, with Quran passages.
-          You can also{' '}
+          What Prophet Muhammad said and did.{' '}
           <a href="https://sunnah.com/riyadussalihin">
-            read the collection free on Sunnah.com
+            Read it free on Sunnah.com
           </a>
-          .
         </p>
       </div>
       <ul class="seller-list">
@@ -177,20 +178,34 @@ const paidEditions = [
         <p class="reading-label">Quran · Arabic + English</p>
         <p class="reading-subtitle">Translated by Dr. Mustafa Khattab</p>
         <p>
-          It doesn't come spiral-bound. A print shop added mine:{' '}
           <a href="https://www.tiktok.com/@ayoubabedrabbo/video/7613504294687427870">
-            see how
+            How I got mine spiral-bound
           </a>
-          .
         </p>
       </div>
       <ul class="seller-list">
-        {quranSellers.map((seller) => (
+        {quranSellers.slice(0, 2).map((seller) => (
           <SellerRow {...seller} />
         ))}
+        <li>
+          <details class="seller-more">
+            <summary>
+              {quranSellers.length - 2} more shops
+              <IconChevronDown size={18} aria-hidden="true" />
+            </summary>
+            <ul>
+              {quranSellers.slice(2).map((seller) => (
+                <SellerRow {...seller} />
+              ))}
+            </ul>
+          </details>
+        </li>
       </ul>
     </div>
   </div>
+  <p class="reading-caption">
+    Prices and stock checked {pricesChecked}, before shipping. They can change.
+  </p>
   <slot name="support" />
   <section
     id="copies"
@@ -200,9 +215,10 @@ const paidEditions = [
     <ResourceHeading id="quran-resources-title" class="section-title">
       Quran resources
     </ResourceHeading>
-    <ResourceCard
+    <PhotoCard
       href={resource('BookOpen')}
-      class="resource-card-primary"
+      image={bookStand}
+      clear
       title="Read the Quran online"
       description="Free English translation and audio on Quran.com."
       action="Start reading"
@@ -218,7 +234,16 @@ const paidEditions = [
             title={book.title}
             description={book.note}
             action={book.label}
-          />
+          >
+            <Image
+              slot="start"
+              src={book.image}
+              alt=""
+              width={240}
+              loading="lazy"
+              class="free-copy-cover"
+            />
+          </ResourceCard>
         ))}
       </div>
     </section>
@@ -272,6 +297,38 @@ const paidEditions = [
     .reading-resources {
       margin-block: 0 var(--space-8);
     }
+    @media (width >= 48rem) {
+      .reading-free-copies .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .free-copy-cover {
+      flex: none;
+      width: min(5.5rem, 30%);
+      height: auto;
+      border-radius: var(--radius-small);
+    }
+    .seller-more summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--control-height);
+      padding-inline: var(--space-3);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    .seller-more[open] summary :global(svg) {
+      rotate: 180deg;
+    }
+    .seller-more ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .seller-more ul > :global(li) {
+      border-top: 1px solid var(--border);
+    }
     #live-books-disclosure {
       margin-top: var(--space-2);
     }
@@ -301,14 +358,17 @@ const paidEditions = [
       align-content: start;
     }
     .reading-live-books .reading-cover img {
-      height: 8rem;
+      height: 15rem;
     }
     /* The bookstore photo includes white margins around the actual cover. */
     .live-book-cover {
       display: block;
       position: relative;
-      height: 8rem;
+      height: 15rem;
       overflow: hidden;
+      border-radius: 3px;
+      box-shadow: 0 14px 28px
+        color-mix(in srgb, var(--night) 35%, transparent);
     }
     .clear-live-cover {
       aspect-ratio: 633 / 891;
@@ -414,6 +474,7 @@ const paidEditions = [
     }
     .reading-free-copies {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-3);
       margin-block: var(--space-6);
     }
@@ -511,7 +572,7 @@ const paidEditions = [
         grid-template-columns: minmax(0, 1fr);
       }
       .reading-resources .reading-live-books .reading-feature {
-        grid-template-columns: minmax(0, min(4.5rem, 20%)) minmax(0, 1fr);
+        grid-template-columns: minmax(0, min(7rem, 34%)) minmax(0, 1fr);
         grid-template-rows: auto;
         grid-row: auto;
         column-gap: var(--space-4);
@@ -544,8 +605,8 @@ const paidEditions = [
         height: 5rem;
       }
       .reading-live-books .live-book-cover {
-        height: 6rem;
-        max-width: 100%;
+        width: 100%;
+        height: auto;
       }
       .reading-editions-grid {
         grid-template-columns: minmax(0, 1fr);

@@ -1,56 +1,165 @@
 ---
+import { Image } from 'astro:assets';
+import {
+  IconBook2,
+  IconCompass,
+  IconMessageQuestion,
+} from '@tabler/icons-react';
 import LiveStatus from '@/components/live/LiveStatus.astro';
+import windowLight from '@/assets/photos/window-light.jpg';
 const base = import.meta.env.BASE_URL;
 ---
 
-<header class="home-welcome">
-  <h1 class="home-welcome_title">Learn about Islam with me, live</h1>
-  <p class="home-welcome_intro">
-    I'm Ayoub. I read the Quran and hadith on TikTok and take your questions.
-    I'm still learning too.
-  </p>
-  <LiveStatus />
-  <nav class="home-quick-links" aria-label="Quick access">
-    <a href="#live-quran" class="control control-outline">
-      Which Quran is this?
-    </a>
-    <a href="#questions" class="control control-outline">
-      Common questions
-    </a>
-    <a href={`${base}start/`} class="control control-outline">
-      New to Islam
-    </a>
-  </nav>
+<header class="home-welcome dark">
+  <Image
+    src={windowLight}
+    alt=""
+    class="home-welcome_photo"
+    widths={[480, 750, 1000, 1500]}
+    sizes="(width >= 48rem) 50vw, 110vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="home-welcome_inner">
+    <h1 class="home-welcome_title">Learn about Islam with me, live</h1>
+    <p class="home-welcome_intro">
+      I'm Ayoub. I read the Quran and hadith on TikTok and take your questions.
+      I'm still learning too.
+    </p>
+    <LiveStatus />
+    <nav class="home-quick-links" aria-label="Quick access">
+      <a href="#live-quran">
+        <IconBook2 size={28} stroke={1.5} aria-hidden="true" />
+        Which Quran is this?
+      </a>
+      <a href="#questions">
+        <IconMessageQuestion size={28} stroke={1.5} aria-hidden="true" />
+        Common questions
+      </a>
+      <a href={`${base}start/`}>
+        <IconCompass size={28} stroke={1.5} aria-hidden="true" />
+        New to Islam
+      </a>
+    </nav>
+  </div>
 </header>
 
 <style>
   @layer components {
+    /* Full-width night scene inside the page column. */
     .home-welcome {
+      position: relative;
+      isolation: isolate;
+      container-type: inline-size;
+      margin-inline: calc(50% - 50vw);
+      overflow: clip;
+      background: var(--night);
+      color: var(--foreground);
+    }
+    .home-welcome_inner {
       display: grid;
-      gap: var(--space-4);
-      padding-top: var(--space-2);
+      gap: var(--space-5);
+      max-width: 64rem;
+      margin-inline: auto;
+      padding: 3rem var(--space-5) var(--space-8);
+    }
+    /* The window stands to the right of the title; its light falls behind the
+       live card. */
+    .home-welcome_photo {
+      position: absolute;
+      top: 0;
+      right: -36%;
+      z-index: -1;
+      width: 112%;
+      max-width: none;
+      height: auto;
+      animation: light-arrives 1.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-welcome_title {
+      max-width: 57%;
       margin: 0;
       font-family: var(--font-serif);
-      font-size: var(--text-3xl);
-      line-height: var(--leading-tight);
+      font-size: clamp(2.125rem, 1.2rem + 4.2vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
     .home-welcome_intro {
-      max-width: 60ch;
+      max-width: 55%;
       margin: 0;
-      color: var(--muted-foreground);
+      font-size: var(--text-main);
     }
     .home-quick-links {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-2);
     }
-    .home-quick-links .control {
-      max-width: 100%;
-      white-space: normal;
+    .home-quick-links a {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-small);
+      font-size: var(--text-small);
+      font-weight: 600;
+      line-height: var(--leading-snug);
+      text-decoration: none;
       overflow-wrap: anywhere;
+    }
+    .home-quick-links a:hover {
+      background: var(--accent);
+    }
+    .home-quick-links :global(svg) {
+      color: var(--lamp);
+    }
+    /* Enlarged text needs the whole width, so the photo steps back. */
+    @container (width < 20rem) {
+      .home-welcome_photo {
+        opacity: 0.2;
+      }
+      .home-welcome_title,
+      .home-welcome_intro {
+        max-width: none;
+      }
+      .home-quick-links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (width >= 48rem) {
+      .home-welcome_title {
+        max-width: none;
+      }
+      .home-welcome_intro {
+        max-width: 28rem;
+      }
+      .home-welcome_inner {
+        grid-template-columns: minmax(0, 35rem);
+        padding: 5rem var(--space-8) 4.5rem;
+      }
+      .home-welcome_photo {
+        top: 0;
+        right: max(-9rem, calc(50% - 38rem));
+        width: auto;
+        height: 122%;
+      }
+      .home-quick-links a {
+        padding: var(--space-4);
+        font-size: var(--text-main);
+      }
+    }
+    @keyframes light-arrives {
+      from {
+        filter: brightness(0.25) blur(6px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-welcome_photo {
+        animation: none;
+      }
     }
   }
 </style>

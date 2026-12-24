@@ -17,6 +17,13 @@
   --space-unit: 0.25rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
+  /* Behind photos, in both themes, with the lamp light drawn on it. */
+  --night: #070605;
+  --lamp: #f0c987;
+  /* Article cover art: the pamphlet's green, clay and the site's teal. */
+  --pattern-deep: #1f4d3f;
+  --pattern-clay: #8f4526;
+  --pattern-ink: #24424c;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;

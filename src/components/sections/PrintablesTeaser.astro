@@ -1,6 +1,8 @@
 ---
+import { IconPrinter } from '@tabler/icons-react';
 import HubSection from './HubSection.astro';
 const base = import.meta.env.BASE_URL;
+const postcards = `${base}downloads/getting-to-know-islam-postcards/postcard-`;
 ---
 
 <HubSection
@@ -8,15 +10,80 @@ const base = import.meta.env.BASE_URL;
   headingClass="section-title pocket-hub_articles-title"
   title="Free Islamic printables"
 >
-  <div class="live-help">
-    <p>
-      Free dawah tabling materials: the Getting to Know Islam pamphlet,
-      postcards, and a Quran bookmark to print and share.
-    </p>
-    <div>
-      <a href={`${base}printables/`} class="control control-outline">
-        Browse printables
+  <div class="printables-teaser">
+    <div class="printables-teaser_cards" aria-hidden="true">
+      {['jesus', 'quran', 'ramadan'].map((card) => (
+        <img
+          src={`${postcards}${card}.jpg`}
+          alt=""
+          width="296"
+          height="440"
+          loading="lazy"
+        />
+      ))}
+    </div>
+    <div class="printables-teaser_text">
+      <p>Postcards, a pamphlet and a Quran bookmark to print and share.</p>
+      <a href={`${base}printables/`} class="control control-primary">
+        <IconPrinter size={18} aria-hidden="true" /> Browse printables
       </a>
     </div>
   </div>
 </HubSection>
+
+<style>
+  @layer components {
+    .printables-teaser {
+      display: grid;
+      align-items: center;
+      gap: var(--space-6);
+      padding: var(--space-6) var(--space-5);
+      background: var(--accent);
+      border-radius: var(--radius-main);
+      overflow: clip;
+    }
+    .printables-teaser_cards {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--space-4) var(--space-2);
+    }
+    .printables-teaser_cards img {
+      width: min(38%, 10rem);
+      height: auto;
+      border-radius: var(--radius-small);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--night) 28%, transparent);
+    }
+    .printables-teaser_cards img:first-child {
+      margin-right: -9%;
+      rotate: -9deg;
+      translate: 0 0.75rem;
+    }
+    .printables-teaser_cards img:nth-child(2) {
+      z-index: 1;
+    }
+    .printables-teaser_cards img:last-child {
+      margin-left: -9%;
+      rotate: 9deg;
+      translate: 0 0.75rem;
+    }
+    .printables-teaser_text {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-4);
+    }
+    .printables-teaser_text p {
+      margin: 0;
+      font-size: var(--text-lg);
+    }
+    .printables-teaser_text a {
+      max-width: 100%;
+      white-space: normal;
+    }
+    @media (width >= 48rem) {
+      .printables-teaser {
+        grid-template-columns: 1.1fr 1fr;
+        padding: var(--space-8);
+      }
+    }
+  }
+</style>
