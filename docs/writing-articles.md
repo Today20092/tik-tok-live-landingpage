@@ -90,7 +90,7 @@ import ArticleLink from '@/components/article/ArticleLink.astro';
 
 `ArticleLink.astro` resolves the collection ID and uses the current title, description, and reading time. It reuses the shared resource-card styles and opens in the same tab. Missing IDs fail with a descriptive error. Draft targets appear with a draft label in development and are omitted in production, so they cannot create public links to unavailable pages. Use existing IDs only; add future references once the target draft exists. Keep the card separate from surrounding prose so hiding a draft card does not leave an incomplete sentence. No disclosure is needed for these internal links.
 
-The development reference at `/lumos-preview/` demonstrates a published target and a draft target. Run `node scripts/check-article-links.mjs` with the development server running to verify both, including the new article quotations.
+The development reference at `/design-preview/` demonstrates a published target and a draft target. Run `node scripts/check-article-links.mjs` with the development server running to verify both, including the new article quotations.
 
 Article pages and cards show an estimated reading time at 200 words per minute, including stored Quran and hadith quotations. Article `h2` headings get copy-link controls, and unlinked images open in a shadcn image viewer. Images already inside links keep their destinations.
 

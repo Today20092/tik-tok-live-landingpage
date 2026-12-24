@@ -17,9 +17,11 @@
     "test:hadith": "node scripts/check-hadith.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint . && node scripts/check-raw-colors.mjs && node scripts/check-contrast.mjs src/styles/lumos/tokens.css",
+    "lint": "eslint . && node scripts/check-raw-colors.mjs && node scripts/check-contrast.mjs src/styles/tokens.css",
     "format": "prettier --write .",
-    "check": "astro sync && tsrs --noEmit --runExternalCode"
+    "check": "astro sync && tsrs --noEmit --runExternalCode",
+    "test:pages": "playwright test",
+    "verify": "pnpm check && pnpm lint && pnpm test:live && pnpm build && node scripts/check-mobile-hub.mjs && pnpm test:quran && pnpm test:search && pnpm test:audit && pnpm test:pages"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
@@ -40,7 +42,9 @@
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/ts-content-mapper": "^0.2.1",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "clsx": "^2.1.1",

@@ -1,13 +1,18 @@
+@layer base, components;
 @import './typeset.css';
-@import './lumos/index.css';
-@import './lumos/migrated.css' layer(components);
-@import './lumos/hub.css' layer(components);
-@import './lumos/articles.css' layer(components);
-@import './lumos/interactions.css' layer(components);
-@import './lumos/search.css' layer(components);
-@import './lumos/variants.css' layer(components);
-@import './lumos/shared.css' layer(components);
-@import './lumos/pamphlet.css' layer(components);
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
+@import '@fontsource-variable/source-serif-4/standard.css';
+@import '@fontsource-variable/source-serif-4/standard-italic.css';
+@import './tokens.css' layer(base);
+@import './base.css' layer(base);
+@import './shared.css' layer(components);
+@import './site-frame.css' layer(components);
+@import './hub.css' layer(components);
+@import './articles.css' layer(components);
+@import './interactions.css' layer(components);
+@import './search.css' layer(components);
+@import './pamphlet.css' layer(components);
 
 :root {
   --color-foreground: var(--foreground);

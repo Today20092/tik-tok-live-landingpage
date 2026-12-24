@@ -1,7 +1,6 @@
 ---
 import '../../styles/global.css';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import QuoteStylePreview from '@/components/quotes/QuoteStylePreview.astro';
 import AmazonBookCard from '@/components/article/AmazonBookCard.astro';
 import SupportCard from '@/components/ui/SupportCard.astro';
@@ -21,7 +20,7 @@ const videos = (await getCollection('links'))
   .filter(({ data }) => data.youtube)
   .map(({ data }) => data);
 export function getStaticPaths() {
-  return import.meta.env.DEV || import.meta.env.LUMOS_PREVIEW === '1'
+  return import.meta.env.DEV || import.meta.env.DESIGN_PREVIEW === '1'
     ? [{ params: { path: undefined } }]
     : [];
 }
@@ -32,10 +31,10 @@ export function getStaticPaths() {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Lumos design reference | Islam with Ayoub</title>
+    <title>Design reference | Islam with Ayoub</title>
   </head>
   <body>
-    <Section>
+    <PageMain class="design-preview">
       <QuoteStylePreview />
       <ReadingResources />
       <section aria-label="Learning playlist cards">
@@ -89,13 +88,13 @@ export function getStaticPaths() {
           </ol>
         </section>
       </section>
-      <Heading tag="h1">One system, across the site</Heading>
+      <h1>One system, across the site</h1>
       <p class="text-muted">
-        Development reference for the Lumos migration experiment.
+        Development reference for the shared tokens and components.
       </p>
       <div class="reference-grid">
-        <section class="reference-panel theme-light">
-          <Heading variant="h3">Resource card · light</Heading>
+        <section class="reference-panel">
+          <h3>Resource card · page theme</h3>
           <a
             class="resource-card resource-card-primary"
             href="https://go.alphabravomedia.co/islam-quran"
@@ -109,8 +108,8 @@ export function getStaticPaths() {
             <span aria-hidden="true">↗</span>
           </a>
         </section>
-        <section class="reference-panel theme-dark">
-          <Heading variant="h3">Resource card · dark</Heading>
+        <section class="reference-panel dark">
+          <h3>Resource card · dark</h3>
           <a
             class="resource-card"
             href="https://go.alphabravomedia.co/islam-youtube"
@@ -126,29 +125,21 @@ export function getStaticPaths() {
         </section>
       </div>
       <section class="reading-width">
-        <Heading variant="h2">Articles & understanding</Heading>
+        <h2>Articles & understanding</h2>
         <p class="text-muted">Reading notes and explanations from the live.</p>
-        <p class="text-style-main">
+        <p>
           Read the Quran, find a copy, and explore the links from our live
           sessions.
         </p>
       </section>
       <section class="reading-width">
-        <Heading variant="h2">Article list spacing</Heading>
+        <h2>Article list spacing</h2>
         <p class="text-muted">
           Compact article lists use full text line boxes and two spacing units
           between the title, description, and reading time, without inherited
           prose heading margins.
         </p>
         <ArticleList articles={articles} heading="h3" />
-      </section>
-      <section class="site-shell reading-width">
-        <h2 class="section-title">Migrated site text spacing</h2>
-        <p class="page-intro">
-          The shared site shell keeps full line boxes for headings and
-          paragraphs, including learning recommendations, resource labels,
-          sharing, and footer copy.
-        </p>
       </section>
       <section class="article-page">
         <h2 class="section-title">Desktop article reader</h2>
@@ -160,7 +151,7 @@ export function getStaticPaths() {
           contents disclosure and endnotes. Text sizing and printing restore the
           single-column reading flow when needed.
         </p>
-        <div class="flex-horizontal-wrap gap-3">
+        <div class="reference-row">
           <a
             class="control control-outline"
             href={`${import.meta.env.BASE_URL}articles/article-layout-preview/`}
@@ -184,9 +175,9 @@ export function getStaticPaths() {
       <section class="article-page">
         <header class="article-page_header">
           <p class="article-page_category">Article spacing reference</p>
-          <Heading tag="h2" class="page-title">
+          <h2 class="page-title">
             A longer article title that wraps onto multiple lines
-          </Heading>
+          </h2>
           <p class="article-page_description">
             Full line boxes and shared spacing tokens keep the title,
             description, and byline separate.
@@ -216,7 +207,7 @@ export function getStaticPaths() {
           </p>
         </div>
       </section>
-      <div class="flex-horizontal-wrap gap-3">
+      <div class="reference-row">
         <button class="control control-primary">Primary action</button>
         <button class="control control-outline">Secondary action</button>
         <button class="control control-ghost">Quiet action</button>
@@ -227,8 +218,8 @@ export function getStaticPaths() {
       <a class="control control-outline" href={import.meta.env.BASE_URL}>
         Open the site
       </a>
-      <section class="reference-panel theme-dark">
-        <Heading variant="h3">Intentional theme and layout variants</Heading>
+      <section class="reference-panel dark">
+        <h3>Intentional theme and layout variants</h3>
         <p>
           Focus keeps light text over its dark photo overlay. Journal uses the
           secondary surface. Both surrounding layouts follow the selected site
@@ -236,7 +227,7 @@ export function getStaticPaths() {
         </p>
       </section>
       <section class="reading-width">
-        <Heading variant="h2">Image viewer</Heading>
+        <h2>Image viewer</h2>
         <p class="text-muted">
           The viewer uses a wider dialog for images. Its controls share the
           site's size, focus, and corner tokens.
@@ -251,7 +242,7 @@ export function getStaticPaths() {
         <ArticleImageViewer client:load />
       </section>
       <section class="reading-width">
-        <Heading variant="h2">Book shelf</Heading>
+        <h2>Book shelf</h2>
         <p>
           Mobile headers use a compact brand row with theme control and a native
           popover Menu; desktop navigation stays visible. The reading cover
@@ -269,7 +260,24 @@ export function getStaticPaths() {
           View book shelf
         </a>
       </section>
-    </Section>
+    </PageMain>
     <LinkPreviews />
   </body>
 </html>
+
+<style>
+  @layer components {
+    .design-preview > :global(.page-container) {
+      gap: var(--space-8);
+    }
+    .reference-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .reference-panel.dark {
+      background: var(--background);
+      color: var(--foreground);
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import QuranVerse from './QuranVerse.astro';
 import HadithQuote from './HadithQuote.astro';
+// The preview page is the one component that borrows a page-frame part.
+// eslint-disable-next-line no-restricted-imports -- documented in docs/site-structure.md
 import ThemeControl from '@/components/layout/ThemeControl.astro';
 const styles = [
   ['academic', 'Academic indent', 'APA / MLA inspired indentation, with a plain citation below. Adapted for web reading, not a formal citation template.'],

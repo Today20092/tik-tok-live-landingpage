@@ -25,3 +25,5 @@ jobs:
       - run: pnpm test:live
       - run: pnpm build
       - run: node scripts/check-mobile-hub.mjs
+      - run: pnpm exec playwright install --with-deps chromium-headless-shell
+      - run: pnpm test:pages

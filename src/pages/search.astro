@@ -1,7 +1,6 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import SearchInput from '@/components/ui/SearchInput';
 const base = import.meta.env.BASE_URL;
 ---
@@ -12,18 +11,10 @@ const base = import.meta.env.BASE_URL;
   path="search/"
   noindex
 >
-  <Section
-    tag="main"
-    class="page-section"
-    paddingTop="medium"
-    paddingBottom="small"
-    gap="0"
-  >
+  <PageMain class="search-page">
     <div>
       <header class="u-pb-7">
-        <Heading tag="h1" class="page-title">
-          Search the site
-        </Heading>
+        <h1 class="page-title">Search the site</h1>
         <p class="search_p">
           Find words and phrases in articles and reading resources.
         </p>
@@ -140,7 +131,7 @@ const base = import.meta.env.BASE_URL;
         </a>
       </nav>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <style>

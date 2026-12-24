@@ -9,7 +9,7 @@ import mdx from '@astrojs/mdx';
 
 const excludedFromSitemap = new Set([
   '/search/',
-  '/lumos-preview/',
+  '/design-preview/',
   '/podcast-preview/',
 ]);
 

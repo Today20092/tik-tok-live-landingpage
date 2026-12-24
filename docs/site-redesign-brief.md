@@ -1,6 +1,6 @@
 # Site redesign brief
 
-> **Replaced in December 2026.** This records the October 2026 redesign. Follow [the design system](lumos-design-system.md) for how the site looks now.
+> **Replaced in December 2026.** This records the October 2026 redesign. Follow [the design system](design-system.md) for how the site looks now.
 
 ## Latest owner refinement
 

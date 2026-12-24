@@ -8,9 +8,9 @@ import { URL } from 'node:url';
 
 const exceptions = new Set([
   // The tokens themselves.
-  'styles/lumos/tokens.css',
+  'styles/tokens.css',
   // The pamphlet's own palette: token values scoped to /start.
-  'styles/lumos/pamphlet.css',
+  'styles/pamphlet.css',
 ]);
 
 const literal =
@@ -77,7 +77,7 @@ for (const file of exceptions) {
 
 if (failures.length) {
   console.error(
-    `Raw colours found. Use a token from src/styles/lumos/tokens.css, or add one there:\n${failures.join('\n')}`
+    `Raw colours found. Use a token from src/styles/tokens.css, or add one there:\n${failures.join('\n')}`
   );
   process.exit(1);
 }

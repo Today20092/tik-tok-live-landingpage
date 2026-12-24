@@ -1,8 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import { buttonVariants } from '@/components/ui/button';
 import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro';
 import ArticleMarginNotes from '@/components/article/ArticleMarginNotes.astro';
@@ -63,13 +62,9 @@ const pageTitle =
   <ArticleReadingTools />
   <ArticleMarginNotes />
   <ArticleExtras />
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="small"
-    gap="0"
+  <PageMain
     data-pagefind-body={!article.data.draft ? '' : undefined}
-    class="page-section article-reader"
+    class="article-reader"
   >
     <div
       class:list={[
@@ -105,15 +100,14 @@ const pageTitle =
             </a>
           </p>
         )}
-        <Heading
-          tag="h1"
+        <h1
           id="article-top"
           tabindex="-1"
           data-pagefind-meta="title"
           class="page-title"
         >
           {article.data.title}
-        </Heading>
+        </h1>
         {article.id !== 'about-me' && (
           <p class="article-page_description">{article.data.description}</p>
         )}
@@ -186,5 +180,5 @@ const pageTitle =
         )}
       </footer>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>

@@ -32,6 +32,9 @@ pnpm-debug.log*
 # Local design-review captures and session state
 .impeccable/
 
+# Browser test output
+test-results/
+
 # Local Pages Functions preview state
 .wrangler/
 

@@ -26,7 +26,7 @@ Ayoub shares the site with viewers of his live Quran reading sessions. Visitors 
 - State country, audience, and quantity restrictions on free-copy offers accurately.
 - Preserve the static Cloudflare Pages deployment and production domain, `https://islam.ayoubabed.xyz`.
 - Follow AGENTS.md for implementation, metadata, and religious-source requirements. Follow the linked article guides when working on Quran or hadith content.
-- Use the existing design system documented in `docs/lumos-design-system.md` for refinements.
+- Use the existing design system documented in `docs/design-system.md` for refinements.
 
 ## Brand Commitments
 

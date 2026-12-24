@@ -2,8 +2,7 @@
 // Companion page for the printed "Getting to Know Islam" pamphlet. The QR code
 // prints go.ayoubabed.xyz/islam, which points here. Content: start/StartContent.mdx.
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro';
 import ArticleMarginNotes from '@/components/article/ArticleMarginNotes.astro';
 import ArticleContents from '@/components/article/ArticleContents.astro';
@@ -39,14 +38,7 @@ const jumps = [
     // correction below, so a linked page opens without one.
     if (location.hash) document.documentElement.style.scrollBehavior = 'auto';
   </script>
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="small"
-    gap="0"
-    data-pagefind-body=""
-    class="page-section article-reader"
-  >
+  <PageMain data-pagefind-body="" class="article-reader">
     <div class="article-page article-page--reader has-contents start-page">
       <header class="article-page_header start-hero">
         <img
@@ -57,15 +49,14 @@ const jumps = [
           alt=""
         />
         <span class="start-hero_rule" aria-hidden="true"></span>
-        <Heading
-          tag="h1"
+        <h1
           id="article-top"
           tabindex="-1"
           data-pagefind-meta="title"
           class="page-title start-hero_title"
         >
           Getting to Know Islam
-        </Heading>
+        </h1>
         <p class="start-hero_lede">
           Welcome, whether you just arrived or finished the pamphlet.
         </p>
@@ -95,7 +86,7 @@ const jumps = [
         </article>
       </div>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <script>

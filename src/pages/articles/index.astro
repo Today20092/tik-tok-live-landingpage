@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
+import PageMain from '@/components/ui/PageMain.astro';
 import Scene from '@/components/ui/Scene.astro';
 import ArticleList from '@/components/article/ArticleList.astro';
 import lanternBooks from '@/assets/photos/lantern-books.jpg';
@@ -19,13 +19,7 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
   description="Read Ayoub's reflections, Quran reading notes, and clear explanations from live sessions, with sources and practical resources to continue learning."
   path="articles/"
 >
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="none"
-    gap="0"
-    class="page-section article-index"
-  >
+  <PageMain class="article-index">
     <Scene
       opening
       clear
@@ -59,7 +53,7 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
         .
       </p>
     )}
-  </Section>
+  </PageMain>
 </HubPage>
 
 <style>

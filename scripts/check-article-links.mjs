@@ -143,7 +143,7 @@ try {
       'Published article is included in the production build'
     );
   }
-  await page.goto(`${base}/lumos-preview/`);
+  await page.goto(`${base}/design-preview/`);
   assert.match(
     await page
       .locator('aside[aria-label="Related article"]')
