@@ -27,6 +27,9 @@ assert.ok(!html.includes('aria-label="Compare layouts"'));
 assert.ok(!html.includes('role="tab"'));
 assert.ok(html.includes('Read the Quran online'));
 assert.ok(html.includes('The Clear Quran'));
+// The question viewers ask most must lead to the book and its translator.
+assert.match(html, /href="#live-quran"[^>]*>\s*Which Quran is this\?/);
+assert.match(html, /id="live-quran"[\s\S]*?Translated by Dr\. Mustafa Khattab/);
 assert.ok(
   html.includes('For non-Muslims in the USA. One free copy per order.')
 );
