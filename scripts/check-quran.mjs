@@ -27,7 +27,7 @@ for (const key of ['16:125', '61:2', '61:3']) {
   assert.match(readFileSync('src/styles/lumos/shared.css', 'utf8'), /\.quotation_arabic\s*\{[^}]*font-family:\s*'Amiri Quran',\s*serif/, 'Shared Arabic typography must use Amiri Quran');
   assert.ok(!figure.includes('<astro-island'), 'Passages must render without hydration');
 }
-assert.match(html, /<html lang="en">/);
+assert.match(html, /<html lang="en"[ >]/);
 const about = readFileSync('dist/articles/about-me/index.html', 'utf8');
 const excerpt = about.match(/<figure[^>]*data-quran-verse="4:29"[^>]*>[\s\S]*?<\/figure>/)?.[0];
 assert.ok(excerpt?.includes('4:29 (excerpt)'), 'Partial verses must be labeled as excerpts');

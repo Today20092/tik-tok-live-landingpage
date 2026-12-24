@@ -28,6 +28,6 @@ export default [
     },
   },
   {
-    ignores: ["dist", ".astro", "node_modules", ".scratch"],
+    ignores: ["dist", ".astro", "node_modules", ".scratch", ".wrangler"],
   },
 ];

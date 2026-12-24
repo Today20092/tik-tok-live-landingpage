@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import portrait from '@/assets/ayoub-portrait.jpg';
 import ThemeControl from './ThemeControl.astro';
+// Pages with a fixed theme leave the control out.
+const { themeControl = true } = Astro.props as { themeControl?: boolean };
 const base = import.meta.env.BASE_URL;
 const current = Astro.url.pathname.slice(base.length).replace(/\/$/, '');
 const links = [
@@ -33,6 +35,8 @@ const links = [
     active: current === 'articles/about-me',
   },
   { label: 'Search', path: 'search/', active: current === 'search' },
+  // The homepage section says what support is for before Ko-fi opens.
+  { label: 'Support', path: '#support', active: false },
 ];
 ---
 
@@ -71,7 +75,7 @@ const links = [
       ))}
     </nav>
     <div class="site-header_tools">
-      <ThemeControl />
+      {themeControl && <ThemeControl />}
       <div class="site-header_menu">
         <button
           type="button"

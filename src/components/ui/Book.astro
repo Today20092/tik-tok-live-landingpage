@@ -1,0 +1,137 @@
+---
+// A closed book standing on the page: cover, spine and top edge in CSS 3D, with
+// its shadow on the floor. The slot is the cover picture; the caller crops it.
+interface Props {
+  /** The spine's colour, as a token name. */
+  spine: string;
+}
+const { spine } = Astro.props;
+---
+
+<span class="book3d" style={`--spine: var(${spine})`}>
+  <span class="book3d_body">
+    <span class="book3d_page"></span>
+    <span class="book3d_front">
+      <slot />
+    </span>
+  </span>
+</span>
+
+<style>
+  @layer components {
+    .book3d {
+      --thickness: 1.75rem;
+      position: relative;
+      isolation: isolate;
+      display: block;
+      flex: none;
+      aspect-ratio: 0.69;
+      perspective: 60rem;
+      perspective-origin: 50% 20%;
+    }
+    /* Falls away from the light: tight where the book stands, then wide. */
+    .book3d::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 -9% -34%;
+      height: 24%;
+      background:
+        radial-gradient(
+          ellipse 38% 16% at 58% 58%,
+          var(--shade-contact),
+          transparent
+        ),
+        radial-gradient(
+          ellipse 50% 50% at 50% 50%,
+          var(--shade-cast),
+          transparent
+        );
+    }
+    .book3d_body {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(-9deg) rotateY(27deg);
+      transition: rotate 700ms var(--ease-settle);
+    }
+    .book3d_body::before,
+    .book3d_body::after {
+      content: '';
+      position: absolute;
+    }
+    .book3d_body::before {
+      inset-block: 0;
+      left: 0;
+      width: var(--thickness);
+      background: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--spine) 45%, var(--night)),
+        var(--spine) 70%,
+        color-mix(in oklab, var(--spine) 70%, var(--night))
+      );
+      transform: translateX(-50%) rotateY(-90deg);
+    }
+    /* The pages, seen from a little above. */
+    .book3d_body::after {
+      inset-inline: 2% 3%;
+      top: 0;
+      height: calc(var(--thickness) - 0.2rem);
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--paper-150) 0 2px,
+        var(--paper-300) 2px 3px
+      );
+      transform: translateY(-50%) rotateX(90deg);
+    }
+    .book3d_front,
+    .book3d_page {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+      border-radius: 1px 3px 3px 1px;
+      transform: translateZ(calc(var(--thickness) / 2));
+    }
+    /* The cover swings on its spine and shows the blank first page. */
+    .book3d_front {
+      transform-origin: 0 50%;
+      transition: rotate 900ms var(--ease-settle);
+    }
+    .book3d_page {
+      inset: 1% 2.5% 1% 0;
+      background: linear-gradient(to right, var(--shade-cast), transparent 30%)
+        var(--paper-150);
+      transform: translateZ(calc(var(--thickness) / 2 - 1px));
+    }
+    /* The hinge, and light sliding over the cover from the upper right. */
+    .book3d_front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to right,
+          color-mix(in oklab, var(--paper-0) 16%, transparent),
+          transparent 2.5%,
+          var(--shade-contact) 5%,
+          transparent 8%
+        ),
+        linear-gradient(
+          215deg,
+          color-mix(in oklab, var(--lamp) 26%, transparent),
+          transparent 42%,
+          var(--shade-cast) 125%
+        );
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .book3d:hover .book3d_body,
+      :global(a:hover) > .book3d .book3d_body {
+        rotate: y -10deg;
+      }
+      .book3d:hover .book3d_front,
+      :global(a:hover) > .book3d .book3d_front {
+        rotate: y -24deg;
+      }
+    }
+  }
+</style>
