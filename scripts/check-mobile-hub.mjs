@@ -30,7 +30,19 @@ assert.ok(html.includes('The Clear Quran'));
 assert.ok(
   html.includes('For non-Muslims in the USA. One free copy per order.')
 );
-assert.ok(html.includes('Free PDF'));
+assert.ok(!/riyad[\w-]*-pdf|annas-archive/i.test(html), 'No unlicensed book copies');
+for (const asin of ['1906949476', '0980246970'])
+  assert.match(
+    html,
+    new RegExp(
+      `<a[^>]+amazon\\.com/dp/${asin}\\?tag=alphabravom05-20"[^>]+rel="sponsored"[^>]*>\\s*Buy on Amazon \\(paid link\\)`
+    ),
+    `Labelled affiliate link: ${asin}`
+  );
+assert.ok(
+  html.includes('As an Amazon Associate I earn'),
+  'Affiliate disclosure'
+);
 assert.ok(
   html.includes('One free copy for non-Muslims. Check delivery eligibility and postage.')
 );

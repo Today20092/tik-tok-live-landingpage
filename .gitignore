@@ -31,3 +31,6 @@ pnpm-debug.log*
 
 # Local design-review captures and session state
 .impeccable/
+
+# Local Pages Functions preview state
+.wrangler/

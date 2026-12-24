@@ -1,0 +1,178 @@
+---
+// Live-now banner. The server renders the "unknown" wording, which stays true
+// without JavaScript or when TikTok can't be read; /api/live upgrades it.
+import { Image } from 'astro:assets';
+import { IconBrandTiktok } from '@tabler/icons-react';
+import portrait from '@/assets/ayoub-portrait.jpg';
+
+interface Props {
+  /** `feature` leads a page with the portrait; `bar` is one compact row. */
+  variant?: 'feature' | 'bar';
+}
+const { variant = 'bar' } = Astro.props;
+---
+
+<div class:list={['live-status', `live-status--${variant}`]} data-live="unknown">
+  {variant === 'feature' && (
+    <span class="live-status_portrait">
+      <Image
+        src={portrait}
+        alt=""
+        width={72}
+        height={72}
+        densities={[1, 2]}
+        loading="eager"
+      />
+    </span>
+  )}
+  <div class="live-status_text" role="status">
+    <p class="live-status_title">
+      <span class="live-status_dot" aria-hidden="true"></span>
+      <span data-live-title>I read live on TikTok</span>
+    </p>
+    <p class="live-status_note" data-live-note>
+      There's no set time. Follow to get notified.
+    </p>
+  </div>
+  <a
+    class="control control-outline live-status_action"
+    href="https://go.alphabravomedia.co/islam-tiktok"
+  >
+    <IconBrandTiktok size={18} aria-hidden="true" />
+    <span data-live-action>Follow on TikTok</span>
+  </a>
+</div>
+
+<script>
+  import type { LiveStatus } from '../../../functions/api/live';
+
+  const banners = document.querySelectorAll<HTMLElement>('.live-status');
+  const day = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+
+  function show(status: LiveStatus) {
+    if (status.state === 'unknown') return;
+    const live = status.state === 'live';
+    for (const banner of banners) {
+      const set = (name: string, text: string) => {
+        const target = banner.querySelector(`[data-live-${name}]`);
+        if (target && target.textContent !== text) target.textContent = text;
+      };
+      const link = banner.querySelector('a')!;
+      banner.dataset.live = status.state;
+      set('title', live ? "I'm live on TikTok now" : "I'm not live right now");
+      if (live) {
+        set('note', status.title || 'Come listen, or ask a question.');
+      } else if (status.startedAt) {
+        const last = day.format(status.startedAt * 1000);
+        set('note', `Last live: ${last}. Follow to get notified.`);
+      }
+      set('action', live ? 'Join the live' : 'Follow on TikTok');
+      link.classList.toggle('control-primary', live);
+      link.classList.toggle('control-outline', !live);
+      link.href = live
+        ? 'https://www.tiktok.com/@ayoubabedrabbo/live'
+        : 'https://go.alphabravomedia.co/islam-tiktok';
+    }
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch('/api/live');
+      if (response.ok) show(await response.json());
+    } catch {
+      /* Keep the server-rendered wording. */
+    }
+  }
+
+  refresh();
+  // Coming back from TikTok is when the answer has most likely changed.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+</script>
+
+<style>
+  @layer components {
+    .live-status {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-small);
+    }
+    .live-status[data-live='live'] {
+      border-color: var(--destructive);
+    }
+    .live-status p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .live-status_title {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      font-weight: 600;
+    }
+    .live-status_dot {
+      flex: none;
+      width: 0.625rem;
+      height: 0.625rem;
+      border: 2px solid var(--input);
+      border-radius: 50%;
+    }
+    [data-live='live'] .live-status_dot {
+      border-color: var(--destructive);
+      background: var(--destructive);
+    }
+    .live-status_note {
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .live-status_action {
+      max-width: 100%;
+      white-space: normal;
+    }
+    .live-status--feature {
+      grid-template-columns: auto minmax(0, 1fr);
+      padding: var(--space-4);
+    }
+    .live-status--feature .live-status_title {
+      font-size: var(--text-lg);
+    }
+    .live-status--feature .live-status_action {
+      grid-column: 1 / -1;
+    }
+    .live-status_portrait img {
+      display: block;
+      width: 4.5rem;
+      height: 4.5rem;
+      object-fit: cover;
+      border-radius: 50%;
+      outline: 3px solid var(--border);
+      outline-offset: 2px;
+    }
+    [data-live='live'] .live-status_portrait img {
+      outline-color: var(--destructive);
+    }
+    @media (width < 30rem) {
+      .live-status--bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (width >= 40rem) {
+      .live-status--feature {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .live-status--feature .live-status_action {
+        grid-column: auto;
+      }
+    }
+  }
+</style>

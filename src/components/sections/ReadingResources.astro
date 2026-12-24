@@ -20,6 +20,10 @@ function resource(icon: string) {
   if (!link) throw new Error(`Missing reading resource: ${icon}`);
   return link.url;
 }
+// The same editions Ayoub reads from, matched by ISBN. Direct tagged links:
+// Amazon does not allow a link shortener that hides where the link goes.
+const amazon = (asin: string) =>
+  `https://www.amazon.com/dp/${asin}?tag=alphabravom05-20`;
 const freeCopies = [
   {
     title: 'The Clear Quran',
@@ -39,14 +43,14 @@ const paidEditions = [
     title: 'The Quran · Abdel Haleem',
     image: haleemCover,
     note: 'English paperback. The translation I normally quote in articles.',
-    label: 'View paperback',
+    label: 'Buy paperback (paid link)',
     url: 'https://amzn.to/4dxs7C8',
   },
   {
     title: 'The Quran · Parallel text',
     image: parallelCover,
     note: 'Arabic + English hardcover. Translated by M. A. S. Abdel Haleem.',
-    label: 'View hardcover',
+    label: 'Buy hardcover (paid link)',
     url: 'https://amzn.to/4xS97GV',
   },
 ];
@@ -64,7 +68,11 @@ const paidEditions = [
     Books I read on live
   </ReadingHeading>
   <p class="page-intro">
-    Find your book below. No purchase or prior knowledge needed to join.
+    These are printed books for sale. You don't need to buy one to join.
+  </p>
+  <p id="live-books-disclosure" class="reading-caption">
+    Links marked "paid link" are affiliate links. As an Amazon Associate I earn
+    from qualifying purchases. Compare prices before you buy.
   </p>
   <div class="reading-live-books">
     <div class="reading-feature">
@@ -87,17 +95,23 @@ const paidEditions = [
         <p class="reading-subtitle">Riyad as-Salihin · Imam an-Nawawi</p>
         <p>
           Reports of what Prophet Muhammad said and did, with Quran passages.
+          You can also{' '}
+          <a href="https://sunnah.com/riyadussalihin">
+            read the collection free on Sunnah.com
+          </a>.
         </p>
       </div>
       <div class="reading-actions">
-        <a class="control control-primary" href={resource('Scroll')}>
-          Free PDF ↗
+        <a class="control control-outline" href={resource('Scroll')}>
+          Buy from Turath ↗
         </a>
         <a
           class="control control-outline"
-          href="https://turath.co.uk/products/riyad-as-salihin-abridged-and-annotated"
+          href={amazon('1906949476')}
+          rel="sponsored"
+          aria-describedby="live-books-disclosure"
         >
-          My print edition ↗
+          Buy on Amazon (paid link) ↗
         </a>
       </div>
     </div>
@@ -118,11 +132,24 @@ const paidEditions = [
           The Clear Quran
         </ResourceHeading>
         <p class="reading-label">Quran · Arabic + English</p>
-        <p>Spiral binding added locally; not included with this edition.</p>
+        <p>
+          It doesn't come spiral-bound. A print shop added mine:{' '}
+          <a href="https://www.tiktok.com/@ayoubabedrabbo/video/7613504294687427870">
+            see how
+          </a>.
+        </p>
       </div>
       <div class="reading-actions">
         <a class="control control-outline" href={resource('Book')}>
-          Buy the print edition ↗
+          Buy from Furqaan ↗
+        </a>
+        <a
+          class="control control-outline"
+          href={amazon('0980246970')}
+          rel="sponsored"
+          aria-describedby="live-books-disclosure"
+        >
+          Buy on Amazon (paid link) ↗
         </a>
       </div>
     </div>
@@ -195,7 +222,7 @@ const paidEditions = [
           ))}
         </div>
         <p class="reading-caption">
-          Paid editions. Amazon links are affiliate links; I earn from
+          These editions are for sale. As an Amazon Associate I earn from
           qualifying purchases.
         </p>
       </div>
@@ -207,6 +234,9 @@ const paidEditions = [
   @layer components {
     .reading-resources {
       margin-block: 0 var(--space-8);
+    }
+    #live-books-disclosure {
+      margin-top: var(--space-2);
     }
     .reading-live-books {
       display: grid;
@@ -334,6 +364,7 @@ const paidEditions = [
       white-space: normal;
     }
     .reading-actions a:not(.control),
+    .reading-copy a,
     .reading-expanded a {
       text-decoration: underline;
       text-underline-offset: 0.2em;

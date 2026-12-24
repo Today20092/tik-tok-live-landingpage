@@ -1,0 +1,117 @@
+---
+// Short answers taken from the full, sourced ones on /start, which owns them.
+const base = import.meta.env.BASE_URL;
+const questions = [
+  {
+    id: 'is-allah-a-different-god',
+    question: 'Is Allah a different God?',
+    answer:
+      'No. Allah is the Arabic word for God. Muslims believe He is the same God who spoke to Abraham, Moses and Jesus.',
+  },
+  {
+    id: 'do-muslims-worship-muhammad',
+    question: 'Do Muslims worship Muhammad?',
+    answer:
+      "No. Muslims worship God alone. They believe Muhammad received the Qur'an, and they look to his life as an example of how to practice Islam.",
+  },
+  {
+    id: 'jihad',
+    question: 'What does jihad mean?',
+    answer:
+      'Jihad means striving or struggling for God. It covers more than war.',
+  },
+  {
+    id: 'does-everyone-have-to-become-muslim',
+    question: 'Does everyone have to become Muslim?',
+    answer:
+      "Muslims invite others to Islam. The Qur'an forbids compulsion in religion.",
+  },
+  {
+    id: 'becoming-muslim',
+    question: 'How do I become Muslim?',
+    answer:
+      'A person becomes Muslim by believing the shahada, the declaration of faith, and saying it sincerely.',
+  },
+];
+---
+
+<div class="question-list">
+  {questions.map(({ id, question, answer }) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+      <a href={`${base}start/#${id}`}>
+        Full answer and sources
+        <span class="visually-hidden">: {question}</span>
+      </a>
+    </details>
+  ))}
+</div>
+<div class="question-list_actions">
+  <a href={`${base}start/#talk-to-someone`} class="control control-primary">
+    Ask me your question
+  </a>
+  <a
+    href={`${base}start/#questions-people-ask`}
+    class="control control-outline"
+  >
+    See all questions
+  </a>
+</div>
+
+<style>
+  @layer components {
+    .question-list {
+      border-top: 1px solid var(--border);
+    }
+    .question-list details {
+      border-bottom: 1px solid var(--border);
+    }
+    .question-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 3.25rem;
+      padding-block: var(--space-2);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      line-height: var(--leading-snug);
+      cursor: pointer;
+      list-style: none;
+    }
+    .question-list summary::-webkit-details-marker {
+      display: none;
+    }
+    .question-list summary::after {
+      content: '+';
+      flex: none;
+      color: var(--primary);
+      font-size: var(--text-2xl);
+      line-height: 1;
+    }
+    .question-list details[open] summary::after {
+      content: '−';
+    }
+    .question-list p {
+      max-width: 60ch;
+      margin: 0;
+    }
+    .question-list details > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--control-height);
+      margin-bottom: var(--space-2);
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .question-list_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+  }
+</style>

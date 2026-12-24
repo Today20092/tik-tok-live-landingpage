@@ -34,7 +34,7 @@ try {
               return cover.top - header.bottom <= parseFloat(getComputedStyle(document.querySelector('.pocket-hub_content')).paddingTop) + 1;
             }), 'Only the intended container padding separates the header and cover');
           }
-          await page.getByRole('link', { name: 'My print edition ↗' }).focus();
+          await page.getByRole('link', { name: 'Buy from Turath ↗' }).focus();
           assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'), true);
           for (const summary of await page.locator('.reading-resources summary, .live-help_details summary').all()) {
             await summary.focus();
