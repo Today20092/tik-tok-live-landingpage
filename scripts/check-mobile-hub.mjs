@@ -20,17 +20,32 @@ for (const link of links) {
     `Missing resource: ${link.title}`
   );
 }
-for (const id of ['read', 'copies', 'join', 'watch']) {
+for (const id of ['read', 'questions', 'copies', 'join', 'watch']) {
   assert.ok(html.includes(`id="${id}"`), `Missing navigation target: ${id}`);
 }
 assert.ok(!html.includes('aria-label="Compare layouts"'));
 assert.ok(!html.includes('role="tab"'));
 assert.ok(html.includes('Read the Quran online'));
 assert.ok(html.includes('The Clear Quran'));
+// The question viewers ask most must lead to the book and its translator.
+assert.match(html, /href="#live-quran"[^>]*>(?:(?!<\/a>)[\s\S])*Which Quran is this\?/);
+assert.match(html, /id="live-quran"[\s\S]*?Translated by Dr\. Mustafa Khattab/);
 assert.ok(
   html.includes('For non-Muslims in the USA. One free copy per order.')
 );
-assert.ok(html.includes('Free PDF'));
+assert.ok(!/riyad[\w-]*-pdf|annas-archive/i.test(html), 'No unlicensed book copies');
+for (const asin of ['1906949476', '0980246970'])
+  assert.match(
+    html,
+    new RegExp(
+      `<a[^>]+amazon\\.com/dp/${asin}\\?tag=alphabravom05-20"[^>]+rel="sponsored"[\\s\\S]{0,300}?Amazon \\(paid link\\)[\\s\\S]{0,300}?See price`
+    ),
+    `Labelled affiliate link: ${asin}`
+  );
+assert.ok(
+  html.includes('As an Amazon Associate I earn'),
+  'Affiliate disclosure'
+);
 assert.ok(
   html.includes('One free copy for non-Muslims. Check delivery eligibility and postage.')
 );

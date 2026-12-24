@@ -32,7 +32,7 @@ for (const page of pages) {
 const hub = pages.find((page) => page.url === '/');
 assert.match(
   hub.content,
-  /The Clear Quran For non-Muslims in the USA/,
+  /The Clear Quran English only. For non-Muslims in the USA/,
   'Visible resource titles and eligibility need word boundaries'
 );
 assert.ok(

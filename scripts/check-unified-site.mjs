@@ -34,6 +34,7 @@ for (const [path, activeHref, activeKind] of pages) {
       'Printables',
       'About Ayoub',
       'Search',
+      'Support',
     ]
   );
   assert.deepEqual(
@@ -45,6 +46,7 @@ for (const [path, activeHref, activeKind] of pages) {
       '/printables/',
       '/articles/about-me/',
       '/search/',
+      '/#support',
     ]
   );
   const active = anchors.filter((a) => a[1].includes('aria-current='));

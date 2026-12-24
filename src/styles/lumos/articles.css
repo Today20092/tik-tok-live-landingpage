@@ -21,7 +21,10 @@
   }
 }
 .article-list_entry {
-  display: block;
+  display: grid;
+  grid-template-columns: min(6.5rem, 26%) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
 }
 .article-list_heading {
   margin-block: 0;
@@ -335,6 +338,9 @@
 }
 .article-page .article-page_header > * {
   margin-block: 0;
+}
+.article-page_header > .article-cover {
+  width: clamp(7.5rem, 5rem + 8vw, 11rem);
 }
 .article-page_draft {
   margin-bottom: calc(var(--spacing) * 4);

@@ -1,14 +1,14 @@
 /* /start takes the pamphlet's print palette in light mode: deep green on ivory.
    Dark mode already uses the site's deep-green theme. */
 html:not(.dark):has(.start-page) {
-  --background: #f8f5ec;
-  --primary: #244a3e;
-  --primary-foreground: #f8f5ec;
-  --ring: #244a3e;
-  --accent: #eef2ec;
-  --muted: #f1eee3;
-  --border: #c7d2c6;
-  --pattern-color: #4a6f60;
+  --background: oklch(0.97 0.0123 91.5);
+  --primary: oklch(0.3769 0.0486 170.9);
+  --primary-foreground: oklch(0.97 0.0123 91.5);
+  --ring: oklch(0.3769 0.0486 170.9);
+  --accent: oklch(0.9564 0.009 134.9);
+  --muted: oklch(0.9484 0.015 94.2);
+  --border: oklch(0.8519 0.0203 143);
+  --pattern-color: oklch(0.509 0.0486 167.2);
 }
 
 /* Pamphlet-style opening: cover arches, title, one-line welcome, task jumps. */
@@ -18,7 +18,7 @@ html:not(.dark):has(.start-page) {
   margin-bottom: var(--space-8);
 }
 .start-hero_art {
-  width: 4.75rem;
+  width: 7.5rem;
   height: auto;
 }
 .start-hero_rule {
@@ -30,9 +30,8 @@ html:not(.dark):has(.start-page) {
 }
 .start-hero_title {
   font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
-  color: var(--primary);
   text-wrap: balance;
 }
 .start-hero_lede {

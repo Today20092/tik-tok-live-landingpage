@@ -14,7 +14,7 @@ Live-stream viewers, seekers, and new Muslims looking for trustworthy Quran reso
 
 Help visitors find Quran resources and take a clear next step: read a translation, request an eligible free copy, find the physical edition used during Ayoub's live sessions, or continue learning. Articles and learning videos support that primary journey.
 
-The homepage journey prioritizes finding the live books, then Quran resources, then articles, with donation last.
+The homepage puts the TikTok live first: whether Ayoub is live now and how to join. The live books, Quran resources, common questions and articles follow, with donation last.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ Ayoub shares the site with viewers of his live Quran reading sessions. Visitors 
 
 ## Brand Commitments
 
-Use clear, direct, accurate copy suitable for people with different levels of familiarity with Islam. Preserve the quiet, compact resource-hub experience. Keep support invitations voluntary and claims verifiable.
+Use clear, direct, accurate copy suitable for people with different levels of familiarity with Islam. The look is cinematic and warm, with real depth and smooth motion; the design system describes it. Ask for support clearly and once per page, always voluntary and with verifiable claims; the design system holds the limits.
 
 ## Evidence on Hand
 
