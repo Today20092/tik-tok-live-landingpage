@@ -20,11 +20,11 @@ import { IconSun, IconMoon } from '@tabler/icons-react';
     document
       .querySelector('meta[name="color-scheme"]')
       ?.setAttribute('content', dark ? 'dark' : 'light');
-    // Browser chrome follows the page background (light: primary, dark: ink).
+    // Browser chrome: light --primary, dark --background.
     document
       .querySelector('meta[name="theme-color"]')
       // raw-color-ok: the same two meta values as HubPage.astro.
-      ?.setAttribute('content', dark ? '#11191b' : '#335966');
+      ?.setAttribute('content', dark ? '#0d2832' : '#245769');
     control?.setAttribute(
       'aria-label',
       dark ? 'Switch to light theme' : 'Switch to dark theme'
@@ -42,6 +42,6 @@ import { IconSun, IconMoon } from '@tabler/icons-react';
   });
   // Keep other open tabs in step with the remembered choice.
   window.addEventListener('storage', (event) => {
-    if (event.key === 'theme') apply(event.newValue === 'dark');
+    if (event.key === 'theme') apply(event.newValue !== 'light');
   });
 </script>

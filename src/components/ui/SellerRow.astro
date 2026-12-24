@@ -1,0 +1,68 @@
+---
+// One shop that sells a book: name, a short note and its price. Paid links must
+// leave out `price`: Amazon does not allow typed-in prices.
+interface Props {
+  shop: string;
+  note: string;
+  url: string;
+  price?: string;
+  paid?: boolean;
+}
+const { shop, note, url, price, paid = false } = Astro.props;
+---
+
+<li>
+  <a
+    class="seller-row"
+    href={url}
+    rel={paid ? 'sponsored' : undefined}
+    aria-describedby={paid ? 'live-books-disclosure' : undefined}
+  >
+    <span>
+      <span class="seller-row_shop">
+        {shop}
+        {paid && ' (paid link)'}
+      </span>{' '}
+      <span class="seller-row_note">{note}</span>
+    </span>{' '}
+    <span class="seller-row_price">{price ?? 'See price'} ↗</span>
+  </a>
+</li>
+
+<style>
+  @layer components {
+    .seller-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      min-height: var(--control-height);
+      padding: var(--space-2) var(--space-3);
+      color: var(--foreground);
+      border-radius: var(--radius-small);
+      text-decoration: none;
+    }
+    .seller-row:hover {
+      background: var(--accent);
+    }
+    .seller-row > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .seller-row_shop {
+      display: block;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .seller-row_note {
+      display: block;
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .seller-row_price {
+      flex: none;
+      font-weight: 600;
+    }
+  }
+</style>

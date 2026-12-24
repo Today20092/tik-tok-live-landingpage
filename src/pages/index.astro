@@ -1,11 +1,16 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
 import Welcome from '@/components/sections/Welcome.astro';
+import ReadQuran from '@/components/sections/ReadQuran.astro';
 import ReadingResources from '@/components/sections/ReadingResources.astro';
-import Basics from '@/components/sections/Basics.astro';
+import HubSection from '@/components/sections/HubSection.astro';
+import QuestionList from '@/components/sections/QuestionList.astro';
+import OneMessage from '@/components/sections/OneMessage.astro';
 import LatestArticles from '@/components/sections/LatestArticles.astro';
 import MoreLearning from '@/components/sections/MoreLearning.astro';
 import PrintablesTeaser from '@/components/sections/PrintablesTeaser.astro';
+import Closing from '@/components/sections/Closing.astro';
+import NightSky from '@/components/ui/NightSky.astro';
 import SupportCard from '@/components/ui/SupportCard.astro';
 import '@/styles/home.css';
 ---
@@ -14,22 +19,36 @@ import '@/styles/home.css';
   title="Islam with Ayoub | Discover, practice, and share Islam"
   description="Get to know Islam, explore its guidance for everyday life, and find resources to share. Read the Quran, find the books Ayoub reads live, and browse articles and free printables."
   inlineSupport
+  night
 >
   <div data-pocket-hub class="pocket-hub">
     <div class="pocket-hub_content">
       <main class="pocket-hub_main" data-pagefind-body>
         <Welcome />
-        <div id="read" class="hub-section">
+        <ReadQuran />
+        <div class="hub-section">
           <ReadingResources nested />
         </div>
-        <Basics />
-        <LatestArticles />
-        <MoreLearning />
+        <div id="questions">
+          <HubSection headingId="questions-title" title="Common questions">
+            <QuestionList />
+          </HubSection>
+        </div>
+        <OneMessage />
+        <NightSky>
+          <LatestArticles />
+          <MoreLearning />
+        </NightSky>
         <PrintablesTeaser />
         <div id="support">
           <SupportCard />
         </div>
+        <Closing />
       </main>
     </div>
   </div>
 </HubPage>
+
+<script>
+  import '@/scripts/home-motion';
+</script>

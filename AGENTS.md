@@ -3,8 +3,9 @@
 ## Project Context
 
 This is an Astro static landing page for Ayoub's live Quran reading sessions.
-Its purpose is to give viewers a simple, trustworthy link hub for:
+It welcomes people who arrive from TikTok, mostly on phones, and helps them with:
 
+- Joining the live, or following for the next one
 - Reading Quran translations online
 - Ordering free English copies where eligible
 - Finding the physical edition used during live sessions
@@ -23,7 +24,7 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 
 ## Runtime and verification
 
-- Astro 7 static site, React 19 islands, Lumos for Astro (pinned native CSS), Lucide React, and Astro Content Layer collections.
+- Astro 7 static site, React 19 islands, Lumos for Astro (pinned native CSS), Tabler icons, GSAP on the homepage, and Astro Content Layer collections.
 - Use the pinned pnpm version. Run `pnpm dev`, `pnpm check`, `pnpm lint`, `pnpm build`, and `pnpm preview`; do not create an npm lockfile.
 - `pnpm check` runs `tsrs` (the Rust port of TypeScript 7.1), which reads `.astro` files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json`. It replaced `astro check` in December 2026 after both found the same 117 planted errors. Keep the `typescript` 6 package: `typescript-eslint` needs it.
 - Before changing Astro configuration, integrations, content APIs, or framework behavior, consult the current official Astro documentation. Astro's docs MCP is the preferred source when available; generated changes still need review and a passing build.
@@ -81,7 +82,7 @@ Before styling pages or components, changing shared styles, or upgrading Lumos, 
 - Use the shared tokens for color, spacing, typography, reading widths, corners, and controls. Add a named variant when a treatment repeats.
 - Keep component CSS in the components layer. Keep one source of truth for shared styles and show supported variants on the development reference page.
 - Verify changes on all consuming pages in both themes, at narrow widths, with enlarged text, and with keyboard focus.
-- Preserve the quiet, compact resource-hub feel and existing content behavior.
+- Aim for the look the design system describes: an evening scene with large pictures, few words, real depth and smooth motion.
 
 ## SEO And Audit Notes
 
@@ -92,7 +93,7 @@ The site has been audited with `squirrel`/squirrelscan. Keep these in mind:
 - Keep `robots.txt` and `sitemap.xml` available at the site root.
 - Cloudflare Pages static hosting should use `pnpm build` with `dist` as the build output directory. Do not add a Worker deploy command such as `npx wrangler versions upload` for this static site.
 - CSP and X-Frame-Options warnings may remain hosting-level limitations unless configured in Cloudflare.
-- The site intentionally stays a single-page landing page. About, contact, and privacy information are compact sections rather than separate pages unless the owner asks otherwise.
+- Contact and privacy information stay compact sections in the footer unless the owner asks for separate pages.
 
 ## Agent skills
 

@@ -1,0 +1,80 @@
+---
+// Deeper night with stars, behind whatever is inside. The stars stay still while
+// the content scrolls in front of them, which is what makes the sky look far.
+const stars = (count: number, seed: number) => {
+  // Seeded, so every build draws the same sky.
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: count }, () => ({
+    x: `${(next() * 100).toFixed(1)}%`,
+    y: `${(next() * 100).toFixed(1)}%`,
+    r: (0.5 + next() ** 3 * 1.1).toFixed(2),
+    glow: (0.25 + next() * 0.6).toFixed(2),
+  }));
+};
+const layers = [stars(90, 7), stars(28, 2026)];
+---
+
+<div class="night-sky">
+  <div class="night-sky_back" aria-hidden="true">
+    <div class="night-sky_view">
+      {layers.map((layer) => (
+        <svg width="100%" height="100%">
+          {layer.map(({ x, y, r, glow }) => (
+            <circle cx={x} cy={y} r={r} opacity={glow} />
+          ))}
+        </svg>
+      ))}
+    </div>
+  </div>
+  <slot />
+</div>
+
+<style>
+  @layer components {
+    .night-sky {
+      position: relative;
+      isolation: isolate;
+    }
+    .night-sky_back {
+      position: absolute;
+      z-index: -1;
+      inset: -4rem calc(50% - 50vw);
+      background: color-mix(in oklab, var(--night) 42%, var(--background));
+      mask: linear-gradient(
+        to bottom,
+        transparent,
+        var(--night) 22rem,
+        var(--night) calc(100% - 22rem),
+        transparent
+      );
+    }
+    .night-sky_view {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+    .night-sky svg {
+      position: absolute;
+      inset: 0;
+      fill: var(--foreground);
+    }
+    /* Beside text on a phone, a bright star reads as a stray dot. */
+    @media (width < 48rem) {
+      .night-sky svg {
+        opacity: 0.5;
+      }
+      .night-sky circle:nth-child(2n) {
+        display: none;
+      }
+    }
+    /* The nearer stars move a little as the visitor looks around. */
+    .night-sky svg:last-child {
+      fill: var(--lamp);
+      transform: translate3d(
+        calc(var(--look-x, 0) * 0.75rem),
+        calc(var(--look-y, 0) * 0.75rem),
+        0
+      );
+    }
+  }
+</style>

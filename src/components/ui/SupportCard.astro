@@ -1,34 +1,119 @@
 ---
 import { getCollection } from 'astro:content';
+import {
+  IconBook2,
+  IconHeartHandshake,
+  IconMessageQuestion,
+} from '@tabler/icons-react';
 import kofiCup from '@/assets/kofi-cup.png';
-interface Props { compact?: boolean; floating?: boolean }
+interface Props {
+  compact?: boolean;
+  floating?: boolean;
+}
 const { compact = false, floating = false } = Astro.props;
-const support = (await getCollection('links')).find(({ data }) => data.variant === 'support');
+const support = (await getCollection('links')).find(
+  ({ data }) => data.variant === 'support'
+);
 if (!support) throw new Error('The Ko-fi support resource is required.');
+const keeps = [
+  { icon: IconBook2, label: 'Live Quran and hadith readings' },
+  { icon: IconMessageQuestion, label: 'Time for your questions' },
+  { icon: IconHeartHandshake, label: 'Dawah tables and printed cards' },
+];
 ---
 
 {compact || floating ? (
-  <a href={support.data.url} class:list={['control', 'support-button', 'support-link', { 'support-floating': floating }]} data-pagefind-ignore data-not-typeset>
-    <img src={kofiCup.src} width="24" height="19" alt="" aria-hidden="true" class="support-icon" />
-    <span class="support-label">{floating ? 'Support monthly' : 'Support monthly on Ko-fi'}</span> {!floating && <span aria-hidden="true">↗</span>}
+  <a
+    href={support.data.url}
+    class:list={[
+      'control',
+      'support-button',
+      'support-link',
+      { 'support-floating': floating },
+    ]}
+    data-pagefind-ignore
+    data-not-typeset
+  >
+    <img
+      src={kofiCup.src}
+      width="24"
+      height="19"
+      alt=""
+      aria-hidden="true"
+      class="support-icon"
+    />
+    <span class="support-label">
+      {floating ? 'Support monthly' : 'Support monthly on Ko-fi'}
+    </span>{' '}
+    {!floating && <span aria-hidden="true">↗</span>}
   </a>
 ) : (
-  <section class="support-card" aria-label="Support my work" data-pagefind-ignore data-not-typeset>
-    <h2 class="section-title">Help me keep sharing this work</h2>
-    <p>Voluntary monthly support helps me make time for Quran readings, conversations about Islam, and preparing and sharing outreach materials. It also supports my broader work, including filmmaking and editing education through Alpha Bravo Media.</p>
-    <p>$3 a month helps. If you comfortably give more, that helps too. Please only contribute what fits your circumstances. Everyone is welcome, and the readings and resources remain freely available.</p>
-    <p class="support-goal">My first goal: find 10 monthly supporters.</p>
-    <a href={support.data.url} class="control support-button">
-      <img src={kofiCup.src} width="24" height="19" alt="" aria-hidden="true" class="support-icon" />
-      <span class="support-label">Support monthly on Ko-fi</span> <span aria-hidden="true">↗</span>
+  <section
+    class="support-card"
+    aria-label="Support my work"
+    data-pagefind-ignore
+    data-not-typeset
+  >
+    <h2 class="section-title support-title">Help keep this light on</h2>
+    <p class="support-lede">
+      If these readings have helped you, you can help me continue, in sha Allah.
+      Your support gives me time for:
+    </p>
+    <ul class="support-windows">
+      {keeps.map(({ icon: Icon, label }) => (
+        <li>
+          <span class="support-window niche" aria-hidden="true">
+            <span class="support-window_opening arch">
+              <span class="support-window_light">
+                <Icon size={36} stroke={1.5} />
+              </span>
+            </span>
+          </span>
+          {label}
+        </li>
+      ))}
+    </ul>
+    <a href={support.data.url} class="control support-button support-link">
+      <img
+        src={kofiCup.src}
+        width="24"
+        height="19"
+        alt=""
+        aria-hidden="true"
+        class="support-icon"
+      />
+      <span class="support-label">Support monthly on Ko-fi</span>{' '}
+      <span aria-hidden="true">↗</span>
     </a>
+    <p class="support-note">
+      $3 a month helps, and one-time support is welcome too. Please give only
+      what fits your circumstances. The readings and resources stay free for
+      everyone.
+    </p>
+    <details class="support-more">
+      <summary>Where your support goes</summary>
+      <p>
+        It goes to me, Ayoub. It gives me time for Quran readings, conversations
+        about Islam, and preparing and sharing outreach materials. It also
+        supports my broader work, including filmmaking and editing education
+        through Alpha Bravo Media.
+      </p>
+      <p>My first goal is to find 10 monthly supporters.</p>
+    </details>
   </section>
 )}
 
 <style>
   @layer components {
-    .support-icon { width: 24px; height: auto; flex: none; }
-    .support-label { min-width: 0; overflow-wrap: anywhere; }
+    .support-icon {
+      width: 24px;
+      height: auto;
+      flex: none;
+    }
+    .support-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .support-button {
       max-width: 100%;
       background: var(--support-accent);
@@ -36,23 +121,43 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
       border-color: var(--support-accent);
       font-weight: 600;
     }
-    .support-button:hover { background: color-mix(in srgb, var(--support-accent) 90%, var(--support-foreground)); }
-    .support-link { justify-self: start; white-space: normal; }
-    /* Article footers stay quiet: outline only, accent kept on the border. */
-    .support-link:not(.support-floating) {
-      background: transparent;
-      color: var(--foreground);
-      font-weight: 500;
+    .support-button:hover {
+      background: color-mix(
+        in oklab,
+        var(--support-accent) 90%,
+        var(--support-foreground)
+      );
     }
-    .support-link:not(.support-floating):hover { background: var(--secondary); }
+    .support-link {
+      justify-self: start;
+      white-space: normal;
+    }
     .support-floating {
       font-size: var(--text-small);
       gap: var(--space-1);
       padding-inline: var(--space-3);
       border-radius: var(--radius-main);
     }
-    .support-floating .support-icon { width: 20px; }
-    .support-goal { font-weight: 600; }
+    .support-floating .support-icon {
+      width: 20px;
+    }
+    .support-more summary {
+      min-height: var(--control-height);
+      align-content: center;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    .support-more summary::-webkit-details-marker {
+      display: none;
+    }
+    .support-more summary::after {
+      content: ' +';
+      color: var(--primary);
+    }
+    .support-more[open] summary::after {
+      content: ' −';
+    }
     .support-card {
       margin-block: var(--space-8);
       padding: var(--space-6);
@@ -60,8 +165,96 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
       border: 1px solid var(--border);
       border-radius: var(--radius-main);
     }
-    .support-card h2 { font-size: var(--text-2xl); }
-    .support-card p { margin-block: 0 var(--space-5); max-width: 65ch; }
-    .support-card a { white-space: normal; }
+    /* The lamp behind everything the support keeps going. */
+    .support-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+    .support-card::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 -10%;
+      background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--support-accent) 16%, transparent),
+        transparent
+      );
+    }
+    .support-card .support-title {
+      margin: 0 0 var(--space-4);
+      font: 600 var(--text-scene) / 1.1 var(--font-serif);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .support-card p {
+      margin: 0;
+      max-width: 34rem;
+    }
+    .support-card .support-lede {
+      font-size: var(--text-large);
+    }
+    .support-windows {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      width: min(34rem, 100%);
+      margin: var(--space-6) 0;
+      padding: 0;
+      list-style: none;
+      font-weight: 600;
+      line-height: var(--leading-snug);
+      overflow-wrap: anywhere;
+    }
+    .support-windows li {
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: var(--space-3);
+    }
+    .support-window {
+      width: min(100%, 7.5rem);
+      aspect-ratio: 4 / 5;
+    }
+    .support-window_opening {
+      position: absolute;
+      inset: 6% 7% 0;
+      overflow: clip;
+      background: color-mix(in oklab, var(--lamp) 40%, var(--night));
+    }
+    .support-window_light {
+      position: absolute;
+      inset: 5% 0 0 5%;
+      display: grid;
+      place-items: center;
+      padding-top: 12%;
+      background: linear-gradient(
+        to bottom,
+        var(--lamp),
+        var(--paper-50, var(--paper-0))
+      );
+      color: var(--night);
+    }
+    .support-card .support-link {
+      justify-self: center;
+      padding: var(--space-3) var(--space-6);
+      font-size: var(--text-main);
+      box-shadow: var(--shadow-control);
+    }
+    .support-card .support-note {
+      margin-top: var(--space-4);
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .support-card .support-more {
+      margin: var(--space-3) 0 0;
+    }
+    .support-card .support-more p {
+      margin: var(--space-2) auto;
+      text-align: left;
+    }
   }
 </style>
