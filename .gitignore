@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # Local Pages Functions preview state
 .wrangler/
+
+# Rust build output
+target/
