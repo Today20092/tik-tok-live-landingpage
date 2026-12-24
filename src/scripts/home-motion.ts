@@ -184,9 +184,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   };
 });
 
-// Opening an answer or a shop list moves everything below it.
-document.addEventListener(
-  'toggle',
-  () => gsap.delayedCall(0.6, () => ScrollTrigger.refresh()),
-  true
-);
+// An opened answer, the live card or a late font moves everything below it.
+// Measures again once the page settles, or windows light too late or stay dark.
+new ResizeObserver(() => ScrollTrigger.refresh(true)).observe(document.body);
