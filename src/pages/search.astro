@@ -1,7 +1,8 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
 import PageMain from '@/components/ui/PageMain.astro';
-import SearchInput from '@/components/ui/SearchInput';
+import SearchInput from '@/components/ui/SearchInput.astro';
+import '@/styles/search.css';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -45,7 +46,7 @@ const base = import.meta.env.BASE_URL;
               bundle-path={`${base}pagefind/`}
               base-url={base}
             ></pagefind-config>
-            <SearchInput client:load />
+            <SearchInput />
             <pagefind-summary></pagefind-summary>
             <pagefind-results></pagefind-results>
           </div>

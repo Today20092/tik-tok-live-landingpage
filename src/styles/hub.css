@@ -1,3 +1,4 @@
+@layer components {
 .pocket-hub {
   position: relative;
   font-family: var(--font-sans);
@@ -216,4 +217,5 @@
 }
 .u-mt-3 {
   margin-top: calc(var(--spacing) * 3);
+}
 }

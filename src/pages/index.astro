@@ -12,6 +12,7 @@ import PrintablesTeaser from '@/components/sections/PrintablesTeaser.astro';
 import Closing from '@/components/sections/Closing.astro';
 import NightSky from '@/components/ui/NightSky.astro';
 import SupportCard from '@/components/ui/SupportCard.astro';
+import '@/styles/hub.css';
 import '@/styles/home.css';
 ---
 
@@ -50,5 +51,8 @@ import '@/styles/home.css';
 </HubPage>
 
 <script>
-  import '@/scripts/home-motion';
+  // Load scroll motion & WebGL light after first paint so GSAP never blocks FCP/LCP.
+  requestAnimationFrame(() => {
+    void import('@/scripts/home-motion');
+  });
 </script>

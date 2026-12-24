@@ -1,3 +1,4 @@
+@layer components {
 .site-main:has(.article-index) + .share-page {
   margin-top: 0;
 }
@@ -774,4 +775,5 @@
 }
 .margin-block-8 {
   margin-block: var(--space-8);
+}
 }

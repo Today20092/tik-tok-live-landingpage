@@ -1,5 +1,9 @@
 ---
 import '../../styles/global.css';
+import '@/styles/typeset.css';
+import '@/styles/hub.css';
+import '@/styles/articles.css';
+import '@/styles/interactions.css';
 import PageMain from '@/components/ui/PageMain.astro';
 import QuoteStylePreview from '@/components/quotes/QuoteStylePreview.astro';
 import AmazonBookCard from '@/components/article/AmazonBookCard.astro';
@@ -10,7 +14,7 @@ import { getCollection } from 'astro:content';
 import ArticleList from '@/components/article/ArticleList.astro';
 import LinkPreviews from '@/components/layout/LinkPreviews.astro';
 import ArticleLink from '@/components/article/ArticleLink.astro';
-import ArticleImageViewer from '@/components/ui/ArticleImageViewer';
+import ArticleImageViewer from '@/components/ui/ArticleImageViewer.astro';
 import { IconCopy } from '@tabler/icons-react';
 import chartImage from '../../assets/80000-hours-income-life-satisfaction.png';
 const articles = (await getCollection('articles', ({ data }) => !data.draft))
@@ -239,7 +243,7 @@ export function getStaticPaths() {
           height={chartImage.height}
           alt="Income and life satisfaction chart for testing the image viewer"
         />
-        <ArticleImageViewer client:load />
+        <ArticleImageViewer />
       </section>
       <section class="reading-width">
         <h2>Book shelf</h2>

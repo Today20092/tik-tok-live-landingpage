@@ -22,10 +22,19 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.defaults({ duration: 1.5, ease: 'expo.out' });
 
   const light = document.querySelector<HTMLElement>('.home-welcome_light');
-  if (light && !light.querySelector('canvas'))
-    windowLight(light).catch(() => {
-      /* The photo is already there. */
-    });
+  if (light && !light.querySelector('canvas')) {
+    // Let the initial paint and LCP settle before compiling the WebGL shader.
+    const startLight = () => {
+      windowLight(light).catch(() => {
+        /* The photo is already there. */
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startLight, { timeout: 250 });
+    } else {
+      requestAnimationFrame(() => setTimeout(startLight, 0));
+    }
+  }
 
   for (const scene of all('.scene'))
     gsap.fromTo(
@@ -97,12 +106,25 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const looking = all(
     '.message_prophets, .questions_photo, .article-tiles, .night-sky_view'
   );
+  const visibleLooking = new Set<HTMLElement>();
+  const lookTo = new Map(
+    looking.map((place) => [
+      place,
+      gsap.quickTo(place, '--look-x', { duration: 1.2, ease: 'power2.out' }),
+    ])
+  );
+  const lookObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const target = entry.target as HTMLElement;
+      if (entry.isIntersecting) visibleLooking.add(target);
+      else visibleLooking.delete(target);
+    }
+  });
+  for (const place of looking) lookObserver.observe(place);
   const look = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || !visibleLooking.size) return;
     const x = 1 - (event.clientX / innerWidth) * 2;
-    for (const place of looking)
-      if (ScrollTrigger.isInViewport(place))
-        gsap.to(place, { '--look-x': x, duration: 1.2, overwrite: 'auto' });
+    for (const place of visibleLooking) lookTo.get(place)?.(x);
   };
   addEventListener('pointermove', look, { passive: true });
 
@@ -176,6 +198,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .from(cards[2], { xPercent: -82, rotation: -9 }, 0);
   }
   return () => {
+    lookObserver.disconnect();
     removeEventListener('pointermove', look);
     removeEventListener('pointermove', shine);
     removeEventListener('pointerdown', shine);

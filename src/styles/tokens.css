@@ -31,8 +31,12 @@
   /* Ko-fi brand orange and its text. */
   --support-accent: oklch(0.6955 0.199 37.3);
   --support-foreground: oklch(0.2435 0 0);
-  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --font-sans:
+    'Source Sans 3 Variable', 'Source Sans 3 Fallback', ui-sans-serif,
+    system-ui, sans-serif;
+  --font-serif:
+    'Source Serif 4 Variable', 'Source Serif 4 Fallback', ui-serif, Georgia,
+    serif;
   --font-heading: var(--font-serif);
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --space-unit: 0.25rem;

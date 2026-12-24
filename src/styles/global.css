@@ -1,18 +1,9 @@
 @layer base, components;
-@import './typeset.css';
-@import '@fontsource-variable/source-sans-3';
-@import '@fontsource-variable/source-sans-3/wght-italic.css';
-@import '@fontsource-variable/source-serif-4/standard.css';
-@import '@fontsource-variable/source-serif-4/standard-italic.css';
+@import './fonts.css';
 @import './tokens.css' layer(base);
 @import './base.css' layer(base);
 @import './shared.css' layer(components);
 @import './site-frame.css' layer(components);
-@import './hub.css' layer(components);
-@import './articles.css' layer(components);
-@import './interactions.css' layer(components);
-@import './search.css' layer(components);
-@import './pamphlet.css' layer(components);
 
 :root {
   --color-foreground: var(--foreground);
@@ -22,15 +13,6 @@
   --color-ring: var(--ring);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-}
-
-.typeset-article {
-  --typeset-font-body: var(--font-sans);
-  --typeset-font-heading: var(--font-heading);
-  --typeset-font-mono: var(--font-mono);
-  --typeset-size: clamp(1rem, 0.875rem + 0.5vw, 1.125rem);
-  --typeset-leading: 1.8;
-  --typeset-flow: 1.4em;
 }
 
 html {
