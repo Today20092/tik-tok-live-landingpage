@@ -23,6 +23,9 @@ const EditionHeading = nested ? 'h4' : 'h3';
 // Amazon does not allow a link shortener that hides where the link goes.
 const amazon = (asin: string) =>
   `https://www.amazon.com/dp/${asin}?tag=alphabravom05-20`;
+// Noorart's affiliate program pays up to 10% on orders placed through ?ref=.
+const noorart = (edition: string) =>
+  `https://noorart.com/products/the-clear-quran-arabic-english-edition-${edition}?ref=ayoubabedrabbo`;
 // Prices and stock go stale: recheck every shop, then update this date.
 const pricesChecked = 'December 24, 2026';
 const hadithSellers = [
@@ -44,7 +47,8 @@ const quranSellers = [
     shop: 'Noorart',
     note: 'Same paperback · in stock',
     price: '$11.99',
-    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-paperback',
+    paid: true,
+    url: noorart('paperback'),
   },
   {
     shop: 'Firdous Books',
@@ -56,7 +60,8 @@ const quranSellers = [
     shop: 'Noorart',
     note: 'Hardcover · in stock',
     price: '$24.99',
-    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-hardcover',
+    paid: true,
+    url: noorart('hardcover'),
   },
   {
     shop: 'Furqaan',
@@ -200,8 +205,8 @@ const paidEditions = [
     </details>
   </div>
   <p id="live-books-disclosure" class="reading-caption">
-    "Paid link" means an affiliate link: As an Amazon Associate I earn from
-    qualifying purchases. Prices and stock checked {pricesChecked}, before
+    "Paid link" means an affiliate link: I may earn a commission, at no extra
+    cost to you. As an Amazon Associate I earn from qualifying purchases. Prices and stock checked {pricesChecked}, before
     shipping. They can change.
   </p>
 </section>
