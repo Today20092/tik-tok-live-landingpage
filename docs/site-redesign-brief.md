@@ -1,5 +1,7 @@
 # Site redesign brief
 
+> **Replaced in December 2026.** This records the October 2026 redesign. Follow [the design system](design-system.md) for how the site looks now.
+
 ## Latest owner refinement
 
 Following the rendered review on 2026-10-31, remove the FAQ entirely and show live sessions, recordings, learning videos, and career resources without disclosures. Preserve the introductory diagram as a learning resource. Within Quran resources, make reading online the prominent first choice using the same resource-card structure as the copy options with the shared primary treatment. Keep the existing button style. These preferences supersede the earlier choice to collapse supporting learning content.

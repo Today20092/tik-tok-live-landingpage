@@ -65,6 +65,16 @@ const failures = readdirSync(src, { recursive: true })
     )
   );
 
+// The token files themselves hold only OKLCH, so lightness steps stay comparable.
+for (const file of exceptions) {
+  const css = readFileSync(new URL(file, src), 'utf8').replace(
+    /\/\*[^]*?\*\//g,
+    ''
+  );
+  const other = css.match(/#[\da-f]{3,8}\b(?=[^{}]*;)|\b(?:rgb|hsl)a?\(/i);
+  assert.ok(!other, `Write ${other?.[0]} in ${file} as oklch()`);
+}
+
 if (failures.length) {
   console.error(
     `Raw colours found. Use a token from src/styles/tokens.css, or add one there:\n${failures.join('\n')}`

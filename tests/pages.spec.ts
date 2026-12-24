@@ -21,7 +21,8 @@ for (const path of pages) {
         await page.evaluate(
           () => getComputedStyle(document.documentElement).colorScheme
         )
-      ).toBe(theme);
+        // The homepage is an evening scene in both themes.
+      ).toBe(path === '/' ? 'dark' : theme);
       await page.evaluate(() =>
         document.querySelectorAll('details').forEach((d) => (d.open = true))
       );

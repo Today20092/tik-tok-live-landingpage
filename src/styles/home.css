@@ -1,39 +1,85 @@
 /* Styles shared by the homepage sections. The repeated `.pocket-hub` ancestors
    set specificity so these win over component defaults. */
 @layer components {
-  .pocket-hub .pocket-hub_content {
-    padding-top: var(--space-4);
+  /* Pictures turning in 3D may reach past the edge. */
+  .night .site-shell {
+    overflow-x: clip;
   }
+  /* Follows the pointer (scripts/home-motion.ts). Faint, because it passes over text. */
+  .lamp-glow {
+    position: fixed;
+    top: -18rem;
+    left: -18rem;
+    z-index: 30;
+    width: 36rem;
+    height: 36rem;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--lamp) 13%, transparent),
+      color-mix(in oklab, var(--lamp) 5%, transparent) 45%,
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .night .site-header_row {
+    border-color: transparent;
+  }
+  .pocket-hub .pocket-hub_content {
+    padding-block: 0;
+  }
+  /* Space separates sections; lines would cut the film. */
   .pocket-hub .hub-section {
-    margin-top: var(--space-8);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--border);
+    margin-top: 0;
+    padding-block: clamp(3.5rem, 2.25rem + 5vw, 7rem);
   }
   .pocket-hub .pocket-hub_content .hub-section > h2 {
-    margin: 0 0 var(--space-4);
+    margin: 0 0 var(--space-5);
   }
   .pocket-hub .pocket-hub_copies-title,
   .pocket-hub .pocket-hub_articles-title,
-  .pocket-hub .pocket-hub_content #reading-title.section-title,
-  .pocket-hub .pocket-hub_content .reading-links > .section-title {
+  .pocket-hub .pocket-hub_content #reading-title.section-title {
     font-family: var(--font-serif);
-    font-size: var(--text-2xl);
+    font-size: var(--text-section);
     line-height: var(--leading-tight);
     padding-inline: 0;
   }
   /* Item titles sit one step below their section heading. */
   .pocket-hub .pocket-hub_content .article-list_heading,
-  .pocket-hub .pocket-hub_content .learning-videos_h3,
   .pocket-hub .pocket-hub_content .reading-edition-title {
     font-size: var(--text-xl);
     line-height: var(--leading-tight);
   }
-  .site-main:has([data-pocket-hub]) + .share-page {
-    margin-top: var(--space-4);
+  /* On the page itself rather than on a card. */
+  .pocket-hub .support-card {
+    margin-block: 0;
+    padding: clamp(3.5rem, 2.25rem + 5vw, 7rem) 0;
+    background: none;
+    border: 0;
   }
-  .site-main:has([data-pocket-hub]) + .share-page .share-page_share-title {
-    font-size: var(--text-2xl);
-    line-height: var(--leading-tight);
+  .night .share-page {
+    margin-top: var(--space-6);
+  }
+  .night .share-page_content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .night .share-page_share-title {
+    font-size: var(--text-large);
+  }
+  .night .share-page_intro {
+    display: none;
+  }
+  .night .share-page_actions {
+    margin-top: 0;
+  }
+  .night .site-footer {
+    margin-top: var(--space-6);
   }
   .pocket-hub .pocket-hub_content h2,
   .pocket-hub .pocket-hub_content h3,
@@ -42,6 +88,7 @@
   }
   .pocket-hub .live-help {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     margin-block: 0;
     scroll-margin-top: var(--space-5);

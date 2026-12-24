@@ -36,6 +36,19 @@
 html {
   scroll-behavior: smooth;
 }
+/* Pages melt into each other, and the header stays in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
 body {
   margin: 0;
   background: var(--background);

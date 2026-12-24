@@ -19,7 +19,7 @@ const { id, title, previews, download } = Astro.props;
 const tall = previews.every((p) => p.height > p.width * 1.5);
 ---
 
-<section aria-labelledby={id}>
+<section class="print-item" aria-labelledby={id}>
   <h2 id={id}>{title}</h2>
   <slot />
 
@@ -53,6 +53,9 @@ const tall = previews.every((p) => p.height > p.width * 1.5);
 </section>
 
 <style>
+  .print-item :global(p) {
+    max-width: 65ch;
+  }
   .print-previews {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,6 +70,7 @@ const tall = previews.every((p) => p.height > p.width * 1.5);
   }
   .print-previews img {
     display: block;
+    box-shadow: var(--shadow-raised);
     width: 100%;
     height: auto;
   }

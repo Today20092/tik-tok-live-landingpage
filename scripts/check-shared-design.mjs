@@ -50,8 +50,8 @@ try {
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       let expected;
+      // Not the homepage: it is always dark and has no theme button.
       for (const route of [
-        '/',
         '/articles/',
         '/articles/80000-hours/',
         '/search/',
@@ -64,7 +64,6 @@ try {
         expected ??= actual;
         assert.deepEqual(actual, expected, `${route}: shared shell drift`);
         assert.equal(await page.locator('.support-dock').count(), 0, `${route}: support stays in page flow`);
-        // The home page shows its own link instead of the footer one.
         const supportLink = page.getByRole('link', { name: 'Support monthly on Ko-fi', exact: false });
         assert.equal(await supportLink.count(), 1, `${route}: monthly invitation`);
         assert.equal(await supportLink.getAttribute('href'), 'https://go.alphabravomedia.co/islam-kofi');
@@ -112,7 +111,7 @@ try {
       assert.deepEqual(errors, [], 'No browser errors');
       await page.close();
       console.log(
-        `${width}px ${theme}: five routes, footer support at 100%/200%, shared shell, initial theme, touch targets, overflow, regression probe passed`
+        `${width}px ${theme}: four routes, footer support at 100%/200%, shared shell, initial theme, touch targets, overflow, regression probe passed`
       );
     }
   }
@@ -120,7 +119,7 @@ try {
     viewport: { width: 390, height: 900 },
     reducedMotion: 'reduce',
   });
-  await page.goto(base + '/');
+  await page.goto(base + '/articles/');
   await page.locator('[data-theme-control]').click();
   const selected = await page
     .locator('html')

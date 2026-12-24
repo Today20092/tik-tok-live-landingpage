@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { readingTime } from '@/lib/reading-time';
+import ArticleCover from './ArticleCover.astro';
 interface Props {
   articles: CollectionEntry<'articles'>[];
   heading?: 'h2' | 'h3';
@@ -13,6 +14,7 @@ const base = import.meta.env.BASE_URL;
   {articles.map((article) => (
     <li class="group article-list_item">
       <article class="article-list_entry">
+        <ArticleCover id={article.id} />
         <div>
           <Heading class="article-list_heading">
             <a

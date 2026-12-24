@@ -114,8 +114,13 @@
 .control-primary {
   background: var(--button-background);
   color: var(--button-text);
+  box-shadow: var(--shadow-control);
   &:hover {
     background: var(--button-background-hover);
+  }
+  &:active {
+    box-shadow: var(--shadow-small);
+    translate: 0 1px;
   }
 }
 .control-outline {
@@ -157,9 +162,9 @@
 }
 .control-destructive {
   color: var(--destructive);
-  background: color-mix(in srgb, var(--destructive), transparent 90%);
+  background: color-mix(in oklab, var(--destructive), transparent 90%);
   &:hover {
-    background: color-mix(in srgb, var(--destructive), transparent 80%);
+    background: color-mix(in oklab, var(--destructive), transparent 80%);
   }
 }
 .control[aria-invalid='true'] {
@@ -259,9 +264,9 @@ html:has(.contents-sheet[open]) {
   width: 100%;
   min-height: 5rem;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--paper-edge);
+  border: 0;
   border-radius: var(--radius-small);
-  box-shadow: var(--paper-depth);
+  box-shadow: var(--shadow-raised);
   background: var(--secondary);
   color: var(--secondary-foreground);
   text-decoration: none;
@@ -350,5 +355,86 @@ html:has(.contents-sheet[open]) {
   }
   .resource-card:active {
     scale: none;
+  }
+}
+
+@layer components {
+  /* The arch from the pamphlet and postcards, stretched to any picture. */
+  .arch {
+    mask: url('../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* An opening cut into a wall: a stone frame around whatever arch is inside.
+     The shadow sits on this unmasked box, because a mask would clip it. */
+  .niche {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    filter: drop-shadow(-2px 3px 3px var(--shade-contact))
+      drop-shadow(-8px 14px 14px var(--shade-cast));
+  }
+  .niche::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      215deg,
+      color-mix(in oklab, var(--lamp) 55%, var(--stone)),
+      var(--stone) 38%,
+      color-mix(in oklab, var(--stone) 55%, var(--background))
+    );
+    mask: url('../assets/patterns/arch.svg') center / 100% 100% no-repeat;
+  }
+  /* The edge of the opening shades what stands behind it. */
+  .niche > .arch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(215deg, var(--shade-cast), transparent 38%);
+    pointer-events: none;
+  }
+  /* Answers and lists open smoothly where the browser can animate to a natural
+     height; elsewhere they open at once. */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      details:is(.shop-list, .support-more, .pamphlet-faq, .question-list > *) {
+        interpolate-size: allow-keywords;
+        &::details-content {
+          block-size: 0;
+          overflow: clip;
+          transition:
+            block-size 500ms var(--ease-settle),
+            content-visibility 500ms allow-discrete;
+        }
+        &[open]::details-content {
+          block-size: auto;
+        }
+      }
+    }
+  }
+  /* The invitation after an article. */
+  .article-support {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    text-align: center;
+  }
+  .article-support .support-link {
+    justify-self: center;
+  }
+  .article-support p {
+    max-width: 34rem;
+    margin: 0;
+    font: 500 var(--text-xl) / var(--leading-snug) var(--font-serif);
+    text-wrap: balance;
+  }
+  /* Warm light pooled behind an object on the night page. */
+  .lamplight {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--lamp) 22%, transparent),
+      transparent
+    );
   }
 }

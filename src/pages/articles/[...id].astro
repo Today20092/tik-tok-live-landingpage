@@ -7,6 +7,7 @@ import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro'
 import ArticleMarginNotes from '@/components/article/ArticleMarginNotes.astro';
 import ArticleExtras from '@/components/article/ArticleExtras.astro';
 import ArticleList from '@/components/article/ArticleList.astro';
+import ArticleCover from '@/components/article/ArticleCover.astro';
 import ArticleContents from '@/components/article/ArticleContents.astro';
 import { groupContents } from '@/lib/contents';
 import { readingTime } from '@/lib/reading-time';
@@ -86,6 +87,7 @@ const pageTitle =
         </a>
       </nav>
       <header class="article-page_header">
+        {article.id !== 'about-me' && <ArticleCover id={article.id} open />}
         {article.data.draft && (
           <p class="article-page_draft">
             Draft preview · Not included in the published site

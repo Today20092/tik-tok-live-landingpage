@@ -34,3 +34,9 @@ pnpm-debug.log*
 
 # Browser test output
 test-results/
+
+# Local Pages Functions preview state
+.wrangler/
+
+# Rust build output
+target/

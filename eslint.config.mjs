@@ -29,7 +29,7 @@ export default [
     },
   },
   {
-    ignores: ["dist", "test-results", ".astro", "node_modules", ".scratch"],
+    ignores: ["dist", "test-results", ".astro", "node_modules", ".scratch", ".wrangler"],
   },
   ...boundaries,
 ];

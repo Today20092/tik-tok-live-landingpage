@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2?url';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SharePage from '@/components/layout/SharePage.astro';
@@ -15,11 +16,14 @@ interface Props {
   imageAlt?: string;
   /** The page shows its own Ko-fi link, so the footer omits it. */
   inlineSupport?: boolean;
+  /** Always dark, whatever theme the visitor chose. */
+  night?: boolean;
 }
 const {
   title = 'Islam with Ayoub | Quran readings & resources',
   path = '',
   noindex = false,
+  night = false,
 } = Astro.props;
 
 const siteUrl = new URL(
@@ -71,7 +75,7 @@ const structuredData = {
 };
 ---
 
-<html lang="en">
+<html lang="en" class:list={['dark', { night }]}>
   <head>
     <meta charset="utf-8" />
     <link
@@ -92,24 +96,33 @@ const structuredData = {
       href={`${basePath}apple-touch-icon.png`}
     />
     <link rel="manifest" href={`${basePath}site.webmanifest`} />
-    {/* raw-color-ok: meta tags cannot read CSS tokens; matches light --primary. */}
-    <meta name="theme-color" content="#335966" />
+    {/* Headings jump when the font arrives late. */}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={serifFont}
+      crossorigin
+    />
+    {/* raw-color-ok: meta tags cannot read CSS tokens; matches dark --background. */}
+    <meta name="theme-color" content="#0d2832" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Light is the default; dark is an explicit, remembered choice (see docs/design-system.md). -->
-    <meta name="color-scheme" content="light" />
-    <script is:inline>
+    <!-- Dark is the default; light is an explicit, remembered choice (see docs/design-system.md). -->
+    <meta name="color-scheme" content="dark" />
+    {!night && <script is:inline>
       try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="color-scheme"]').content = 'dark';
-          // raw-color-ok: runs before the styles load; matches dark --background.
-          document.querySelector('meta[name="theme-color"]').content = '#11191b';
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="color-scheme"]').content = 'light';
+          const bar = document.querySelector('meta[name="theme-color"]');
+          // raw-color-ok: runs before the styles load; matches light --primary.
+          bar.content = '#245769';
         }
       } catch {
         /* The default palette remains usable without storage. */
       }
-    </script>
+    </script>}
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="description" content={pageDescription} />
@@ -156,12 +169,16 @@ const structuredData = {
       <a href="#main-content" class="skip-link">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader themeControl={!night} />
       <div id="main-content" tabindex="-1" class="site-main">
         <slot />
       </div>
       {isArticle && (
-        <div class="page-width">
+        <div class="page-width article-support" data-pagefind-ignore>
+          <p>
+            Everything here is free. If it helped you, you can help me continue
+            the lives, the articles and the dawah tables.
+          </p>
           <SupportCard compact />
         </div>
       )}

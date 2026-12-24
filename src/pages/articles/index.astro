@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import HubPage from '@/layouts/HubPage.astro';
 import PageMain from '@/components/ui/PageMain.astro';
+import Scene from '@/components/ui/Scene.astro';
 import ArticleList from '@/components/article/ArticleList.astro';
-import { IconSearch } from '@tabler/icons-react';
+import lanternBooks from '@/assets/photos/lantern-books.jpg';
 import { categorySlug } from '@/lib/category';
 const base = import.meta.env.BASE_URL;
 const articles = (
@@ -19,18 +20,17 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
   path="articles/"
 >
   <PageMain class="article-index">
-    <header class="u-pb-7">
-      <h1 class="page-title">
-        Articles & understanding
-      </h1>
-      <p class="index_p">Reading notes and explanations from the live.</p>
-      <a
-        href={`${base}search/`}
-        class="control control-outline article-index-search"
-      >
-        <IconSearch size={18} aria-hidden="true" /> Search the site
-      </a>
-    </header>
+    <Scene
+      opening
+      clear
+      headingId="articles-index-title"
+      image={lanternBooks}
+      position="70% 60%"
+      title="Articles & understanding"
+      description="Reading notes and explanations from the live."
+      href={`${base}search/`}
+      action="Search the site"
+    />
     {articles.length ? (
       [...groups].map(([category, entries]) => (
         <section
@@ -58,19 +58,44 @@ const groups = Map.groupBy(articles, (article) => article.data.category);
 
 <style>
   @layer components {
-    .article-index-search {
-      margin-top: var(--space-5);
+    /* The candle settles as the page opens, then burns still. */
+    @media (prefers-reduced-motion: no-preference) {
+      .article-index :global(.scene_photo) {
+        animation: candle 4.5s ease-in-out;
+      }
+    }
+    @keyframes candle {
+      0% {
+        opacity: 0.35;
+      }
+      14% {
+        opacity: 0.95;
+      }
+      24% {
+        opacity: 0.74;
+      }
+      38% {
+        opacity: 1;
+      }
+      52% {
+        opacity: 0.84;
+      }
+      64% {
+        opacity: 0.98;
+      }
+      80% {
+        opacity: 0.91;
+      }
     }
     .article-index-group {
       scroll-margin-top: var(--space-5);
-      padding-top: var(--space-6);
-      border-top: 1px solid var(--border);
+      padding-top: var(--space-8);
     }
     .article-index-group + .article-index-group {
-      margin-top: var(--space-8);
+      margin-top: 3.5rem;
     }
     .article-index-group > h2 {
-      margin: 0 0 var(--space-4);
+      margin: 0 0 var(--space-6);
       font-size: var(--text-2xl);
       line-height: var(--leading-tight);
     }
