@@ -25,6 +25,7 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 
 - Astro 7 static site, React 19 islands, Lumos for Astro (pinned native CSS), Lucide React, and Astro Content Layer collections.
 - Use the pinned pnpm version. Run `pnpm dev`, `pnpm check`, `pnpm lint`, `pnpm build`, and `pnpm preview`; do not create an npm lockfile.
+- `pnpm check` runs `tsrs` (the Rust port of TypeScript 7.1), which reads `.astro` files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json`. It replaced `astro check` in December 2026 after both found the same 117 planted errors. Keep the `typescript` 6 package: `typescript-eslint` needs it.
 - Before changing Astro configuration, integrations, content APIs, or framework behavior, consult the current official Astro documentation. Astro's docs MCP is the preferred source when available; generated changes still need review and a passing build.
 - For content schemas, import `z` from `astro/zod` and collection utilities from `astro:content`/`astro/loaders`. This keeps schemas aligned with Astro's bundled Zod version.
 - Keep pages server-rendered by default. Use React only for an interactive island and choose the narrowest appropriate `client:*` directive.
