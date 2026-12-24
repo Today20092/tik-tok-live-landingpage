@@ -14,11 +14,11 @@ Keep the native `<dialog>` and `<details>` elements. They need no JavaScript lib
 
 [ReUI](https://reui.io/llms.txt) has 1,265 free examples (MIT) and 702 paid blocks. Its code [needs Tailwind CSS v4](https://reui.io/docs/get-started.md), which this site does not have. Copy an idea into the site's own tokens where it helps:
 
-| Where | ReUI idea |
-| --- | --- |
-| `/search` with no results | [Empty: No Results](https://reui.io/components/empty/c-empty-2) |
+| Where                          | ReUI idea                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `/search` with no results      | [Empty: No Results](https://reui.io/components/empty/c-empty-2)               |
 | Contents list on long articles | [Scrollspy: Vertical Nav](https://reui.io/components/scrollspy/c-scrollspy-1) |
-| Postcards on phones | [Carousel: Thumbnail Strip](https://reui.io/components/carousel/c-carousel-9) |
+| Postcards on phones            | [Carousel: Thumbnail Strip](https://reui.io/components/carousel/c-carousel-9) |
 
 ## Lumos: trim, don't replace
 
