@@ -16,7 +16,7 @@ interface Props {
   imageAlt?: string;
   /** The page shows its own Ko-fi link, so the footer omits it. */
   inlineSupport?: boolean;
-  /** Always dark, on near-black, whatever theme the visitor chose. */
+  /** Always dark, whatever theme the visitor chose. */
   night?: boolean;
 }
 const {
@@ -104,8 +104,8 @@ const structuredData = {
       href={serifFont}
       crossorigin
     />
-    {/* raw-color-ok: meta tags cannot read CSS tokens; matches --night and light --primary. */}
-    <meta name="theme-color" content={night ? '#070605' : '#335966'} />
+    {/* raw-color-ok: meta tags cannot read CSS tokens; matches dark --background and light --primary. */}
+    <meta name="theme-color" content={night ? '#0d2832' : '#245769'} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <!-- Light is the default; dark is an explicit, remembered choice (see docs/lumos-design-system.md). -->
@@ -117,7 +117,7 @@ const structuredData = {
           document.querySelector('meta[name="color-scheme"]').content = 'dark';
           const bar = document.querySelector('meta[name="theme-color"]');
           // raw-color-ok: runs before the styles load; matches dark --background.
-          bar.content = '#11191b';
+          bar.content = '#0d2832';
         }
       } catch {
         /* The default palette remains usable without storage. */

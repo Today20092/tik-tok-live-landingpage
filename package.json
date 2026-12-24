@@ -17,7 +17,7 @@
     "test:hadith": "node scripts/check-hadith.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint . && node scripts/check-raw-colors.mjs",
+    "lint": "eslint . && node scripts/check-raw-colors.mjs && node scripts/check-contrast.mjs src/styles/lumos/tokens.css",
     "format": "prettier --write .",
     "check": "astro check"
   },

@@ -11,7 +11,6 @@ const linkIcons = [
   'Kofi',
   'Mail',
   'PackageOpen',
-  'PencilLine',
   'Play',
   'Scroll',
   'Youtube',

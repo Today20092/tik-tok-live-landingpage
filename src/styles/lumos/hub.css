@@ -68,7 +68,7 @@
   padding: var(--space-4);
   background: var(--secondary);
   color: var(--secondary-foreground);
-  border: 1px solid var(--paper-edge);
+  border: 1px solid var(--edge-line);
   border-radius: var(--radius-small);
   box-shadow: var(--paper-depth);
 }
@@ -97,7 +97,7 @@
   height: calc(var(--spacing) * 11);
   place-items: center;
   border-radius: calc(infinity * 1px);
-  background-color: color-mix(in srgb, var(--color-black) 80%, transparent);
+  background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
   @supports (color: color-mix(in lab, red, red)) {
     background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
   }

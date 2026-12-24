@@ -53,6 +53,7 @@ const base = import.meta.env.BASE_URL;
       container-type: inline-size;
       margin-inline: calc(50% - 50vw);
       overflow: clip;
+      background: var(--background);
     }
     .home-welcome_inner {
       display: grid;
@@ -71,6 +72,9 @@ const base = import.meta.env.BASE_URL;
       width: min(104%, 27rem);
       max-width: none;
       height: auto;
+      /* Drops the photo's black into the page colour. */
+      filter: contrast(1.15) brightness(1) blur(0);
+      mix-blend-mode: screen;
       mask: linear-gradient(to bottom, var(--night) 68%, transparent 88%);
       animation: light-arrives 1.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -175,7 +179,7 @@ const base = import.meta.env.BASE_URL;
     }
     @keyframes light-arrives {
       from {
-        filter: brightness(0.25) blur(6px);
+        filter: contrast(1.15) brightness(0.25) blur(6px);
       }
     }
     @media (prefers-reduced-motion: reduce) {

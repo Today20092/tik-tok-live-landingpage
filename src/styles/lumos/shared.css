@@ -148,9 +148,9 @@
 }
 .control-destructive {
   color: var(--destructive);
-  background: color-mix(in srgb, var(--destructive), transparent 90%);
+  background: color-mix(in oklab, var(--destructive), transparent 90%);
   &:hover {
-    background: color-mix(in srgb, var(--destructive), transparent 80%);
+    background: color-mix(in oklab, var(--destructive), transparent 80%);
   }
 }
 .control[aria-invalid='true'] {
@@ -255,7 +255,7 @@ html:has(.contents-sheet[open]) {
   width: 100%;
   min-height: 5rem;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--paper-edge);
+  border: 1px solid var(--edge-line);
   border-radius: var(--radius-small);
   box-shadow: var(--paper-depth);
   background: var(--secondary);

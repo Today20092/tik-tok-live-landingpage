@@ -40,7 +40,7 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
       border-color: var(--support-accent);
       font-weight: 600;
     }
-    .support-button:hover { background: color-mix(in srgb, var(--support-accent) 90%, var(--support-foreground)); }
+    .support-button:hover { background: color-mix(in oklab, var(--support-accent) 90%, var(--support-foreground)); }
     .support-link { justify-self: start; white-space: normal; }
     /* Support stays quiet: outline only, accent kept on the border. */
     .support-link:not(.support-floating) {

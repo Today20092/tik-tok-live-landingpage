@@ -9,7 +9,7 @@
   .lamplight {
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--lamp) 16%, transparent),
+      color-mix(in oklab, var(--lamp) 22%, transparent),
       transparent
     );
   }

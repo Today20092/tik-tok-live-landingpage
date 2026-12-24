@@ -6,11 +6,12 @@ import { Image } from 'astro:assets';
 
 interface Props {
   headingId: string;
-  href: string;
+  /** The scene's one link; leave out both for a scene that only opens a section. */
+  href?: string;
   image: ImageMetadata;
   title: string;
   description: string;
-  action: string;
+  action?: string;
   /** Which part of the photo to keep, as a CSS object-position. */
   position?: string;
   /** Keep the text off the subject: above it, or beside it on wide screens. */
@@ -49,9 +50,11 @@ const {
       {title}
     </h2>
     <p>{description}</p>
-    <a href={href} class="control control-primary">
-      {action} <span aria-hidden="true">↗</span>
-    </a>
+    {href && (
+      <a href={href} class="control control-primary">
+        {action} <span aria-hidden="true">↗</span>
+      </a>
+    )}
   </div>
 </section>
 
@@ -64,6 +67,7 @@ const {
       min-height: min(78svh, 40rem);
       margin-inline: calc(50% - 50vw);
       overflow: clip;
+      background: var(--background);
     }
     .scene_photo {
       position: absolute;
@@ -93,8 +97,8 @@ const {
       z-index: -1;
       background: linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--night) 88%, transparent),
-        color-mix(in srgb, var(--night) 62%, transparent) 50%,
+        var(--background),
+        color-mix(in oklab, var(--background) 55%, transparent) 50%,
         transparent 80%
       );
     }
@@ -127,8 +131,11 @@ const {
     .scene--clear {
       min-height: min(82svh, 38rem);
     }
+    /* These photos are light on black: screen drops the black into the page. */
     .scene--clear .scene_photo {
       top: 42%;
+      filter: contrast(1.15);
+      mix-blend-mode: screen;
     }
     @media (width >= 48rem) {
       .scene_text {
@@ -139,7 +146,7 @@ const {
         align-items: center;
       }
       .scene--clear .scene_text > * {
-        max-width: 21rem;
+        max-width: min(21rem, 38vw);
       }
       .scene--clear .scene_photo {
         inset: 0 0 0 auto;

@@ -1,14 +1,41 @@
+/* Primitives. Two hues carry the whole site: the evening sky (225) and the lamp
+   and paper it lights (85). OKLCH, so equal lightness steps look equal. Only
+   the semantic tokens below may use these; components use the semantic ones. */
+:root {
+  --night-50: oklch(0.945 0.014 225);
+  --night-100: oklch(0.86 0.018 225);
+  --night-200: oklch(0.76 0.022 225);
+  --night-400: oklch(0.68 0.035 225);
+  --night-450: oklch(0.56 0.025 225);
+  --night-550: oklch(0.43 0.062 225);
+  --night-500: oklch(0.45 0.045 225);
+  --night-600: oklch(0.37 0.046 225);
+  --night-700: oklch(0.335 0.044 225);
+  --night-750: oklch(0.305 0.042 225);
+  --night-800: oklch(0.262 0.038 225);
+  --night-900: oklch(0.19 0.03 225);
+  --paper-0: oklch(1 0 0);
+  --paper-50: oklch(0.985 0.006 85);
+  --paper-100: oklch(0.958 0.012 85);
+  --paper-150: oklch(0.94 0.014 85);
+  --paper-200: oklch(0.92 0.016 85);
+  --paper-300: oklch(0.81 0.018 85);
+  --paper-700: oklch(0.4 0.014 85);
+  /* The light in the photos: actions and small marks on dark pages. */
+  --lamp: oklch(0.86 0.095 83);
+}
+
 /* Site values override the pinned Lumos defaults in the base layer. */
 :root {
   /* Lumos swatches, used where the site does not override a theme. */
-  --light-100: #ffffff;
-  --light-300: #d9d9d9;
-  --dark-900: #1f1d1e;
-  --brand-500: #c6fb50;
+  --light-100: oklch(1 0 0);
+  --light-300: oklch(0.8853 0 0);
+  --dark-900: oklch(0.2334 0.0036 345.5);
+  --brand-500: oklch(0.9207 0.2006 125.2);
   --brand-text: var(--dark-900);
   /* Ko-fi brand orange and its text. */
-  --support-accent: #ff6433;
-  --support-foreground: #202020;
+  --support-accent: oklch(0.6955 0.199 37.3);
+  --support-foreground: oklch(0.2435 0 0);
   --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
   --font-heading: var(--font-serif);
@@ -17,13 +44,12 @@
   --space-unit: 0.25rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
-  /* Behind photos, in both themes, with the lamp light drawn on it. */
-  --night: #070605;
-  --lamp: #f0c987;
+  /* Shadows and photo masks, in both themes. */
+  --night: var(--night-900);
   /* Article cover art: the pamphlet's green, clay and the site's teal. */
-  --pattern-deep: #1f4d3f;
-  --pattern-clay: #8f4526;
-  --pattern-ink: #24424c;
+  --pattern-deep: oklch(0.3835 0.0563 170.6);
+  --pattern-clay: oklch(0.4787 0.1096 42.3);
+  --pattern-ink: oklch(0.3601 0.0397 221.5);
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;
@@ -78,79 +104,77 @@
   --control-height: 2.75rem;
   --focus-width: 0.1875rem;
   --focus-offset: 0.25rem;
-  --shadow-small: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-popover: 0 4px 20px rgb(0 0 0 / 0.2);
+  --shadow-small: 0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
+  --shadow-popover: 0 4px 20px oklch(0 0 0 / 0.2);
   --mark: oklch(0.86 0.17 95);
-  --paper-depth: 4px 4px 0 var(--paper-shadow), 5px 5px 0 var(--paper-edge);
+  --paper-depth: 4px 4px 0 var(--edge-shadow), 5px 5px 0 var(--edge-line);
 }
 
 /* Set on the pseudo-element: older browsers do not inherit tokens into it. */
 ::backdrop {
-  --dialog-backdrop: rgb(0 0 0 / 0.35);
+  --dialog-backdrop: oklch(0 0 0 / 0.35);
 }
 
 :root,
 .theme-light {
   color-scheme: light;
-  --background: #fbfaf6;
-  --foreground: #161918;
-  --card: #ffffff;
-  --card-foreground: #161918;
-  --popover: #ffffff;
-  --popover-foreground: #161918;
-  --primary: #335966;
-  --primary-foreground: #fbfaf6;
-  --secondary: #f4f1e8;
-  --secondary-foreground: #161918;
-  --muted: #f4f1e8;
-  --muted-foreground: #45433e;
-  --accent: #e7efee;
-  --destructive: #b42318;
-  --border: #c8d1cf;
-  --input: #737875;
-  --ring: #335966;
-  --paper-shadow: #e9e6dc;
-  --paper-edge: #a7b2ad;
-  --pattern-color: #527d84;
+  --background: var(--paper-50);
+  --foreground: var(--night-900);
+  --card: var(--paper-0);
+  --card-foreground: var(--night-900);
+  --popover: var(--paper-0);
+  --popover-foreground: var(--night-900);
+  --primary: var(--night-550);
+  --primary-foreground: var(--paper-50);
+  --secondary: var(--paper-100);
+  --secondary-foreground: var(--night-900);
+  --muted: var(--paper-100);
+  --muted-foreground: var(--paper-700);
+  --accent: var(--night-50);
+  --destructive: oklch(0.5003 0.1821 29.5);
+  --border: var(--night-100);
+  --input: var(--night-450);
+  --ring: var(--night-550);
+  --edge-shadow: var(--paper-200);
+  --edge-line: var(--night-200);
+  --pattern-color: oklch(0.561 0.0486 208.7);
   /* Pamphlet terracotta: decorative marks only (4.4:1 on the light ground). */
-  --highlight: #a76038;
-  --income-affect: #087e95;
-  --income-life: #a56315;
+  --highlight: oklch(0.5619 0.1073 48.8);
+  --income-affect: oklch(0.5473 0.0961 216.8);
+  --income-life: oklch(0.5615 0.1199 63.5);
 }
 
 .dark,
 .theme-dark {
   color-scheme: dark;
-  /* Teal ink: the light palette inverted, warm ivory text on blue-teal night. */
-  --background: #11191b;
-  --foreground: #ece9e1;
-  --card: #1a2427;
-  --card-foreground: #ece9e1;
-  --popover: #1a2427;
-  --popover-foreground: #ece9e1;
-  --primary: #9cc6d2;
-  --primary-foreground: #11191b;
-  --secondary: #1f2b2e;
-  --secondary-foreground: #ece9e1;
-  --muted: #1a2427;
-  --muted-foreground: #b4b0a6;
-  --accent: #213236;
-  --border: #3d5056;
-  --input: #7f9095;
-  --ring: #9cc6d2;
-  --destructive: #ffaca6;
-  --paper-shadow: #0b1113;
-  --paper-edge: #3d5056;
-  --pattern-color: #6f9aa3;
-  --highlight: #e3a27c;
-  --income-affect: #67d3e8;
-  --income-life: #e9b16b;
+  /* Evening: warm ivory text and lamp-gold actions on a blue-teal night. */
+  --background: var(--night-800);
+  --foreground: var(--paper-150);
+  --card: var(--night-750);
+  --card-foreground: var(--paper-150);
+  --popover: var(--night-750);
+  --popover-foreground: var(--paper-150);
+  --primary: var(--lamp);
+  --primary-foreground: var(--night-900);
+  --secondary: var(--night-700);
+  --secondary-foreground: var(--paper-150);
+  --muted: var(--night-750);
+  --muted-foreground: var(--paper-300);
+  --accent: var(--night-600);
+  --border: var(--night-500);
+  --input: var(--night-400);
+  --ring: var(--lamp);
+  --destructive: oklch(0.8232 0.0987 24);
+  --edge-shadow: var(--night-900);
+  --edge-line: var(--night-500);
+  --pattern-color: oklch(0.6582 0.0485 212);
+  --highlight: oklch(0.7658 0.0931 51.2);
+  --income-affect: oklch(0.811 0.1032 212.1);
+  --income-life: oklch(0.7974 0.1092 71.4);
 }
 
-/* The homepage: dark, on the photos' own black, with no paper edges or margin
-   pattern. */
+/* The homepage has no paper edges or margin pattern; its photos carry it. */
 .night {
-  --background: var(--night);
   --paper-depth: 0 0 transparent;
   --pattern-color: transparent;
 }
@@ -163,7 +187,7 @@
   --button-background: var(--primary);
   --button-text: var(--primary-foreground);
   --button-background-hover: color-mix(
-    in srgb,
+    in oklab,
     var(--primary),
     var(--background) 10%
   );
@@ -201,8 +225,8 @@
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
   --leading-tight: 1.25;
-  --color-black: #000;
-  --color-white: #fff;
+  --color-black: oklch(0 0 0);
+  --color-white: oklch(1 0 0);
   --text-2xl: 1.5rem;
   /* Homepage only: section headings, and titles over full-width scenes. */
   --text-section: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);

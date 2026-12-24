@@ -50,14 +50,15 @@ const questions = [
 ---
 
 <div class="questions">
-  <Image
-    src={mosqueLight}
-    alt=""
-    class="questions_photo arch"
-    widths={[400, 800, 1100]}
-    sizes="(width >= 48rem) 20rem, 90vw"
-    loading="lazy"
-  />
+  <div class="questions_photo arch">
+    <Image
+      src={mosqueLight}
+      alt=""
+      widths={[400, 800, 1100]}
+      sizes="(width >= 48rem) 20rem, 90vw"
+      loading="lazy"
+    />
+  </div>
   <div>
     <div class="question-list">
       {questions.map(({ id, icon: Icon, question, answer }) => (
@@ -101,10 +102,49 @@ const questions = [
       height: auto;
       aspect-ratio: 4 / 5;
       margin-inline: auto;
+      overflow: clip;
+    }
+    .questions_photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: 50% 70%;
       /* Dimmer and warmer, to sit with the other night photos. */
-      filter: brightness(0.75) sepia(0.2);
+      filter: brightness(0.85) sepia(0.15);
+    }
+    /* Cnippet's scroll-image-reveal (ui.cnippet.dev) without its script: the
+       picture rises into the arch as it scrolls to the middle. */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .questions_photo,
+        .questions_photo img {
+          animation-name: photo-rises;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: view();
+          animation-range: cover 5% cover 45%;
+        }
+        .questions_photo img {
+          animation-name: photo-settles;
+        }
+      }
+    }
+    @keyframes photo-rises {
+      from {
+        clip-path: inset(100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes photo-settles {
+      from {
+        scale: 1.2;
+      }
+      to {
+        scale: 1;
+      }
     }
     @media (width >= 48rem) {
       .questions {

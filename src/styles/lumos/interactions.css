@@ -47,7 +47,7 @@ body {
   pointer-events: auto;
   white-space: normal;
   min-height: var(--control-height);
-  box-shadow: 3px 3px 0 var(--paper-shadow);
+  box-shadow: 3px 3px 0 var(--edge-shadow);
 }
 .section-copy-link {
   min-height: var(--control-height);
