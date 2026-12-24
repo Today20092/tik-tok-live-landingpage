@@ -45,7 +45,7 @@ This repository is public: keep usernames, quotes and anything that identifies a
 
 Decided 2026-12-24: this site publishes only the personal side. Scholarly questions point to answers that established scholars and books already give; the site writes no rulings of its own.
 
-`/start` answers 19 common questions, each with its own shareable address (`src/components/start/Question.astro`). Extend that section; don't build a second directory.
+`/start` answers 21 common questions, each with its own shareable address (`src/components/start/Question.astro`). Extend that section; don't build a second directory.
 
 If 10 people are invited and fewer than 3 write within a month, drop the invited-writer idea.
 
