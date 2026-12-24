@@ -16,13 +16,13 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
   <section class="support-card" aria-label="Support my work" data-pagefind-ignore data-not-typeset>
     <h2 class="section-title">Help me keep sharing this work</h2>
     <p>Voluntary, and only if it fits your circumstances. $3 a month helps.</p>
-    <p class="support-goal">My first goal: find 10 monthly supporters.</p>
     <details class="support-more">
       <summary>What your support does</summary>
+    <p>My first goal: find 10 monthly supporters.</p>
     <p>Voluntary monthly support helps me make time for Quran readings, conversations about Islam, and preparing and sharing outreach materials. It also supports my broader work, including filmmaking and editing education through Alpha Bravo Media.</p>
     <p>$3 a month helps. If you comfortably give more, that helps too. Please only contribute what fits your circumstances. Everyone is welcome, and the readings and resources remain freely available.</p>
     </details>
-    <a href={support.data.url} class="control support-button">
+    <a href={support.data.url} class="control support-button support-link">
       <img src={kofiCup.src} width="24" height="19" alt="" aria-hidden="true" class="support-icon" />
       <span class="support-label">Support monthly on Ko-fi</span> <span aria-hidden="true">↗</span>
     </a>
@@ -42,7 +42,7 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
     }
     .support-button:hover { background: color-mix(in srgb, var(--support-accent) 90%, var(--support-foreground)); }
     .support-link { justify-self: start; white-space: normal; }
-    /* Article footers stay quiet: outline only, accent kept on the border. */
+    /* Support stays quiet: outline only, accent kept on the border. */
     .support-link:not(.support-floating) {
       background: transparent;
       color: var(--foreground);
@@ -58,7 +58,6 @@ if (!support) throw new Error('The Ko-fi support resource is required.');
     .support-floating .support-icon { width: 20px; }
     .support-more { margin-bottom: var(--space-5); }
     .support-more summary { min-height: var(--control-height); align-content: center; font-weight: 600; cursor: pointer; }
-    .support-goal { font-weight: 600; }
     .support-card {
       margin-block: var(--space-8);
       padding: var(--space-6);

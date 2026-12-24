@@ -1,0 +1,181 @@
+---
+// A full-width photo scene with a title, a short line and one link. Its edges
+// fade into the night page, so it needs a page with HubPage's `night` theme.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  headingId: string;
+  href: string;
+  image: ImageMetadata;
+  title: string;
+  description: string;
+  action: string;
+  /** Which part of the photo to keep, as a CSS object-position. */
+  position?: string;
+  /** Keep the text off the subject: above it, or beside it on wide screens. */
+  clear?: boolean;
+}
+const {
+  headingId,
+  href,
+  image,
+  title,
+  description,
+  action,
+  position = '50% 50%',
+  clear = false,
+} = Astro.props;
+---
+
+<section
+  class:list={['scene', { 'scene--clear': clear }]}
+  aria-labelledby={headingId}
+>
+  <div class="scene_photo">
+    <Image
+      src={image}
+      alt=""
+      widths={[480, 800, 1200, 1800]}
+      sizes={
+        clear ? '(width >= 48rem) 68vw, 150vw' : '(width >= 48rem) 100vw, 230vw'
+      }
+      loading="lazy"
+      style={`object-position: ${position}`}
+    />
+  </div>
+  <div class="scene_text">
+    <h2 id={headingId} class="scene_title">
+      {title}
+    </h2>
+    <p>{description}</p>
+    <a href={href} class="control control-primary">
+      {action} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .scene {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: min(78svh, 40rem);
+      margin-inline: calc(50% - 50vw);
+      overflow: clip;
+    }
+    .scene_photo {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: clip;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        var(--night) 16%,
+        var(--night) 76%,
+        transparent
+      );
+    }
+    .scene_photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+    /* Holds text contrast whatever part of the photo is behind it. */
+    .scene:not(.scene--clear)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--night) 88%, transparent),
+        color-mix(in srgb, var(--night) 62%, transparent) 50%,
+        transparent 80%
+      );
+    }
+    .scene_text {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: var(--space-4);
+      width: 100%;
+      max-width: 64rem;
+      margin-inline: auto;
+      padding: clamp(3rem, 9vh, 5.5rem) var(--space-5);
+      overflow-wrap: anywhere;
+    }
+    .scene_text > * {
+      max-width: min(26rem, 100%);
+      margin: 0;
+    }
+    .scene_title {
+      font: 600 var(--text-scene) / 1.1 var(--font-serif);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .scene_text p {
+      font-size: var(--text-large);
+    }
+    .scene_text a {
+      white-space: normal;
+    }
+    .scene--clear {
+      min-height: min(82svh, 38rem);
+    }
+    .scene--clear .scene_photo {
+      top: 42%;
+    }
+    @media (width >= 48rem) {
+      .scene_text {
+        padding-inline: var(--space-8);
+      }
+      .scene--clear {
+        min-height: min(78svh, 40rem);
+        align-items: center;
+      }
+      .scene--clear .scene_text > * {
+        max-width: 21rem;
+      }
+      .scene--clear .scene_photo {
+        inset: 0 0 0 auto;
+        width: 68%;
+        mask-image:
+          linear-gradient(to right, transparent, var(--night) 40%),
+          linear-gradient(
+            to bottom,
+            transparent,
+            var(--night) 16%,
+            var(--night) 76%,
+            transparent
+          );
+        mask-composite: intersect;
+      }
+    }
+    /* The camera settles as the scene passes. */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .scene_photo img {
+          /* Longhands: the minifier folds a shorthand and the timeline into one
+             declaration that browsers reject. */
+          animation-name: scene-drift;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: view();
+        }
+      }
+    }
+    @keyframes scene-drift {
+      from {
+        scale: 1.12;
+      }
+      to {
+        scale: 1;
+      }
+    }
+  }
+</style>

@@ -42,9 +42,11 @@ const videos = (await getCollection('links'))
     </div>
   </section>
   <section id="watch" class="learning-group" aria-labelledby="watch-title">
-    <h3 id="watch-title" class="learning-group-title">Learning videos</h3>
+    <h3 id="watch-title" class="learning-group-title">
+      Learning videos
+    </h3>
     <div class="live-help">
-      <LearningVideos videos={videos} />
+      <LearningVideos videos={videos} variant="inline" />
     </div>
   </section>
 </HubSection>

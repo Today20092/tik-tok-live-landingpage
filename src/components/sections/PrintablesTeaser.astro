@@ -10,7 +10,7 @@ const postcards = `${base}downloads/getting-to-know-islam-postcards/postcard-`;
   headingClass="section-title pocket-hub_articles-title"
   title="Free Islamic printables"
 >
-  <div class="printables-teaser">
+  <div class="printables-teaser lamplight">
     <div class="printables-teaser_cards" aria-hidden="true">
       {['jesus', 'quran', 'ramadan'].map((card) => (
         <img
@@ -37,10 +37,7 @@ const postcards = `${base}downloads/getting-to-know-islam-postcards/postcard-`;
       display: grid;
       align-items: center;
       gap: var(--space-6);
-      padding: var(--space-6) var(--space-5);
-      background: var(--accent);
-      border-radius: var(--radius-main);
-      overflow: clip;
+      padding-block: var(--space-6);
     }
     .printables-teaser_cards {
       display: flex;
@@ -82,7 +79,7 @@ const postcards = `${base}downloads/getting-to-know-islam-postcards/postcard-`;
     @media (width >= 48rem) {
       .printables-teaser {
         grid-template-columns: 1.1fr 1fr;
-        padding: var(--space-8);
+        padding-block: var(--space-8);
       }
     }
   }

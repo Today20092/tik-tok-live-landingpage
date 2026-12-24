@@ -147,6 +147,14 @@
   --income-life: #e9b16b;
 }
 
+/* The homepage: dark, on the photos' own black, with no paper edges or margin
+   pattern. */
+.night {
+  --background: var(--night);
+  --paper-depth: 0 0 transparent;
+  --pattern-color: transparent;
+}
+
 :root,
 .dark,
 .theme-light,
@@ -196,6 +204,9 @@
   --color-black: #000;
   --color-white: #fff;
   --text-2xl: 1.5rem;
+  /* Homepage only: section headings, and titles over full-width scenes. */
+  --text-section: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --text-scene: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
   --leading-snug: 1.375;
   --aspect-video: 16 / 9;
   --container-xl: 36rem;

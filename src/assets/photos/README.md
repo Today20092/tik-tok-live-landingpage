@@ -5,6 +5,7 @@ All free to use under the [Unsplash License](https://unsplash.com/license), chec
 | File | Source |
 | --- | --- |
 | `window-light.jpg` | https://unsplash.com/photos/Wd654WAnB6I |
+| `floor-light.jpg` | The lower part of `window-light.jpg` |
 | `book-stand.jpg` | https://unsplash.com/photos/sIpVwr9SbF8 |
 | `desert-night.jpg` | https://unsplash.com/photos/XaidrBZfEwU |
 | `mosque-light.jpg` | https://unsplash.com/photos/kwiB75M_cA4 |

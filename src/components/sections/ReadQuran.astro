@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import ResourceCard from '@/components/ui/ResourceCard.astro';
+import Scene from '@/components/ui/Scene.astro';
+import { linkUrl } from '@/lib/links';
+import bookStand from '@/assets/photos/book-stand.jpg';
+import clearQuran from '@/assets/books/clear-quran-generated.png';
+import quranProject from '@/assets/books/quran-project-generated.png';
+
+const freeCopies = [
+  {
+    title: 'The Clear Quran',
+    image: clearQuran,
+    note: 'For non-Muslims in the USA. One free copy per order.',
+    label: 'Request a free copy',
+    url: linkUrl('Mail'),
+  },
+  {
+    title: 'The Quran Project',
+    image: quranProject,
+    note: 'One free copy for non-Muslims. Check delivery eligibility and postage.',
+    label: 'Check eligibility',
+    url: linkUrl('PackageOpen'),
+  },
+];
+---
+
+<div id="read">
+  <Scene
+    headingId="read-title"
+    href={linkUrl('BookOpen')}
+    image={bookStand}
+    clear
+    title="Read the Quran online"
+    description="Free English translation and audio on Quran.com."
+    action="Start reading"
+  />
+  <section id="copies" aria-labelledby="free-copies-title">
+    <h3 id="free-copies-title">Or get a free printed copy</h3>
+    <div class="resource-grid free-copies">
+      {freeCopies.map((book) => (
+        <ResourceCard
+          href={book.url}
+          title={book.title}
+          description={book.note}
+          action={book.label}
+          class="free-copy"
+        >
+          <span slot="start" class="free-copy_cover">
+            <Image src={book.image} alt="" width={300} loading="lazy" />
+          </span>
+        </ResourceCard>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  @layer components {
+    #free-copies-title {
+      margin: 0 0 var(--space-5);
+      font: 600 var(--text-xl) / var(--leading-tight) var(--font-serif);
+    }
+    .free-copies {
+      gap: var(--space-6);
+    }
+    @media (width >= 48rem) {
+      .free-copies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .free-copies > :global(.free-copy) {
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+    /* The artwork has white margins; show only the cover. */
+    .free-copy_cover {
+      flex: none;
+      width: min(6.5rem, 34%);
+      aspect-ratio: 5 / 7;
+      overflow: clip;
+      border-radius: 3px;
+    }
+    .free-copy_cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1.2;
+    }
+  }
+</style>

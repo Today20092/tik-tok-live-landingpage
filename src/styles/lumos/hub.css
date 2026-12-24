@@ -150,7 +150,8 @@
 }
 .learning-videos_row {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-columns: min(6rem, 30%) minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: var(--space-4);
   align-items: start;
   padding-block: var(--space-4);
@@ -177,6 +178,7 @@
 }
 .learning-videos_body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   color: var(--muted-foreground);
   & p {
