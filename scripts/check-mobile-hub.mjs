@@ -20,7 +20,7 @@ for (const link of links) {
     `Missing resource: ${link.title}`
   );
 }
-for (const id of ['read', 'copies', 'join', 'watch']) {
+for (const id of ['read', 'questions', 'copies', 'join', 'watch']) {
   assert.ok(html.includes(`id="${id}"`), `Missing navigation target: ${id}`);
 }
 assert.ok(!html.includes('aria-label="Compare layouts"'));
@@ -35,7 +35,7 @@ for (const asin of ['1906949476', '0980246970'])
   assert.match(
     html,
     new RegExp(
-      `<a[^>]+amazon\\.com/dp/${asin}\\?tag=alphabravom05-20"[^>]+rel="sponsored"[^>]*>\\s*Buy on Amazon \\(paid link\\)`
+      `<a[^>]+amazon\\.com/dp/${asin}\\?tag=alphabravom05-20"[^>]+rel="sponsored"[\\s\\S]{0,300}?Amazon \\(paid link\\)[\\s\\S]{0,300}?See price`
     ),
     `Labelled affiliate link: ${asin}`
   );

@@ -4,27 +4,19 @@
 import { Image } from 'astro:assets';
 import { IconBrandTiktok } from '@tabler/icons-react';
 import portrait from '@/assets/ayoub-portrait.jpg';
-
-interface Props {
-  /** `feature` leads a page with the portrait; `bar` is one compact row. */
-  variant?: 'feature' | 'bar';
-}
-const { variant = 'bar' } = Astro.props;
 ---
 
-<div class:list={['live-status', `live-status--${variant}`]} data-live="unknown">
-  {variant === 'feature' && (
-    <span class="live-status_portrait">
-      <Image
-        src={portrait}
-        alt=""
-        width={72}
-        height={72}
-        densities={[1, 2]}
-        loading="eager"
-      />
-    </span>
-  )}
+<div class="live-status" data-live="unknown">
+  <span class="live-status_portrait">
+    <Image
+      src={portrait}
+      alt=""
+      width={72}
+      height={72}
+      densities={[1, 2]}
+      loading="eager"
+    />
+  </span>
   <div class="live-status_text" role="status">
     <p class="live-status_title">
       <span class="live-status_dot" aria-hidden="true"></span>
@@ -99,10 +91,10 @@ const { variant = 'bar' } = Astro.props;
   @layer components {
     .live-status {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       gap: var(--space-3) var(--space-4);
-      padding: var(--space-3) var(--space-4);
+      padding: var(--space-4);
       background: var(--secondary);
       border: 1px solid var(--border);
       border-radius: var(--radius-small);
@@ -118,6 +110,7 @@ const { variant = 'bar' } = Astro.props;
       display: flex;
       align-items: baseline;
       gap: var(--space-2);
+      font-size: var(--text-lg);
       font-weight: 600;
     }
     .live-status_dot {
@@ -136,18 +129,9 @@ const { variant = 'bar' } = Astro.props;
       font-size: var(--text-small);
     }
     .live-status_action {
+      grid-column: 1 / -1;
       max-width: 100%;
       white-space: normal;
-    }
-    .live-status--feature {
-      grid-template-columns: auto minmax(0, 1fr);
-      padding: var(--space-4);
-    }
-    .live-status--feature .live-status_title {
-      font-size: var(--text-lg);
-    }
-    .live-status--feature .live-status_action {
-      grid-column: 1 / -1;
     }
     .live-status_portrait img {
       display: block;
@@ -161,16 +145,11 @@ const { variant = 'bar' } = Astro.props;
     [data-live='live'] .live-status_portrait img {
       outline-color: var(--destructive);
     }
-    @media (width < 30rem) {
-      .live-status--bar {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
     @media (width >= 40rem) {
-      .live-status--feature {
+      .live-status {
         grid-template-columns: auto minmax(0, 1fr) auto;
       }
-      .live-status--feature .live-status_action {
+      .live-status_action {
         grid-column: auto;
       }
     }

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { IconChevronDown } from '@tabler/icons-react';
 import ResourceCard from '@/components/ui/ResourceCard.astro';
+import SellerRow from '@/components/ui/SellerRow.astro';
 import cover from '@/assets/books/riyad-as-salihin.webp';
 import clearLiveCover from '@/assets/books/clear-quran-arabic-english.png';
 import haleemCover from '@/assets/books/abdel-haleem-paperback-generated.png';
@@ -24,6 +25,54 @@ function resource(icon: string) {
 // Amazon does not allow a link shortener that hides where the link goes.
 const amazon = (asin: string) =>
   `https://www.amazon.com/dp/${asin}?tag=alphabravom05-20`;
+// Prices and stock go stale: recheck every shop, then update this date.
+const pricesChecked = 'December 24, 2026';
+const hadithSellers = [
+  {
+    shop: 'Turath',
+    note: 'The publisher · in stock',
+    price: '$25.00',
+    url: resource('Scroll'),
+  },
+  {
+    shop: 'Amazon',
+    note: 'Compare before you buy',
+    paid: true,
+    url: amazon('1906949476'),
+  },
+];
+const quranSellers = [
+  {
+    shop: 'Furqaan',
+    note: 'Original seller · sold out',
+    price: '$11.95',
+    url: resource('Book'),
+  },
+  {
+    shop: 'Noorart',
+    note: 'Same paperback · in stock',
+    price: '$11.99',
+    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-paperback',
+  },
+  {
+    shop: 'Firdous Books',
+    note: 'Same paperback · in stock',
+    price: '$14.99',
+    url: 'https://firdousbooks.com/the-clear-quran-with-arabic-text-paperback/',
+  },
+  {
+    shop: 'Noorart',
+    note: 'Hardcover · in stock',
+    price: '$24.99',
+    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-hardcover',
+  },
+  {
+    shop: 'Amazon',
+    note: 'Used copies',
+    paid: true,
+    url: amazon('0980246970'),
+  },
+];
 const freeCopies = [
   {
     title: 'The Clear Quran',
@@ -72,7 +121,8 @@ const paidEditions = [
   </p>
   <p id="live-books-disclosure" class="reading-caption">
     Links marked "paid link" are affiliate links. As an Amazon Associate I earn
-    from qualifying purchases. Compare prices before you buy.
+    from qualifying purchases. Prices and stock checked {pricesChecked}, before
+    shipping. They can change.
   </p>
   <div class="reading-live-books">
     <div class="reading-feature">
@@ -98,22 +148,15 @@ const paidEditions = [
           You can also{' '}
           <a href="https://sunnah.com/riyadussalihin">
             read the collection free on Sunnah.com
-          </a>.
+          </a>
+          .
         </p>
       </div>
-      <div class="reading-actions">
-        <a class="control control-outline" href={resource('Scroll')}>
-          Buy from Turath ↗
-        </a>
-        <a
-          class="control control-outline"
-          href={amazon('1906949476')}
-          rel="sponsored"
-          aria-describedby="live-books-disclosure"
-        >
-          Buy on Amazon (paid link) ↗
-        </a>
-      </div>
+      <ul class="seller-list">
+        {hadithSellers.map((seller) => (
+          <SellerRow {...seller} />
+        ))}
+      </ul>
     </div>
     <div class="reading-feature">
       <div class="reading-cover">
@@ -136,22 +179,15 @@ const paidEditions = [
           It doesn't come spiral-bound. A print shop added mine:{' '}
           <a href="https://www.tiktok.com/@ayoubabedrabbo/video/7613504294687427870">
             see how
-          </a>.
+          </a>
+          .
         </p>
       </div>
-      <div class="reading-actions">
-        <a class="control control-outline" href={resource('Book')}>
-          Buy from Furqaan ↗
-        </a>
-        <a
-          class="control control-outline"
-          href={amazon('0980246970')}
-          rel="sponsored"
-          aria-describedby="live-books-disclosure"
-        >
-          Buy on Amazon (paid link) ↗
-        </a>
-      </div>
+      <ul class="seller-list">
+        {quranSellers.map((seller) => (
+          <SellerRow {...seller} />
+        ))}
+      </ul>
     </div>
   </div>
   <slot name="support" />
@@ -347,27 +383,23 @@ const paidEditions = [
       color: var(--muted-foreground);
       font-size: var(--text-small);
     }
-    .reading-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      padding-top: var(--space-2);
-    }
-    .reading-actions a {
-      min-width: 0;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      min-height: var(--control-height);
-      display: inline-flex;
-      align-items: center;
-      white-space: normal;
-    }
-    .reading-actions a:not(.control),
     .reading-copy a,
     .reading-expanded a {
       text-decoration: underline;
       text-underline-offset: 0.2em;
+    }
+    .seller-list {
+      align-self: start;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-small);
+      list-style: none;
+      overflow: clip;
+    }
+    .seller-list > :global(li + li) {
+      border-top: 1px solid var(--border);
     }
     .reading-links {
       margin-top: var(--space-8);
@@ -502,13 +534,8 @@ const paidEditions = [
       .reading-live-books .reading-copy > p {
         font-size: var(--text-small);
       }
-      .reading-live-books .reading-actions {
-        grid-column: 2;
-        padding-top: 0;
-        gap: var(--space-2);
-      }
-      .reading-live-books .reading-actions .control {
-        font-size: var(--text-small);
+      .seller-list {
+        grid-column: 1 / -1;
       }
       .reading-live-books .reading-book-title {
         font-size: var(--text-xl);

@@ -14,7 +14,7 @@ Live-stream viewers, seekers, and new Muslims looking for trustworthy Quran reso
 
 Help visitors find Quran resources and take a clear next step: read a translation, request an eligible free copy, find the physical edition used during Ayoub's live sessions, or continue learning. Articles and learning videos support that primary journey.
 
-The homepage journey prioritizes finding the live books, then Quran resources, then articles, with donation last.
+The homepage puts the TikTok live first: whether Ayoub is live now and how to join. The live books, Quran resources, common questions and articles follow, with donation last.
 
 ## Operating Context
 

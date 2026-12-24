@@ -2,6 +2,8 @@
 import HubPage from '@/layouts/HubPage.astro';
 import Welcome from '@/components/sections/Welcome.astro';
 import ReadingResources from '@/components/sections/ReadingResources.astro';
+import HubSection from '@/components/sections/HubSection.astro';
+import QuestionList from '@/components/sections/QuestionList.astro';
 import Basics from '@/components/sections/Basics.astro';
 import LatestArticles from '@/components/sections/LatestArticles.astro';
 import MoreLearning from '@/components/sections/MoreLearning.astro';
@@ -21,6 +23,11 @@ import '@/styles/home.css';
         <Welcome />
         <div id="read" class="hub-section">
           <ReadingResources nested />
+        </div>
+        <div id="questions">
+          <HubSection headingId="questions-title" title="Common questions">
+            <QuestionList />
+          </HubSection>
         </div>
         <Basics />
         <LatestArticles />
