@@ -34,7 +34,7 @@ The homepage is always dark (Ayoub, December 2026): `HubPage`'s `night` prop set
 `src/scripts/home-motion.ts` owns the homepage's motion, with GSAP ScrollTrigger. There are two kinds, plus a few details that happen once: a shooting star over the desert, and the last light coming up at the end.
 
 - **Arrivals play once** when they come into view and always finish, on a long ease-out. Tying an arrival to the scroll position left things half-turned where the visitor stopped, and felt rough.
-- **Full-width photos drift** with the scroll behind their words, and the far side of every arch and window shifts as the visitor scrolls or moves the mouse (`--look-x`, `--look-y`), so an opening looks deep.
+- **Full-width photos drift** with the scroll behind their words, and the far side of every arch and window shifts as the visitor scrolls or moves the mouse (`--look-x`, `--look-y`), so an opening looks deep. Keep the movement in `OneMessage` 2D: a 3D transform there put each prophet's words on a separate graphics layer, which a phone short of memory can fail to paint.
 
 The prophets' windows lighting up in order are the big moment, so keep the other arrivals quieter. No effect runs for more than five seconds on its own. Books turn in with the cover ajar and open a little on hover; keep the swing small, because a wide one covers the title beside it. Text never moves or hides, scripture never tilts, and everything sits inside the `prefers-reduced-motion: no-preference` block. CSS owns the resting pose and hover; `--ease-settle` is the shared curve.
 
