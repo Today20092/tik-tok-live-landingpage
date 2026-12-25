@@ -3,7 +3,7 @@
 // short answer, the back and its downloads.
 import { statSync } from 'node:fs';
 import { IconChevronDown, IconMaximize } from '@tabler/icons-react';
-import ArticleImageViewer from '@/components/ui/ArticleImageViewer';
+import ArticleImageViewer from '@/components/ui/ArticleImageViewer.astro';
 import { postcards } from '@/data/postcards';
 
 const folder = 'downloads/getting-to-know-islam-postcards';
@@ -36,6 +36,7 @@ const packSize = `${Math.round(statSync(`public/${folder}/${pack}`).size / 1024)
                 width="296"
                 height="440"
                 loading="lazy"
+                decoding="async"
                 alt=""
               />
               <h3>{question}</h3>
@@ -49,6 +50,7 @@ const packSize = `${Math.round(statSync(`public/${folder}/${pack}`).size / 1024)
                 width="296"
                 height="440"
                 loading="lazy"
+                decoding="async"
                 alt={`Back of the postcard: ${question}`}
               />
               <div>
@@ -84,7 +86,7 @@ const packSize = `${Math.round(statSync(`public/${folder}/${pack}`).size / 1024)
     })}
   </ul>
 </section>
-<ArticleImageViewer client:idle />
+<ArticleImageViewer />
 
 <style>
   .postcard-list {

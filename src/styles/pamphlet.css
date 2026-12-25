@@ -1,3 +1,4 @@
+@layer components {
 /* /start takes the pamphlet's print palette in light mode: deep green on ivory.
    Dark mode already uses the site's deep-green theme. */
 html:not(.dark):has(.start-page) {
@@ -474,4 +475,5 @@ html:not(.dark):has(.start-page) {
 }
 .start-page .typeset .pamphlet-faq > summary + p {
   margin-block-start: var(--space-1);
+}
 }

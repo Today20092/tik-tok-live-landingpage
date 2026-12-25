@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2?url';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SharePage from '@/components/layout/SharePage.astro';
@@ -18,12 +17,15 @@ interface Props {
   inlineSupport?: boolean;
   /** Always dark, whatever theme the visitor chose. */
   night?: boolean;
+  /** Optional list of Quran/hadith URLs referenced on this page for LinkPreviews. */
+  previewUrls?: string[];
 }
 const {
   title = 'Islam with Ayoub | Quran readings & resources',
   path = '',
   noindex = false,
   night = false,
+  previewUrls,
 } = Astro.props;
 
 const siteUrl = new URL(
@@ -96,14 +98,6 @@ const structuredData = {
       href={`${basePath}apple-touch-icon.png`}
     />
     <link rel="manifest" href={`${basePath}site.webmanifest`} />
-    {/* Headings jump when the font arrives late. */}
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={serifFont}
-      crossorigin
-    />
     {/* raw-color-ok: meta tags cannot read CSS tokens; matches dark --background. */}
     <meta name="theme-color" content="#0d2832" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -191,6 +185,41 @@ const structuredData = {
       )}
       <SiteFooter showSupport={!isArticle && !Astro.props.inlineSupport} />
     </div>
-    {(isArticle || path === 'start/') && <LinkPreviews />}
+    {(isArticle || path === 'start/') && (
+      <LinkPreviews usedUrls={previewUrls} />
+    )}
+    <script
+      is:inline
+      type="speculationrules"
+      set:html={JSON.stringify({
+        prefetch: [
+          {
+            where: {
+              and: [
+                { href_matches: '/*' },
+                { not: { href_matches: '/downloads/*' } },
+                { not: { href_matches: '/api/*' } },
+                { not: { selector_matches: '[download]' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+        prerender: [
+          {
+            where: {
+              and: [
+                { href_matches: '/*' },
+                { not: { href_matches: '/downloads/*' } },
+                { not: { href_matches: '/api/*' } },
+                { not: { href_matches: '/search/*' } },
+                { not: { selector_matches: '[download]' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
   </body>
 </html>

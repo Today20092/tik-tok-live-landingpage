@@ -114,7 +114,8 @@ const paidEditions = [
           <Image
             src={clearLiveCover}
             alt="Burgundy and gold cover of The Clear Quran with Arabic Text"
-            width={832}
+            widths={[256, 400, 560]}
+            sizes="(width >= 48rem) 12rem, 45vw"
             loading={nested ? 'lazy' : 'eager'}
           />
         </Book>

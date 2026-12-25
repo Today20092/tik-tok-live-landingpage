@@ -2,6 +2,10 @@
 // Companion page for the printed "Getting to Know Islam" pamphlet. The QR code
 // prints go.ayoubabed.xyz/islam, which points here. Content: start/StartContent.mdx.
 import HubPage from '@/layouts/HubPage.astro';
+import '@/styles/typeset.css';
+import '@/styles/articles.css';
+import '@/styles/interactions.css';
+import '@/styles/pamphlet.css';
 import PageMain from '@/components/ui/PageMain.astro';
 import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro';
 import ArticleMarginNotes from '@/components/article/ArticleMarginNotes.astro';
@@ -9,9 +13,20 @@ import ArticleContents from '@/components/article/ArticleContents.astro';
 import StartContent, { getHeadings } from '@/components/start/StartContent.mdx';
 import { groupContents } from '@/lib/contents';
 import { getCollection } from 'astro:content';
+import startSource from '@/components/start/StartContent.mdx?raw';
 import { IconArrowDown } from '@tabler/icons-react';
 // The shahada uses the shared Arabic face; articles load it via QuranVerse.
 import '@fontsource/amiri-quran/arabic-400.css';
+
+const previewUrls = [
+  ...new Set(
+    [
+      ...startSource.matchAll(
+        /https:\/\/(?:quran|sunnah)\.com\/[^\s)"'<>?#]+/g
+      ),
+    ].map((match) => match[0].replace(/\/$/, ''))
+  ),
+];
 
 const { contents } = groupContents(getHeadings());
 const videos = (await getCollection('links'))
@@ -30,6 +45,7 @@ const jumps = [
   title="Getting to Know Islam | Islam with Ayoub"
   description="Next steps after the printed pamphlet. Read the Qur'an, get common questions answered, visit a mosque, talk to a person, and learn what Muslims believe."
   path="start/"
+  previewUrls={previewUrls}
 >
   <ArticleReadingTools />
   <ArticleMarginNotes />

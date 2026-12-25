@@ -51,13 +51,14 @@ const Title = opening ? 'h1' : 'h2';
       <Image
         src={image}
         alt=""
-        widths={[480, 800, 1200, 1800]}
+        widths={[480, 640, 800, 1200, 1800]}
         sizes={
           clear
             ? '(width >= 48rem) 68vw, 150vw'
             : '(width >= 48rem) 100vw, 230vw'
         }
         loading={opening ? 'eager' : 'lazy'}
+        fetchpriority={opening ? 'high' : undefined}
         style={`object-position: ${position}`}
       />
       {star && <span class="scene_star" aria-hidden="true" />}

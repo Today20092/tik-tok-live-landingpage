@@ -1,0 +1,177 @@
+@layer components {
+.income-wellbeing-charts_figcaption {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+.income-wellbeing-charts_p {
+  margin-top: calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--muted-foreground);
+}
+.income-wellbeing-charts_p-2 {
+  margin-top: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  color: var(--muted-foreground);
+}
+.income-wellbeing-charts_div {
+  margin-top: calc(var(--spacing) * 5);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+.income-wellbeing-charts_span {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--income-life);
+}
+.income-wellbeing-charts_span-2 {
+  width: calc(var(--spacing) * 5);
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-color: currentcolor;
+}
+.income-wellbeing-charts_span-3 {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--income-affect);
+}
+.income-wellbeing-charts_span-4 {
+  width: calc(var(--spacing) * 5);
+  border-top-style: dashed;
+  border-top-width: 4px;
+  border-style: dashed;
+  border-color: currentcolor;
+}
+.income-wellbeing-charts_p-3 {
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  color: var(--muted-foreground);
+}
+.income-wellbeing-charts_p-4 {
+  margin-top: calc(var(--spacing) * 3);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--income-affect);
+}
+.income-wellbeing-charts_details {
+  margin-top: calc(var(--spacing) * 5);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+.income-wellbeing-charts_summary {
+  min-height: var(--control-height);
+  cursor: pointer;
+  padding-block: calc(var(--spacing) * 3);
+  font-weight: var(--font-weight-medium);
+}
+.income-wellbeing-charts_p-5 {
+  margin-top: calc(var(--spacing) * 3);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  color: var(--muted-foreground);
+}
+.u-text-right {
+  text-align: right;
+}
+.u-underline {
+  text-decoration-line: underline;
+}
+.table_div {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+.table_table {
+  width: 100%;
+  caption-side: bottom;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+.table_tfoot {
+  border-top-style: solid;
+  border-top-width: 1px;
+  background-color: var(--muted);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  font-weight: var(--font-weight-medium);
+  & > tr {
+    &:last-child {
+      border-bottom-style: solid;
+      border-bottom-width: 0px;
+    }
+  }
+}
+.table_tr {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--muted);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+      }
+    }
+  }
+  &:has(*[aria-expanded='true']) {
+    background-color: var(--muted);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+    }
+  }
+  &[data-state='selected'] {
+    background-color: var(--muted);
+  }
+}
+.table_th {
+  height: calc(var(--spacing) * 10);
+  padding-inline: calc(var(--spacing) * 2);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  color: var(--foreground);
+  &:has([role='checkbox']) {
+    padding-right: 0px;
+  }
+}
+.table_td {
+  padding: calc(var(--spacing) * 2);
+  vertical-align: middle;
+  white-space: nowrap;
+  &:has([role='checkbox']) {
+    padding-right: 0px;
+  }
+}
+.table_caption {
+  margin-top: calc(var(--spacing) * 4);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--muted-foreground);
+}
+.u--_tr-border-b tr {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+.u--_tr-last-child-border-0 tr:last-child {
+  border-style: solid;
+  border-width: 0px;
+}
+
+}

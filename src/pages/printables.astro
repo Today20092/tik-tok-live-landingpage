@@ -1,5 +1,6 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
+import '@/styles/typeset.css';
 import PageMain from '@/components/ui/PageMain.astro';
 import PrintBrochure from '@/components/sections/PrintBrochure.astro';
 import PrintBookmark from '@/components/sections/PrintBookmark.astro';
@@ -36,7 +37,7 @@ const base = import.meta.env.BASE_URL;
         </p>
       </div>
       <div class="lamplight">
-        <PostcardFan />
+        <PostcardFan eager />
       </div>
     </header>
     <div class="typeset print-page">
