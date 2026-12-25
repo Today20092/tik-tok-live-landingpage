@@ -22,7 +22,8 @@ const linksCollection = defineCollection({
     const text = await fs.readFile('src/content/links/links.json', 'utf-8');
     const data = JSON.parse(text);
     return data.map((item: Record<string, unknown>, index: number) => ({
-      id: `link-${index}`,
+      // Padded, because collections sort by id as text.
+      id: `link-${String(index).padStart(3, '0')}`,
       ...item,
     }));
   },
@@ -34,7 +35,7 @@ const linksCollection = defineCollection({
     url: z.string().url(),
     youtube: z.string().optional(),
     variant: z
-      .enum(['default', 'featured', 'stream-pick', 'support'])
+      .enum(['default', 'featured', 'stream-pick', 'support', 'clip'])
       .optional(),
   }),
 });

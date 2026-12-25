@@ -1,0 +1,193 @@
+---
+// Short clips that play in a dialog. YouTube loads only after a press; without
+// JavaScript each card is a plain link to the clip.
+import { Image } from 'astro:assets';
+import { IconPlayerPlay, IconX } from '@tabler/icons-react';
+import { getCollection } from 'astro:content';
+import { buttonVariants } from '@/components/ui/button';
+import '@/styles/hub.css';
+
+const clips = (await getCollection('links'))
+  .map(({ data }) => ({ ...data, id: new URL(data.url).pathname.slice(-11) }))
+  .filter((link) => link.variant === 'clip');
+---
+
+<ul class="clips" role="list">
+  {clips.map(({ id, title, description, url }) => (
+    <li>
+      <a href={url} data-clip={id} data-clip-title={title} class="clip">
+        <span class="clip_poster">
+          <Image
+            src={`https://i.ytimg.com/vi/${id}/oardefault.jpg`}
+            alt=""
+            width={360}
+            height={640}
+            widths={[192, 288, 480]}
+            sizes="(min-width: 40rem) 240px, 96px"
+            quality={60}
+            loading="lazy"
+          />
+          <span class="learning-videos_span" aria-hidden="true">
+            <span class="learning-videos_span-2">
+              <IconPlayerPlay size={22} fill="currentColor" />
+            </span>
+          </span>
+        </span>
+        <span class="clip_text">
+          <span class="clip_title">
+            <span class="sr-only">Play video: </span>
+            {title}
+          </span>
+          <span class="clip_description">{description}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog
+  id="clip-player"
+  class="dialog_content clip-player"
+  aria-labelledby="clip-player-title"
+  data-pagefind-ignore
+>
+  <div class="clip-player_body">
+    <div class="clip-player_header">
+      <h2 id="clip-player-title" class="dialog_dialogprimitive-title">
+        Video
+      </h2>
+      <form method="dialog">
+        <button
+          class={buttonVariants({ variant: 'outline', size: 'icon' })}
+          aria-label="Close video"
+        >
+          <IconX aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+    <div class="clip-player_frame" data-clip-frame></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#clip-player')!;
+  const heading = dialog.querySelector('h2')!;
+  const frame = dialog.querySelector('[data-clip-frame]')!;
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    '[data-clip]'
+  )) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      // Leave "open in a new tab" to the browser.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      const { clip, clipTitle = '' } = link.dataset;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${clip}?autoplay=1&playsinline=1&rel=0`;
+      player.title = clipTitle;
+      player.allow = 'autoplay; encrypted-media; fullscreen';
+      heading.textContent = clipTitle;
+      frame.replaceChildren(player);
+      dialog.showModal();
+    });
+  }
+  // The body fills the dialog, so a press on the dialog itself is the backdrop.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  // Removing the player stops its sound.
+  dialog.addEventListener('close', () => frame.replaceChildren());
+</script>
+
+<style>
+  @layer components {
+    .clips {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .clip {
+      display: grid;
+      grid-template-columns: min(6rem, 30%) minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: center;
+      color: var(--foreground);
+      text-decoration: none;
+      border-radius: var(--radius-small);
+    }
+    .clip_poster {
+      position: relative;
+      display: block;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border-radius: var(--radius-small);
+      background: var(--secondary);
+      box-shadow: var(--shadow-raised);
+    }
+    .clip_poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .clip_text {
+      display: grid;
+      gap: var(--space-1);
+      overflow-wrap: anywhere;
+    }
+    .clip_title {
+      font: var(--font-weight-semibold) var(--text-xl) / var(--leading-snug)
+        var(--font-serif);
+    }
+    .clip:hover .clip_title {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .clip_description {
+      color: var(--muted-foreground);
+    }
+    @media (width >= 40rem) {
+      .clips {
+        grid-template-columns: repeat(3, minmax(0, 15rem));
+        gap: var(--space-6);
+      }
+      .clip {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .clip-player {
+      /* Tall video: as large as the screen's height allows. */
+      --dialog-width: min(26rem, (90dvh - 6rem) * 9 / 16 + 2rem);
+      padding: 0;
+    }
+    .clip-player_body {
+      display: grid;
+      gap: var(--space-3);
+      padding: var(--space-4);
+    }
+    .clip-player_header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .clip-player_frame {
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border-radius: var(--radius-small);
+      background: var(--color-black);
+    }
+    .clip-player_frame :global(iframe) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+</style>
