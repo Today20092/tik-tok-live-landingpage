@@ -23,6 +23,9 @@ const EditionHeading = nested ? 'h4' : 'h3';
 // Amazon does not allow a link shortener that hides where the link goes.
 const amazon = (asin: string) =>
   `https://www.amazon.com/dp/${asin}?tag=alphabravom05-20`;
+// Noorart only counts links that carry ?ref=.
+const noorart = (product: string) =>
+  `https://noorart.com/products/${product}?ref=ayoubabedrabbo`;
 // Prices and stock go stale: recheck every shop, then update this date.
 const pricesChecked = 'December 24, 2026';
 const hadithSellers = [
@@ -42,9 +45,10 @@ const hadithSellers = [
 const quranSellers = [
   {
     shop: 'Noorart',
-    note: 'Same paperback · in stock',
+    note: 'Same paperback · ships in 3–4 weeks',
     price: '$11.99',
-    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-paperback',
+    paid: true,
+    url: noorart('the-clear-quran-arabic-english-edition-paperback'),
   },
   {
     shop: 'Firdous Books',
@@ -54,9 +58,10 @@ const quranSellers = [
   },
   {
     shop: 'Noorart',
-    note: 'Hardcover · in stock',
+    note: 'Hardcover · ships in 3–4 weeks',
     price: '$24.99',
-    url: 'https://noorart.com/products/the-clear-quran-arabic-english-edition-hardcover',
+    paid: true,
+    url: noorart('the-clear-quran-arabic-english-edition-hardcover'),
   },
   {
     shop: 'Furqaan',
@@ -82,6 +87,7 @@ const paidEditions = [
     note: 'English paperback. The translation I normally quote in articles.',
     label: 'Buy paperback (paid link)',
     url: 'https://amzn.to/4dxs7C8',
+    noorart: { price: '$12.99', url: noorart('the-quran') },
   },
   {
     title: 'The Quran · Parallel text',
@@ -182,7 +188,23 @@ const paidEditions = [
               <EditionHeading class="reading-edition-title">
                 {book.title}
               </EditionHeading>
-              <p>{book.note}</p>
+              <p>
+                {book.note}
+                {book.noorart && (
+                  <>
+                    {' '}
+                    Also {book.noorart.price} at{' '}
+                    <a
+                      href={book.noorart.url}
+                      rel="sponsored"
+                      aria-describedby="live-books-disclosure"
+                    >
+                      Noorart (paid link)
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
               <a
                 class="control control-outline"
                 href={book.url}
@@ -201,9 +223,12 @@ const paidEditions = [
     </details>
   </div>
   <p id="live-books-disclosure" class="reading-caption">
-    "Paid link" means an affiliate link: As an Amazon Associate I earn from
-    qualifying purchases. Prices and stock checked {pricesChecked}, before
-    shipping. They can change.
+    "Paid link" means an affiliate link: I may earn a commission, at no extra
+    cost to you. As an Amazon Associate I earn from qualifying purchases. Ayoub
+    Abedrabbo is a participant in the GoAffPro Affiliate Program, an affiliate
+    advertising program designed to provide a means for sites to earn
+    advertising fees by advertising and linking to the partner site. Prices and
+    stock checked {pricesChecked}, before shipping. They can change.
   </p>
 </section>
 
@@ -408,6 +433,9 @@ const paidEditions = [
       white-space: normal;
       text-decoration: none;
       align-self: stretch;
+    }
+    .reading-book p a {
+      text-decoration: underline;
     }
     @media (width < 40rem) {
       .reading-editions-grid {

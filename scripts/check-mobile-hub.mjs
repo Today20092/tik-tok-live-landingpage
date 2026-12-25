@@ -42,6 +42,23 @@ for (const asin of ['1906949476', '0980246970'])
     ),
     `Labelled affiliate link: ${asin}`
   );
+for (const product of [
+  'the-clear-quran-arabic-english-edition-paperback',
+  'the-clear-quran-arabic-english-edition-hardcover',
+  'the-quran',
+])
+  assert.match(
+    html,
+    new RegExp(
+      `<a[^>]+noorart\\.com/products/${product}\\?ref=ayoubabedrabbo"[^>]+rel="sponsored"[^>]*>[\\s\\S]{0,200}?Noorart\\s+\\(paid link\\)`
+    ),
+    `Labelled affiliate link: ${product}`
+  );
+assert.match(
+  html,
+  /Ayoub\s+Abedrabbo is a participant in the GoAffPro Affiliate Program/,
+  'Noorart program disclosure'
+);
 assert.ok(
   html.includes('As an Amazon Associate I earn'),
   'Affiliate disclosure'
