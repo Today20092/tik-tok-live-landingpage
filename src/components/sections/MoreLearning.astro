@@ -6,6 +6,7 @@ import {
 } from '@tabler/icons-react';
 import { getCollection } from 'astro:content';
 import HubSection from './HubSection.astro';
+import ShortClips from './ShortClips.astro';
 import LearningVideos from '@/components/ui/LearningVideos.astro';
 
 const youtube = 'https://go.alphabravomedia.co/islam-youtube';
@@ -15,6 +16,13 @@ const videos = (await getCollection('links'))
 ---
 
 <HubSection headingId="more-learning-title" title="More ways to learn">
+  <section id="clips" class="learning-group" aria-labelledby="clips-title">
+    <h3 id="clips-title" class="learning-group-title">Short reminders</h3>
+    <div class="live-help">
+      <p>A verse or a hadith from Ayoub, about 30 seconds each.</p>
+      <ShortClips />
+    </div>
+  </section>
   <section id="join" class="learning-group" aria-labelledby="join-title">
     <h3 id="join-title" class="learning-group-title">
       Live sessions & recordings
