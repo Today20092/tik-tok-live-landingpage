@@ -1,6 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import HubPage from '@/layouts/HubPage.astro';
+import '@/styles/typeset.css';
+import '@/styles/articles.css';
+import '@/styles/interactions.css';
 import PageMain from '@/components/ui/PageMain.astro';
 import { buttonVariants } from '@/components/ui/button';
 import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro';
@@ -48,6 +51,15 @@ const pageTitle =
   article.id === 'about-me'
     ? 'About Ayoub and Islam | Islam with Ayoub'
     : `${article.data.title} | Islam with Ayoub`;
+const previewUrls = [
+  ...new Set(
+    [
+      ...(article.body ?? '').matchAll(
+        /https:\/\/(?:quran|sunnah)\.com\/[^\s)"'<>?#]+/g
+      ),
+    ].map((match) => match[0].replace(/\/$/, ''))
+  ),
+];
 ---
 
 <HubPage
@@ -58,6 +70,7 @@ const pageTitle =
   publishedTime={article.data.date.toISOString()}
   image={article.data.cover?.src}
   imageAlt={article.data.cover?.alt}
+  previewUrls={previewUrls}
 >
   <ArticleReadingTools />
   <ArticleMarginNotes />

@@ -86,6 +86,9 @@ export async function windowLight(box: HTMLElement) {
   await image.decode();
   // Decodes off the main thread, so the page keeps scrolling meanwhile.
   const picture = await createImageBitmap(image);
+  // Yield between decode, shader link, and texture upload to avoid a long frame.
+  const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+  await yieldFrame();
 
   const program = gl.createProgram();
   for (const [type, source] of [
@@ -98,7 +101,11 @@ export async function windowLight(box: HTMLElement) {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    picture.close();
+    return;
+  }
+  await yieldFrame();
   gl.useProgram(program);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);

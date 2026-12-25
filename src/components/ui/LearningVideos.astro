@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { IconArrowUpRight, IconPlayerPlay } from '@tabler/icons-react';
 import type { CollectionEntry } from 'astro:content';
+import '@/styles/hub.css';
 interface Props {
   videos: CollectionEntry<'links'>['data'][];
   /** inline: quiet list rows for article pages; default: hub cards. */

@@ -36,21 +36,40 @@
       );
     headingLink?.closest('li')?.setAttribute('data-margin-notes-heading', '');
     let pending = false;
+    const lastTops = new Array<string>(notes.length).fill('');
+    let lastMinHeight = '';
     const positionNotes = () => {
       pending = false;
       const wide = getComputedStyle(footnotes).position === 'absolute';
       let bottom = 0;
       if (wide) {
+        // Batch all DOM reads before any writes to avoid layout thrashing.
         const top = article.getBoundingClientRect().top;
         const gap = parseFloat(getComputedStyle(page).columnGap);
+        const anchorTops = anchors.map(
+          (anchor) => anchor?.getBoundingClientRect().top ?? top
+        );
+        const noteHeights = notes.map(
+          (note) => note.getBoundingClientRect().height
+        );
+        const offsets = notes.map((_, index) => {
+          const offset = Math.max(bottom, anchorTops[index] - top);
+          bottom = offset + noteHeights[index] + gap;
+          return `${offset}px`;
+        });
+        // Write only values that changed.
         notes.forEach((note, index) => {
-          const anchorTop = anchors[index]?.getBoundingClientRect().top ?? top;
-          const offset = Math.max(bottom, anchorTop - top);
-          note.style.setProperty('--note-top', `${offset}px`);
-          bottom = offset + note.getBoundingClientRect().height + gap;
+          if (offsets[index] !== lastTops[index]) {
+            note.style.setProperty('--note-top', offsets[index]);
+            lastTops[index] = offsets[index];
+          }
         });
       }
-      article.style.minHeight = wide ? `${bottom}px` : '';
+      const nextMinHeight = wide ? `${bottom}px` : '';
+      if (nextMinHeight !== lastMinHeight) {
+        article.style.minHeight = nextMinHeight;
+        lastMinHeight = nextMinHeight;
+      }
     };
     const schedule = () => {
       if (pending) return;
@@ -79,7 +98,8 @@
       article.style.minHeight = '';
     });
     window.addEventListener('afterprint', schedule);
-    positionNotes();
+    // Defer initial layout pass until after first paint to avoid blocking FCP.
+    schedule();
     // Honor incoming footnote links after fonts and images settle the margin.
     if (window.location.hash) {
       window.addEventListener(

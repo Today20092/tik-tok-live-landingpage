@@ -19,10 +19,7 @@ try {
     await page.goto(
       `${process.env.TEST_BASE_URL || 'http://127.0.0.1:4321'}/search/?q=Islam`
     );
-    await page
-      .locator('astro-island[component-export="default"]:not([ssr])')
-      .first()
-      .waitFor();
+    await page.locator('#site-search-input').waitFor({ state: 'visible' });
     const input = page.getByRole('searchbox', {
       name: 'Search articles and resources',
     });

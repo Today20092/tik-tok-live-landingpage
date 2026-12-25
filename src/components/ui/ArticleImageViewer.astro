@@ -1,0 +1,257 @@
+---
+import { IconX, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
+import { buttonVariants } from '@/components/ui/button';
+import '@/styles/interactions.css';
+---
+
+<dialog
+  id="article-image-viewer"
+  data-pagefind-ignore
+  aria-labelledby="article-image-viewer-title"
+  aria-describedby="article-image-viewer-description"
+  class="dialog_content article-image-viewer_dialogcontent"
+  closedby="any"
+>
+  <div class="article-image-viewer_header">
+    <div class="dialog_div">
+      <h2
+        id="article-image-viewer-title"
+        class="dialog_dialogprimitive-title"
+      >
+        Enlarged image
+      </h2>
+      <p
+        id="article-image-viewer-description"
+        class="dialog_dialogprimitive-description"
+      >
+        Tap the image to zoom. Move your pointer or drag to explore; tap again
+        to zoom out.
+      </p>
+    </div>
+    <button
+      type="button"
+      data-viewer-close
+      class={buttonVariants({
+        variant: 'outline',
+        size: 'icon',
+        className: 'article-image-viewer_close',
+      })}
+      aria-label="Close enlarged image"
+    >
+      <IconX aria-hidden="true" />
+    </button>
+  </div>
+  <div class="article-image-viewer_canvas" data-viewer-canvas>
+    <button
+      type="button"
+      data-viewer-zoom
+      aria-label="Zoom into image"
+      aria-pressed="false"
+      class="article-image-viewer_zoom article-image-viewer_zoom-idle"
+      hidden
+    >
+      <span data-viewer-stage></span>
+      <span aria-hidden="true" class="article-image-viewer_zoom-icon">
+        <span data-viewer-icon-in>
+          <IconZoomIn size={20} aria-hidden="true" />
+        </span>
+        <span data-viewer-icon-out hidden>
+          <IconZoomOut size={20} aria-hidden="true" />
+        </span>
+      </span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(
+    '#article-image-viewer'
+  );
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>(
+    '[data-viewer-close]'
+  );
+  const zoomBtn =
+    dialog?.querySelector<HTMLButtonElement>('[data-viewer-zoom]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-viewer-stage]');
+  const iconIn = dialog?.querySelector<HTMLElement>('[data-viewer-icon-in]');
+  const iconOut = dialog?.querySelector<HTMLElement>('[data-viewer-icon-out]');
+
+  if (dialog && closeBtn && zoomBtn && stage && iconIn && iconOut) {
+    let zoomed = false;
+    let point = { x: 50, y: 50 };
+    let pointerStart = { x: 0, y: 0 };
+    let targetEl: HTMLElement | null = null;
+
+    const applyTransform = () => {
+      if (!targetEl) return;
+      targetEl.style.transform = zoomed ? 'scale(2.5)' : 'scale(1)';
+      targetEl.style.transformOrigin = `${point.x}% ${point.y}%`;
+    };
+
+    const setZoom = (next: boolean) => {
+      zoomed = next;
+      zoomBtn.setAttribute(
+        'aria-label',
+        zoomed ? 'Zoom out of image' : 'Zoom into image'
+      );
+      zoomBtn.setAttribute('aria-pressed', String(zoomed));
+      zoomBtn.classList.toggle('article-image-viewer_zoom-active', zoomed);
+      zoomBtn.classList.toggle('article-image-viewer_zoom-idle', !zoomed);
+      iconIn.toggleAttribute('hidden', zoomed);
+      iconOut.toggleAttribute('hidden', !zoomed);
+      applyTransform();
+    };
+
+    const makeImg = (src: string, alt: string) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      img.draggable = false;
+      img.className = 'article-image-viewer_image';
+      return img;
+    };
+
+    const openViewer = (data: {
+      src: string;
+      alt: string;
+      back?: { src: string; alt: string };
+    }) => {
+      stage.replaceChildren();
+      point = { x: 50, y: 50 };
+      if (data.back) {
+        const pair = document.createElement('span');
+        pair.className = 'article-image-viewer_pair';
+        pair.append(
+          makeImg(data.src, data.alt),
+          makeImg(data.back.src, data.back.alt)
+        );
+        stage.append(pair);
+        targetEl = pair;
+      } else {
+        const img = makeImg(data.src, data.alt);
+        stage.append(img);
+        targetEl = img;
+      }
+      zoomBtn.hidden = false;
+      setZoom(false);
+      if (!dialog.open) dialog.showModal();
+    };
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      stage.replaceChildren();
+      targetEl = null;
+      zoomBtn.hidden = true;
+      setZoom(false);
+    });
+    dialog.addEventListener('click', (event) => {
+      // shortcut: backdrop-click fallback for browsers without closedby; drop once Safari ships it.
+      if (
+        'closedBy' in HTMLDialogElement.prototype ||
+        event.target !== dialog
+      )
+        return;
+      const rect = dialog.getBoundingClientRect();
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      )
+        dialog.close();
+    });
+
+    zoomBtn.addEventListener('click', (event) => {
+      if (event.detail === 0) setZoom(!zoomed);
+    });
+    zoomBtn.addEventListener('pointerdown', (event) => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+      zoomBtn.setPointerCapture(event.pointerId);
+    });
+    zoomBtn.addEventListener('pointermove', (event) => {
+      if (!zoomed) return;
+      const rect = zoomBtn.getBoundingClientRect();
+      point = {
+        x: Math.max(
+          0,
+          Math.min(100, ((event.clientX - rect.left) / rect.width) * 100)
+        ),
+        y: Math.max(
+          0,
+          Math.min(100, ((event.clientY - rect.top) / rect.height) * 100)
+        ),
+      };
+      applyTransform();
+    });
+    zoomBtn.addEventListener('pointerup', (event) => {
+      if (
+        Math.hypot(
+          event.clientX - pointerStart.x,
+          event.clientY - pointerStart.y
+        ) > 8
+      )
+        return;
+      const rect = zoomBtn.getBoundingClientRect();
+      point = {
+        x: ((event.clientX - rect.left) / rect.width) * 100,
+        y: ((event.clientY - rect.top) / rect.height) * 100,
+      };
+      setZoom(!zoomed);
+    });
+    zoomBtn.addEventListener('keydown', (event) => {
+      const deltas: Record<string, [number, number]> = {
+        ArrowLeft: [-10, 0],
+        ArrowRight: [10, 0],
+        ArrowUp: [0, -10],
+        ArrowDown: [0, 10],
+      };
+      const delta = deltas[event.key];
+      if (!zoomed || !delta) return;
+      event.preventDefault();
+      point = {
+        x: Math.max(0, Math.min(100, point.x + delta[0])),
+        y: Math.max(0, Math.min(100, point.y + delta[1])),
+      };
+      applyTransform();
+    });
+
+    document
+      .querySelectorAll<HTMLImageElement>(
+        '#article-body img, [data-article-image]'
+      )
+      .forEach((img) => {
+        if (img.closest('a, button')) return;
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'article-image-trigger';
+        trigger.setAttribute(
+          'aria-label',
+          `Enlarge image: ${img.alt || 'Article image'}`
+        );
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        img.before(trigger);
+        trigger.append(img);
+        trigger.addEventListener('click', () => {
+          openViewer({ src: img.currentSrc || img.src, alt: img.alt });
+        });
+      });
+
+    // Buttons elsewhere (e.g. postcards) open the viewer with data-viewer-src/-alt.
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>(
+        '[data-viewer-src]'
+      );
+      if (!button) return;
+      openViewer({
+        src: button.dataset.viewerSrc!,
+        alt: button.dataset.viewerAlt ?? '',
+        back: button.dataset.viewerBack
+          ? {
+              src: button.dataset.viewerBack,
+              alt: button.dataset.viewerBackAlt ?? '',
+            }
+          : undefined,
+      });
+    });
+  }
+</script>

@@ -1,8 +1,12 @@
 ---
 // One printable on /printables: front/back previews and the print PDF.
 // PrintGuide holds the printing steps and print shop settings.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
 interface Preview {
   src: string;
+  image?: ImageMetadata;
   width: number;
   height: number;
   alt: string;
@@ -17,6 +21,8 @@ interface Props {
 const { id, title, previews, download } = Astro.props;
 // Tall previews (bookmarks) get narrow columns so they stay short.
 const tall = previews.every((p) => p.height > p.width * 1.5);
+const widths = tall ? [160, 288] : [360, 640, 960];
+const sizes = tall ? '7rem' : '(width >= 48rem) 28rem, 45vw';
 ---
 
 <section class="print-item" aria-labelledby={id}>
@@ -24,19 +30,31 @@ const tall = previews.every((p) => p.height > p.width * 1.5);
   <slot />
 
   <div class:list={['print-previews', { 'is-tall': tall }]} data-not-typeset>
-    {previews.map((p, i) => (
+    {previews.map((p) => (
       <figure>
         <a
           href={p.src}
           aria-label={`Open full-size preview: ${p.caption.toLowerCase()}`}
         >
-          <img
-            src={p.src}
-            width={p.width}
-            height={p.height}
-            loading={i ? 'lazy' : undefined}
-            alt={p.alt}
-          />
+          {p.image ? (
+            <Image
+              src={p.image}
+              widths={widths}
+              sizes={sizes}
+              loading="lazy"
+              decoding="async"
+              alt={p.alt}
+            />
+          ) : (
+            <img
+              src={p.src}
+              width={p.width}
+              height={p.height}
+              loading="lazy"
+              decoding="async"
+              alt={p.alt}
+            />
+          )}
         </a>
         <figcaption>{p.caption}</figcaption>
       </figure>
