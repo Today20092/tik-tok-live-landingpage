@@ -59,8 +59,6 @@ for (const path of pages) {
           () => getComputedStyle(document.documentElement).fontSize
         )
       ).toBe(size === '200%' ? '32px' : '16px');
-      // The fallback font can be wider, so a slow font load fails the test.
-      await page.evaluate(() => document.fonts.ready);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth)
       ).toBeLessThanOrEqual(320);

@@ -132,12 +132,16 @@ html:not(.dark):has(.start-page) {
    Deep green comes from --primary; terracotta (--highlight) marks shapes only. */
 .pamphlet-figure {
   margin: var(--space-8) 0;
-  padding: var(--space-5);
+  /* Slimmer edges once enlarged text needs the room. */
+  padding: min(var(--space-5), 7vw);
+  container-type: inline-size;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
   color: var(--card-foreground);
   font-size: var(--text-main);
+  /* Lets a long word break instead of widening the page at large text sizes. */
+  overflow-wrap: anywhere;
   line-height: 1.5;
 }
 .pamphlet-figure ol,
@@ -269,6 +273,12 @@ html:not(.dark):has(.start-page) {
   gap: var(--space-1);
   padding-left: var(--space-8);
   counter-increment: pillar;
+}
+/* Enlarged text on a small phone: the number moves above the words. */
+@container (width < 8rem) {
+  .pamphlet-pillars li {
+    padding: var(--space-8) 0 0;
+  }
 }
 .pamphlet-pillars li::before {
   content: counter(pillar);
