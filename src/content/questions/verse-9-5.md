@@ -1,6 +1,6 @@
 ---
 question: "What does Qur’an 9:5 command?"
-people: 1
+people: 2
 kind: "misconception"
 topic: "Qur'an 9:5"
 icon: "Book2"
