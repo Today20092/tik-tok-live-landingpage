@@ -107,6 +107,7 @@
   --muted: var(--paper-100);
   --muted-foreground: var(--paper-700);
   --accent: var(--night-50);
+  --accent-foreground: var(--night-900);
   --destructive: oklch(0.5003 0.1821 29.5);
   --border: var(--night-100);
   --input: var(--night-450);
@@ -138,6 +139,7 @@
   --muted: var(--night-750);
   --muted-foreground: var(--paper-300);
   --accent: var(--night-600);
+  --accent-foreground: var(--paper-150);
   --border: var(--night-500);
   --input: var(--night-400);
   --ring: var(--lamp);

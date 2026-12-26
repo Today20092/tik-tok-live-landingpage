@@ -24,7 +24,7 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 
 ## Runtime and verification
 
-- Astro 7 static site, React 19 islands, plain CSS with shared tokens, Tabler icons, GSAP on the homepage, and Astro Content Layer collections.
+- Astro 7 static site, React 19 islands, plain CSS with shared tokens plus Tailwind v4 for new components, Tabler icons, GSAP on the homepage, and Astro Content Layer collections.
 - Use the pinned pnpm version. Run `pnpm verify` before a pull request: types, lint, build, content checks and page tests. `pnpm dev` and `pnpm preview` serve the site. Do not create an npm lockfile.
 - Never launch Microsoft Edge: each launch makes a failed Windows sign-in on Ayoub's PC, and ten lock the account. Look at pages through the Browse MCP (Helium). `pnpm test:pages` uses Playwright's own headless browser: `pnpm exec playwright install chromium --only-shell` once per Playwright version.
 - `pnpm check` runs `tsrs` (the Rust port of TypeScript 7.1), which reads `.astro` files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json`. It replaced `astro check` in December 2026 after both found the same 117 planted errors. Keep the `typescript` 6 package: `typescript-eslint` needs it.

@@ -1,0 +1,608 @@
+---
+// What people raise on the lives and under the videos, each with its answer.
+// The most asked come first, in order; the rest are grouped by what they are about.
+import { getCollection, render } from 'astro:content';
+import { createElement } from 'react';
+import { Image } from 'astro:assets';
+import * as tabler from '@tabler/icons-react';
+import {
+  IconArrowRight,
+  IconArrowUpRight,
+  IconBook2,
+  IconHelp,
+  IconQuote,
+  IconSchool,
+} from '@tabler/icons-react';
+import Book from '@/components/ui/Book.astro';
+import { Badge } from '@/components/ui/badge';
+
+import { BarList } from '@/components/charts/bar-list';
+import quranCover from '@/assets/books/clear-quran-arabic-english.png';
+import riyadCover from '@/assets/books/riyad-as-salihin.webp';
+import CopyButton from '@/components/start/CopyButton.astro';
+
+const base = import.meta.env.BASE_URL;
+const icons = tabler as unknown as Record<string, typeof IconHelp | undefined>;
+// The two books of the lives, shown as covers where an answer names them.
+const books = {
+  quran: {
+    cover: quranCover,
+    alt: 'Burgundy and gold cover of The Clear Quran with Arabic Text',
+    title: 'The Clear Quran',
+    by: 'Translated by Dr. Mustafa Khattab',
+    spine: '--book-clear',
+  },
+  riyad: {
+    cover: riyadCover,
+    alt: 'Cover of Riyad as-Salihin, abridged and annotated',
+    title: 'Riyad as-Salihin',
+    by: 'Imam an-Nawawi',
+    spine: '--book-hadith',
+  },
+};
+const entries = (await getCollection('questions'))
+  .filter((entry) => entry.body?.trim())
+  .sort((a, b) => b.data.people - a.data.people);
+const rows = await Promise.all(
+  entries.map(async (entry) => ({
+    id: entry.id,
+    ...entry.data,
+    Content: (await render(entry)).Content,
+    Icon: icons[`Icon${entry.data.icon}`] ?? IconHelp,
+    url: new URL(`${base}questions/#${entry.id}`, Astro.site ?? Astro.url).href,
+  }))
+);
+const kinds = {
+  misconception: 'Common misunderstandings',
+  ruling: 'What Islam allows',
+  question: 'Faith and practice',
+};
+// What an answer rests on, in the order a reader trusts it.
+const sourceKinds = [
+  { kind: 'quran', title: "Qur'an", Mark: IconBook2 },
+  { kind: 'hadith', title: 'Hadith', Mark: IconQuote },
+  { kind: 'other', title: 'Scholars and other sources', Mark: IconSchool },
+] as const;
+const once = rows.filter((row) => row.people === 1);
+const most = rows.filter((row) => row.people > 1);
+const groups = [
+  {
+    id: 'most-asked',
+    title: 'Most asked',
+    list: most,
+    ranked: true,
+  },
+  ...Object.entries(kinds).map(([kind, title]) => ({
+    id: kind,
+    title,
+    list: once.filter((row) => row.kind === kind),
+    ranked: false,
+  })),
+].filter((group) => group.list.length);
+// The badge wraps and grows with large text instead of clipping.
+const badge = 'h-auto text-sm font-normal whitespace-normal';
+---
+
+<section class="ranking-chart" aria-labelledby="at-a-glance">
+  <h2 id="at-a-glance">How many people asked</h2>
+  <BarList
+    aria-label="The most asked questions, by people who asked"
+    sortOrder="none"
+    className="grid-cols-[minmax(0,1fr)] gap-1"
+    data={most.slice(0, 6).map((row) => ({
+      key: row.id,
+      name: row.topic,
+      value: row.people,
+      href: `#${row.id}`,
+      icon: createElement(row.Icon, { 'aria-hidden': true, stroke: 1.75 }),
+    }))}
+  />
+</section>
+
+<nav class="ranking-jump" aria-label="Sections of this page">
+  {groups.map(({ id, title }) => (
+    <a href={`#${id}`}>{title}</a>
+  ))}
+</nav>
+
+{groups.map(({ id, title, list, ranked }) => (
+  <section class="ranking" aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    {!ranked && id === groups[1]?.id && (
+      <p class="ranking_lede">
+        One person has asked each of the questions below so far.
+      </p>
+    )}
+    <ol class:list={['ranking_list', { 'ranking_list--plain': !ranked }]}>
+      {list.map((row, index) => {
+        const { Content, Icon } = row;
+        return (
+          <li class:list={{ 'ranking_item--top': ranked && index < 3 }}>
+            <details id={row.id}>
+              <summary>
+                {ranked && (
+                  <span class="ranking_place" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                )}
+                {!ranked && (
+                  <span class="ranking_icon" aria-hidden="true">
+                    <Icon size={20} stroke={1.75} />
+                  </span>
+                )}
+                <div class="ranking_head">
+                  <h3 class="ranking_question">{row.question}</h3>
+                  {ranked && (
+                    <span class="ranking_meta">
+                      <span>
+                        <b>{row.people}</b> people asked
+                      </span>
+                      <Badge variant="secondary" className={badge}>
+                        <Icon aria-hidden="true" stroke={1.75} />
+                        {kinds[row.kind]}
+                      </Badge>
+                    </span>
+                  )}
+                </div>
+              </summary>
+              <div class="ranking_answer">
+                {row.books && (
+                  <div class="ranking_books lamplight">
+                    {row.books.map((key) => (
+                      <figure>
+                        <div
+                          class:list={[
+                            'ranking_cover',
+                            `ranking_cover--${key}`,
+                          ]}
+                        >
+                          <Book spine={books[key].spine}>
+                            <Image
+                              src={books[key].cover}
+                              alt={books[key].alt}
+                              widths={[192, 384]}
+                              sizes="8rem"
+                            />
+                          </Book>
+                        </div>
+                        <figcaption>
+                          <b>{books[key].title}</b>
+                          <span>{books[key].by}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+                <div class="typeset">
+                  <Content />
+                </div>
+                {row.sources && (
+                  <section class="ranking_sources" aria-label="Sources">
+                    <h4>Sources</h4>
+                    {sourceKinds.map(({ kind, title, Mark }) => {
+                      const list = row.sources!.filter((s) => s.kind === kind);
+                      return (
+                        list.length > 0 && (
+                          <div class="ranking_source-group">
+                            <h5>
+                              <Mark
+                                size={18}
+                                stroke={1.75}
+                                aria-hidden="true"
+                              />
+                              {title}
+                            </h5>
+                            <ul
+                              class:list={{ ranking_chips: kind !== 'other' }}
+                            >
+                              {list.map((source) => (
+                                <li>
+                                  <a href={source.url}>
+                                    {source.label}
+                                    {kind === 'other' && (
+                                      <IconArrowUpRight
+                                        size={16}
+                                        stroke={1.75}
+                                        aria-hidden="true"
+                                      />
+                                    )}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                            {kind === 'quran' && (
+                              <p>Translation by M. A. S. Abdel Haleem.</p>
+                            )}
+                          </div>
+                        )
+                      );
+                    })}
+                  </section>
+                )}
+                <div class="ranking_actions">
+                  <CopyButton text={row.url} label="Copy link to this answer" />
+                  {row.link && (
+                    <a href={`${base}${row.link}`}>
+                      {row.link.startsWith('articles/')
+                        ? 'Read the full article'
+                        : 'More on the start page'}
+                      <IconArrowRight size={18} stroke={2} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </details>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+))}
+
+<script>
+  // Browsers scroll to a linked <details> but leave it closed.
+  function openLinked() {
+    const linked = document.getElementById(location.hash.slice(1));
+    if (linked instanceof HTMLDetailsElement) linked.open = true;
+  }
+  openLinked();
+  addEventListener('hashchange', openLinked);
+</script>
+
+<style>
+  @layer components {
+    .ranking-chart {
+      max-width: 46rem;
+      margin-top: var(--space-6);
+    }
+    .ranking-chart h2 {
+      margin: 0 0 var(--space-2);
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+      font-weight: 600;
+    }
+    .ranking-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-5);
+      margin-top: var(--space-6);
+      padding-block: var(--space-2);
+      max-width: 46rem;
+      border-block: 1px solid var(--border);
+    }
+    .ranking-jump a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--control-height);
+      color: var(--foreground);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 0.3em;
+    }
+    .ranking {
+      margin-top: var(--space-8);
+      max-width: 46rem;
+      interpolate-size: allow-keywords;
+    }
+    .ranking + .ranking {
+      margin-top: calc(var(--space-8) * 1.5);
+    }
+    .ranking h2 {
+      margin: 0 0 var(--space-3);
+      font: 600 var(--heading-2) / 1.25 var(--font-serif);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      scroll-margin-top: var(--space-8);
+    }
+    .ranking_lede {
+      margin: calc(var(--space-2) * -1) 0 var(--space-3);
+      color: var(--muted-foreground);
+    }
+    .ranking_list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .ranking_list > li {
+      border-bottom: 1px solid var(--border);
+    }
+    .ranking details {
+      scroll-margin-top: var(--space-4);
+    }
+    /* One row: place, question, and the open or close mark. The whole row is the button. */
+    .ranking summary {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+      column-gap: var(--space-3);
+      align-items: start;
+      padding-block: var(--space-4);
+      cursor: pointer;
+      list-style: none;
+    }
+    .ranking_list--plain summary {
+      align-items: center;
+      padding-block: var(--space-3);
+    }
+    /* Each question's own mark, so the eye can find it again. */
+    .ranking_icon {
+      display: grid;
+      place-items: center;
+      inline-size: 2.5rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--primary);
+    }
+    /* An open question becomes one lit panel: question, answer and sources together. */
+    .ranking_list > li:has(> details[open]) {
+      margin-block: var(--space-3);
+      margin-inline: calc(var(--space-4) * -1);
+      padding-inline: var(--space-4);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-raised);
+      border-bottom-color: transparent;
+    }
+    .ranking_books {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-bottom: var(--space-5);
+      padding-block: var(--space-4) var(--space-2);
+    }
+    .ranking_books figure {
+      inline-size: 7rem;
+      margin: 0;
+    }
+    .ranking_books figcaption {
+      display: grid;
+      gap: 0.125rem;
+      margin-top: var(--space-5);
+      font-size: var(--text-small);
+      line-height: 1.35;
+    }
+    .ranking_books figcaption span {
+      color: var(--muted-foreground);
+    }
+    /* The artwork files have empty margins; show only the cover, with the
+       numbers ReadingResources uses. */
+    .ranking_cover :global(img) {
+      position: absolute;
+      max-width: none;
+      object-fit: cover;
+    }
+    .ranking_cover--quran :global(img) {
+      width: 131.44%;
+      height: 140.07%;
+      left: -15.8%;
+      top: -20.09%;
+    }
+    .ranking_cover--riyad :global(img) {
+      width: 170.89%;
+      height: 114.16%;
+      left: -32.91%;
+      top: -5.07%;
+    }
+    /* Sources: a short, sorted list to tap, not a paragraph to read. */
+    .ranking_sources {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+    .ranking_sources h4 {
+      margin: 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .ranking_source-group {
+      margin-top: var(--space-4);
+    }
+    .ranking_source-group h5 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-2);
+      font-size: var(--text-main);
+      font-weight: 600;
+    }
+    .ranking_source-group h5 :global(svg) {
+      color: var(--primary);
+    }
+    .ranking_source-group ul {
+      display: grid;
+      gap: var(--space-1);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ranking_source-group ul.ranking_chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .ranking_source-group a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      min-height: 2rem;
+      color: var(--foreground);
+      font-size: var(--text-small);
+      text-decoration: underline;
+      text-decoration-color: var(--input);
+      text-underline-offset: 0.2em;
+      overflow-wrap: anywhere;
+    }
+    /* A long title wraps as text, with its arrow after the last word. */
+    .ranking_source-group ul:not(.ranking_chips) a {
+      display: inline;
+      line-height: 2;
+    }
+    .ranking_source-group ul:not(.ranking_chips) a :global(svg) {
+      margin-inline-start: var(--space-1);
+      display: inline-block;
+      vertical-align: -0.15em;
+    }
+    .ranking_chips a {
+      padding-inline: var(--space-3);
+      border: 1px solid var(--input);
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+    }
+    .ranking_source-group a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .ranking_source-group p {
+      margin: var(--space-2) 0 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .ranking summary::-webkit-details-marker {
+      display: none;
+    }
+    .ranking summary::after {
+      content: '+';
+      grid-column: -2;
+      color: var(--primary);
+      font-size: var(--text-2xl);
+      line-height: 1.2;
+      text-align: end;
+    }
+    .ranking details[open] > summary::after {
+      content: '−';
+    }
+    @media (hover: hover) {
+      .ranking summary:hover .ranking_question {
+        text-decoration: underline;
+        text-decoration-color: var(--primary);
+        text-underline-offset: 0.2em;
+      }
+    }
+    /* The place is the loudest thing after the question: it is what "ranking" means. */
+    .ranking_place {
+      color: var(--muted-foreground);
+      font: 600 var(--text-2xl) / 1.2 var(--font-serif);
+      font-variant-numeric: tabular-nums;
+    }
+    .ranking_item--top .ranking_place {
+      color: var(--primary);
+      font-size: var(--text-4xl);
+      line-height: 1;
+    }
+    .ranking_question {
+      margin: 0;
+      font: 600 var(--text-xl) / var(--leading-snug) var(--font-serif);
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+    .ranking_list--plain .ranking_question {
+      font-size: var(--text-large);
+    }
+    .ranking_meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      overflow-wrap: anywhere;
+      gap: var(--space-1) var(--space-3);
+      margin-top: var(--space-2);
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
+    }
+    .ranking_meta b {
+      color: var(--foreground);
+      font-size: var(--text-main);
+    }
+    /* The answer lines up with its question and keeps a reading width. */
+    .ranking_answer {
+      max-width: 34rem;
+      margin-inline-start: calc(2.5rem + var(--space-3));
+      padding-bottom: var(--space-5);
+    }
+    .ranking_answer .typeset {
+      line-height: 1.65;
+    }
+    /* The first paragraph is the answer; the rest backs it up. */
+    .ranking_answer .typeset > :global(p:first-child) {
+      font-size: var(--text-large);
+    }
+    .ranking_answer .typeset > :global(:first-child) {
+      margin-top: 0;
+    }
+    .ranking_actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-5);
+      margin-top: var(--space-5);
+    }
+    .ranking_actions > a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      min-height: var(--control-height);
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    /* On a narrow or enlarged screen the answer takes the full width. */
+    @media (width < 30rem) {
+      .ranking_answer {
+        margin-inline-start: 0;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ranking details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 350ms cubic-bezier(0.16, 1, 0.3, 1),
+          content-visibility 350ms allow-discrete;
+      }
+      .ranking details[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+
+  /* Outside the layer: these restyle the bar list's Tailwind classes, and
+     the utilities layer wins over the components layer. */
+  /* Icon and topic on one line, the bar as a line under the topic on its own
+     track, so a short bar never cuts through the icon. */
+  .ranking-chart :global([data-slot='bar-list'] a) {
+    --bar-start: 1.75rem;
+    height: var(--control-height);
+    padding-inline: 0;
+    padding-bottom: var(--space-2);
+    border-radius: 0;
+    background: linear-gradient(var(--border), var(--border)) no-repeat
+      var(--bar-start) 100% / calc(100% - var(--bar-start)) 0.25rem;
+    font-size: var(--text-main);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .ranking-chart :global([data-slot='bar-list'] a > span[aria-hidden]) {
+    inset-block: auto 0;
+    inset-inline-start: var(--bar-start);
+    max-width: calc(100% - var(--bar-start));
+    height: 0.25rem;
+    border-radius: 0;
+    background: var(--primary);
+  }
+  .ranking-chart :global([data-slot='bar-list'] a svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+  }
+  .ranking-chart :global([data-slot='bar-list'] li > span) {
+    min-width: 2ch;
+    font-size: var(--text-main);
+    text-align: end;
+  }
+</style>

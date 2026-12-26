@@ -8,7 +8,7 @@ This project is a static site built using a modern web development stack:
 
 - **[Astro](https://astro.build/)** (v7) - The blazing-fast web framework for content-driven websites.
 - **[React](https://react.dev/)** (v19) - For interactive UI components.
-- **Plain CSS** with shared design tokens (see [the design system](docs/design-system.md)).
+- **Plain CSS and Tailwind v4** on shared design tokens (see [the design system](docs/design-system.md)).
 - **Vite** - For fast bundling and development.
 
 The site features a beautiful dynamic design with an authentic Islamic geometric background (12-pointed star/dodecagram pattern), smooth theme toggling (Light/Dark mode), and beautifully styled interactive cards for links and YouTube embeds.

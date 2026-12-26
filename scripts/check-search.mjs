@@ -17,6 +17,7 @@ for (const page of pages) {
   assert.ok(
     page.url === '/' ||
       page.url === '/start/' ||
+      page.url === '/questions/' ||
       page.url.startsWith('/articles/'),
     `Unexpected indexed page: ${page.url}`
   );
