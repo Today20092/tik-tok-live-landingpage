@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL;
 
 <HubPage
   title="Search Quran resources | Islam with Ayoub"
-  description="Search Ayoub's Quran articles, reading notes, live session resources, and learning links to find a useful place to begin."
+  description="Search Ayoub's questions about Islam, Quran articles, reading notes and learning links to find a useful place to begin."
   path="search/"
   noindex
 >
@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
       <header class="u-pb-7">
         <h1 class="page-title">Search the site</h1>
         <p class="search_p">
-          Find words and phrases in articles and reading resources.
+          Find words and phrases in questions, articles and reading resources.
         </p>
       </header>
       {import.meta.env.DEV ? (
@@ -129,6 +129,15 @@ const base = import.meta.env.BASE_URL;
         </a>
         <a href={`${base}#books`} class="control control-ghost">
           Books from the live
+        </a>
+        <a href={`${base}questions/`} class="control control-outline">
+          See what people ask
+        </a>
+        <a
+          href="mailto:salam@ourjamaah.org?subject=A%20question%20about%20Islam"
+          class="control control-outline"
+        >
+          Email me a question
         </a>
       </nav>
     </div>
