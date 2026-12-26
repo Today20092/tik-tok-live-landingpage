@@ -1,0 +1,119 @@
+---
+import HubPage from '@/layouts/HubPage.astro';
+import '@/styles/typeset.css';
+import PageMain from '@/components/ui/PageMain.astro';
+import Scene from '@/components/ui/Scene.astro';
+import bookStand from '@/assets/photos/book-stand.jpg';
+import QuestionRanking from '@/components/sections/QuestionRanking.astro';
+import { getCollection } from 'astro:content';
+import counts from '@/data/live-questions.json';
+
+const base = import.meta.env.BASE_URL;
+const questions = await getCollection('questions');
+const updated = new Date(`${counts.updated}T12:00:00`).toLocaleDateString(
+  'en-US',
+  { month: 'long', day: 'numeric', year: 'numeric' }
+);
+---
+
+<HubPage
+  title="What People Ask Me About Islam: Questions From My TikTok Lives"
+  description="Every question viewers raise on Ayoub's TikTok lives and videos about Islam, each with a short sourced answer. The most asked come first."
+  path="questions/"
+>
+  <PageMain data-pagefind-body="">
+    <Scene
+      opening
+      clear
+      headingId="questions-title"
+      image={bookStand}
+      position="60% 50%"
+      title="What people ask me about Islam"
+      description="Every question from my TikTok lives and videos, each with a short answer and its sources."
+    />
+    <div class="asked-opening">
+      <p class="asked-note">
+        {questions.length} questions from {counts.lives} lives. Updated{' '}
+        {updated}.
+      </p>
+      <p class="asked-note">
+        I am not a scholar. Each answer quotes the Qur'an, hadith or named
+        scholars, so you can check it yourself.
+      </p>
+    </div>
+
+    <QuestionRanking />
+
+    <section class="asked-next" aria-labelledby="ask-yours">
+      <h2 id="ask-yours">Ask your question</h2>
+      <p>Ask it on a live or send it to me, and it joins this list.</p>
+      <div class="asked-actions">
+        <a
+          href={`${base}start/#talk-to-someone`}
+          class="control control-primary"
+        >
+          Ask me your question
+        </a>
+        <a
+          href={`${base}start/#questions-people-ask`}
+          class="control control-outline"
+        >
+          Common questions about Islam
+        </a>
+      </div>
+    </section>
+  </PageMain>
+</HubPage>
+
+<script>
+  // scripts/book-light.ts lights the photo; the photo stays if it cannot.
+  const photo = document.querySelector<HTMLElement>('.scene_photo');
+  if (photo)
+    import('@/scripts/book-light')
+      .then(({ bookLight }) => bookLight(photo))
+      .catch(() => {});
+</script>
+
+<style>
+  @layer components {
+    :global(.scene_photo > canvas) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: light-arrives 1.2s ease-out;
+    }
+    @keyframes light-arrives {
+      from {
+        opacity: 0;
+      }
+    }
+    .asked-opening > p {
+      max-width: 38rem;
+      margin: var(--space-3) 0 0;
+      font-size: var(--text-large);
+    }
+    .asked-opening > .asked-note {
+      color: var(--muted-foreground);
+      font-size: var(--text-main);
+    }
+    .asked-opening > .asked-note + .asked-note {
+      margin-top: var(--space-1);
+    }
+    .asked-next {
+      margin-block: var(--space-8);
+    }
+    .asked-next h2 {
+      margin: 0;
+      font: 600 var(--heading-2) / 1.25 var(--font-serif);
+    }
+    .asked-next p {
+      margin: var(--space-2) 0 var(--space-4);
+    }
+    .asked-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+  }
+</style>

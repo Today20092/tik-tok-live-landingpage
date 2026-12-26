@@ -30,6 +30,7 @@ for (const [path, activeHref, activeKind] of pages) {
     [
       'Home',
       'Getting to know Islam',
+      'Questions',
       'Articles',
       'Printables',
       'About Ayoub',
@@ -42,6 +43,7 @@ for (const [path, activeHref, activeKind] of pages) {
     [
       '/',
       '/start/',
+      '/questions/',
       '/articles/',
       '/printables/',
       '/articles/about-me/',

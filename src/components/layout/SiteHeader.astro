@@ -18,6 +18,11 @@ const links = [
     active: current === 'start',
   },
   {
+    label: 'Questions',
+    path: 'questions/',
+    active: current === 'questions',
+  },
+  {
     label: 'Articles',
     path: 'articles/',
     active:
@@ -67,7 +72,7 @@ const links = [
           }
           class:list={[
             'site-header_link',
-            active ? 'site-header_link-current' : 'text-muted',
+            active ? 'site-header_link-current' : 'text-muted-foreground',
           ]}
         >
           {label}
@@ -98,7 +103,7 @@ const links = [
               }
               class:list={[
                 'site-header_link',
-                active ? 'site-header_link-current' : 'text-muted',
+                active ? 'site-header_link-current' : 'text-muted-foreground',
               ]}
             >
               {label}
@@ -141,7 +146,7 @@ const links = [
     .site-header_menu {
       display: none;
     }
-    @media (width < 48rem) {
+    @media (width < 68rem) {
       .site-header {
         padding-top: var(--space-2);
       }
