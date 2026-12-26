@@ -8,7 +8,6 @@ import QuestionRanking from '@/components/sections/QuestionRanking.astro';
 import { getCollection } from 'astro:content';
 import counts from '@/data/live-questions.json';
 
-const base = import.meta.env.BASE_URL;
 const questions = await getCollection('questions');
 const updated = new Date(`${counts.updated}T12:00:00`).toLocaleDateString(
   'en-US',
@@ -49,18 +48,25 @@ const updated = new Date(`${counts.updated}T12:00:00`).toLocaleDateString(
       <p>Ask it on a live or send it to me, and it joins this list.</p>
       <div class="asked-actions">
         <a
-          href={`${base}start/#talk-to-someone`}
+          href="mailto:salam@ourjamaah.org?subject=A%20question%20about%20Islam"
           class="control control-primary"
         >
-          Ask me your question
+          Email me your question
         </a>
         <a
-          href={`${base}start/#questions-people-ask`}
+          href="https://go.alphabravomedia.co/islam-tiktok"
           class="control control-outline"
         >
-          Common questions about Islam
+          Message me on TikTok
         </a>
       </div>
+      <p class="asked-address">
+        The address is{' '}
+        <a href="mailto:salam@ourjamaah.org?subject=A%20question%20about%20Islam">
+          salam@ourjamaah.org
+        </a>
+        .
+      </p>
     </section>
   </PageMain>
 </HubPage>
@@ -109,6 +115,11 @@ const updated = new Date(`${counts.updated}T12:00:00`).toLocaleDateString(
     }
     .asked-next p {
       margin: var(--space-2) 0 var(--space-4);
+    }
+    .asked-next .asked-address {
+      margin: var(--space-3) 0 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
     }
     .asked-actions {
       display: flex;

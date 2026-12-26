@@ -84,6 +84,7 @@ Before any styling, colour, theme or layout change, read [the design system](doc
 - Keep component CSS in the components layer. Keep one source of truth for shared styles and show supported variants on the development reference page.
 - Verify changes on all consuming pages in both themes, at narrow widths, with enlarged text, and with keyboard focus.
 - Aim for the look the design system describes: an evening scene with large pictures, few words, real depth and smooth motion.
+- Give the means on the spot (the owner's rule, 2026-12-26). When a line invites the visitor to ask, contact, download or buy, put the email link (`salam@ourjamaah.org`), the TikTok link, the file or the shop link right there. Never send them to another page or section to choose again, and label a link by what the tap does ("Email this page", "Watch on TikTok: ...").
 
 ## SEO And Audit Notes
 

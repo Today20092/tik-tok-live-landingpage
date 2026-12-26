@@ -85,6 +85,7 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
 
 <section class="ranking-chart" aria-labelledby="at-a-glance">
   <h2 id="at-a-glance">How many people asked</h2>
+  <p class="ranking-chart_hint">Tap a question to read its answer.</p>
   <BarList
     aria-label="The most asked questions, by people who asked"
     sortOrder="none"
@@ -103,6 +104,7 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
   {groups.map(({ id, title }) => (
     <a href={`#${id}`}>{title}</a>
   ))}
+  <a href="#ask-yours">Ask your question</a>
 </nav>
 
 {groups.map(({ id, title, list, ranked }) => (
@@ -131,7 +133,9 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
                   </span>
                 )}
                 <div class="ranking_head">
-                  <h3 class="ranking_question">{row.question}</h3>
+                  <h3 id={`q-${row.id}`} class="ranking_question">
+                    {row.question}
+                  </h3>
                   {ranked && (
                     <span class="ranking_meta">
                       <span>
@@ -199,13 +203,16 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
                                 <li>
                                   <a href={source.url}>
                                     {source.label}
-                                    {kind === 'other' && (
-                                      <IconArrowUpRight
-                                        size={16}
-                                        stroke={1.75}
-                                        aria-hidden="true"
-                                      />
-                                    )}
+                                    {kind === 'other' &&
+                                      !source.url.startsWith(
+                                        'https://islam.ayoubabed.xyz/'
+                                      ) && (
+                                        <IconArrowUpRight
+                                          size={16}
+                                          stroke={1.75}
+                                          aria-hidden="true"
+                                        />
+                                      )}
                                   </a>
                                 </li>
                               ))}
@@ -221,7 +228,8 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
                 )}
                 <div class="ranking_actions">
                   <CopyButton text={row.url} label="Copy link to this answer" />
-                  {row.link && (
+                  {/* A start-page link would repeat the whole answer. */}
+                  {row.link && !row.link.startsWith('start/#') && (
                     <a href={`${base}${row.link}`}>
                       {row.link.startsWith('articles/')
                         ? 'Read the full article'
@@ -241,12 +249,19 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
 
 <script>
   // Browsers scroll to a linked <details> but leave it closed.
-  function openLinked() {
-    const linked = document.getElementById(location.hash.slice(1));
-    if (linked instanceof HTMLDetailsElement) linked.open = true;
+  function openLinked(hash = location.hash) {
+    const linked = document.getElementById(hash.slice(1))?.closest('details');
+    if (linked) linked.open = true;
   }
   openLinked();
-  addEventListener('hashchange', openLinked);
+  addEventListener('hashchange', () => openLinked());
+  // A second tap on the same link changes no hash, so a closed row needs this.
+  document.addEventListener('click', ({ target }) => {
+    const link = (target as Element).closest(
+      ':is(.ranking-chart, .ranking-jump, .ranking) a[href^="#"]'
+    );
+    if (link) openLinked(link.getAttribute('href')!);
+  });
 </script>
 
 <style>
@@ -260,6 +275,11 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
       color: var(--muted-foreground);
       font-size: var(--text-small);
       font-weight: 600;
+    }
+    .ranking-chart_hint {
+      margin: 0 0 var(--space-2);
+      color: var(--muted-foreground);
+      font-size: var(--text-small);
     }
     .ranking-jump {
       display: flex;
