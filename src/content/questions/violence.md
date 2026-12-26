@@ -1,6 +1,6 @@
 ---
 question: "Is Islam a violent religion?"
-people: 2
+people: 3
 kind: "misconception"
 topic: "Violence"
 icon: "Swords"
