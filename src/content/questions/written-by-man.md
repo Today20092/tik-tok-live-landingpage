@@ -1,6 +1,6 @@
 ---
 question: "Was the Qur’an written by a man?"
-people: 1
+people: 2
 kind: "misconception"
 topic: "Who wrote the Qur'an"
 icon: "Pencil"

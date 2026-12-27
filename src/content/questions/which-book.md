@@ -1,6 +1,6 @@
 ---
 question: "Which book are you reading, and where can I get it?"
-people: 53
+people: 55
 kind: "question"
 topic: "The books I read"
 icon: "Books"

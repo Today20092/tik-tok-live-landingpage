@@ -1,6 +1,6 @@
 ---
 question: "Does Islam see women as worth less than men?"
-people: 2
+people: 3
 kind: "misconception"
 topic: "Women's worth"
 icon: "Woman"
