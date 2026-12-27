@@ -122,6 +122,10 @@ const links = [
     menu.addEventListener('beforetoggle', () => {
       menu.style.top = `${button.getBoundingClientRect().bottom + 4}px`;
     });
+    // A same-page link doesn't reload, so close the menu ourselves.
+    menu.addEventListener('click', ({ target }) => {
+      if ((target as Element).closest('a')) menu.hidePopover();
+    });
   } else if (menu && button) {
     // Fallback without the Popover API: toggle the menu with hidden.
     menu.removeAttribute('popover');
@@ -130,6 +134,11 @@ const links = [
     button.addEventListener('click', () => {
       menu.hidden = !menu.hidden;
       button.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    menu.addEventListener('click', ({ target }) => {
+      if (!(target as Element).closest('a')) return;
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
     });
   }
 </script>

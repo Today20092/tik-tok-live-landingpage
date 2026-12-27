@@ -76,9 +76,12 @@ import portrait from '@/assets/ayoub-portrait.jpg';
         : 'https://go.alphabravomedia.co/islam-tiktok';
     }
     const end = document.querySelector<HTMLAnchorElement>('[data-live-end] a');
-    if (end && live) {
-      end.href = 'https://www.tiktok.com/@ayoubabedrabbo/live';
-      end.textContent = 'Join the live';
+    if (end) {
+      end.href = live
+        ? 'https://www.tiktok.com/@ayoubabedrabbo/live'
+        : 'https://go.alphabravomedia.co/islam-tiktok';
+      // Only the label: the arrow after it stays.
+      end.firstChild!.textContent = live ? 'Join the live' : 'Follow on TikTok';
     }
   }
 
