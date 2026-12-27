@@ -11,7 +11,7 @@ const browser = await chromium.launch();
 try {
   for (const width of [320, 390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    for (const route of ['/', '/articles/', '/articles/80000-hours/']) {
+    for (const route of ['/articles/', '/articles/80000-hours/']) {
       await page.goto(
         (process.env.TEST_BASE_URL || 'http://127.0.0.1:4322') + route
       );

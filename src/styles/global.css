@@ -1,35 +1,62 @@
-@import './typeset.css';
-@import './lumos/index.css';
-@import './lumos/migrated.css' layer(components);
-@import './lumos/hub.css' layer(components);
-@import './lumos/articles.css' layer(components);
-@import './lumos/interactions.css' layer(components);
-@import './lumos/search.css' layer(components);
-@import './lumos/variants.css' layer(components);
-@import './lumos/shared.css' layer(components);
-@import './lumos/pamphlet.css' layer(components);
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './fonts.css';
+@import './tokens.css' layer(base);
+@import './base.css' layer(base);
+@import './shared.css' layer(components);
+@import './site-frame.css' layer(components);
+/* No Tailwind reset: base.css is the reset. Only src/ is scanned for classes. */
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
 
-:root {
+/* The dark theme is a class on <html>, not the device setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind names for the values in tokens.css. Its own palette is switched off,
+   so a class can only use the site's colours. */
+@theme {
+  --color-*: initial;
+}
+@theme inline {
+  --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-chart-1: var(--primary);
+  --font-heading: var(--font-serif);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 }
 
-.typeset-article {
-  --typeset-font-body: var(--font-sans);
-  --typeset-font-heading: var(--font-heading);
-  --typeset-font-mono: var(--font-mono);
-  --typeset-size: clamp(1rem, 0.875rem + 0.5vw, 1.125rem);
-  --typeset-leading: 1.8;
-  --typeset-flow: 1.4em;
-}
-
 html {
   scroll-behavior: smooth;
+}
+/* Pages melt into each other, and the header stays in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 body {
   margin: 0;

@@ -17,6 +17,9 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const url = base + '/printables/';
 await page.goto(url, { waitUntil: 'networkidle' });
+// The viewer starts when the browser is idle, which can be after the network is.
+await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+await page.waitForTimeout(300);
 
 const cards = page.locator('.postcard-list details');
 assert.equal(await cards.count(), 16);

@@ -11,7 +11,6 @@ const linkIcons = [
   'Kofi',
   'Mail',
   'PackageOpen',
-  'PencilLine',
   'Play',
   'Scroll',
   'Youtube',
@@ -23,7 +22,8 @@ const linksCollection = defineCollection({
     const text = await fs.readFile('src/content/links/links.json', 'utf-8');
     const data = JSON.parse(text);
     return data.map((item: Record<string, unknown>, index: number) => ({
-      id: `link-${index}`,
+      // Padded, because collections sort by id as text.
+      id: `link-${String(index).padStart(3, '0')}`,
       ...item,
     }));
   },
@@ -35,7 +35,7 @@ const linksCollection = defineCollection({
     url: z.string().url(),
     youtube: z.string().optional(),
     variant: z
-      .enum(['default', 'featured', 'stream-pick', 'support'])
+      .enum(['default', 'featured', 'stream-pick', 'support', 'clip'])
       .optional(),
   }),
 });
@@ -59,4 +59,31 @@ export const collections = {
     }),
   }),
   links: linksCollection,
+  // What people raise on the lives. Written by questions.py in the video
+  // workspace (hyperframes/projects/tiktok-live-clips): never edit by hand.
+  questions: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/questions' }),
+    schema: z.object({
+      question: z.string().min(1),
+      people: z.number().int().positive(),
+      kind: z.enum(['question', 'misconception', 'ruling']),
+      // A few words for the chart, and a Tabler icon name without "Icon".
+      topic: z.string().min(1),
+      icon: z.string().min(1),
+      // Covers shown with the answer: keys of the books in QuestionRanking.
+      books: z.array(z.enum(['quran', 'riyad'])).optional(),
+      // What the answer rests on, shown as links under it.
+      sources: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            url: z.url(),
+            kind: z.enum(['quran', 'hadith', 'other']),
+          })
+        )
+        .optional(),
+      // An answer the site already has, as a path under the site root.
+      link: z.string().optional(),
+    }),
+  }),
 };

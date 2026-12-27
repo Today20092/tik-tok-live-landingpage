@@ -1,0 +1,121 @@
+---
+// An article's arch: two doors of geometric pattern with light behind them.
+// They come ajar when the article is pointed at or pressed, and stand open on the
+// article itself. It keeps the same pattern and
+// transition name on every page, so it glides from a list into the article.
+import { getCollection } from 'astro:content';
+import rosettes from '@/assets/patterns/rosettes.svg?url';
+import tenfold from '@/assets/patterns/tenfold.svg?url';
+import twelvefold from '@/assets/patterns/twelvefold.svg?url';
+
+interface Props {
+  id: string;
+  /** The visitor is inside the article: the doors open once and stay open. */
+  open?: boolean;
+}
+const { id, open = false } = Astro.props;
+const published = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((article) => article.id);
+const looks = [
+  { pattern: twelvefold, tile: '--pattern-deep' },
+  { pattern: rosettes, tile: '--pattern-clay' },
+  { pattern: tenfold, tile: '--pattern-ink' },
+];
+const { pattern, tile } = looks[Math.max(published.indexOf(id), 0) % 3];
+---
+
+<span
+  class:list={['article-cover niche', { 'article-cover--open': open }]}
+  style={`--pattern: url("${pattern}"); --tile: var(${tile}); view-transition-name: cover-${id}`}
+  aria-hidden="true"
+>
+  <span class="article-cover_tile arch">
+    <span class="article-cover_door"></span>
+    <span class="article-cover_door"></span>
+  </span>
+</span>
+
+<style>
+  @layer components {
+    .article-cover {
+      aspect-ratio: 1;
+    }
+    .article-cover_tile {
+      position: absolute;
+      inset: 5% 5% 0;
+      overflow: clip;
+      perspective: 24rem;
+      /* The lit room behind the doors. */
+      background: radial-gradient(
+        circle at 50% 75%,
+        var(--paper-0),
+        var(--lamp) 45%,
+        color-mix(in oklab, var(--lamp) 55%, var(--night))
+      );
+    }
+    .article-cover_door {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50.2%;
+      overflow: clip;
+      background: var(--tile);
+      box-shadow: inset -1px 0 var(--shade-contact);
+      transform-origin: 0 50%;
+      transform: rotateY(var(--swing, 0deg));
+      transition: transform 700ms var(--ease-settle);
+    }
+    .article-cover_door + .article-cover_door {
+      inset: 0 0 0 auto;
+      transform-origin: 100% 50%;
+      transform: rotateY(calc(-1 * var(--swing, 0deg)));
+    }
+    /* One pattern across both doors: each shows its half. */
+    .article-cover_door::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 200%;
+      background: var(--lamp);
+      mask: var(--pattern) center / max(5.5rem, 50%);
+      transform: translate3d(
+          calc(var(--look-x, 0) * 4%),
+          calc(var(--look-y, 0) * 4%),
+          0
+        )
+        scale(1.1);
+      opacity: 0.75;
+    }
+    .article-cover_door + .article-cover_door::before {
+      inset: 0 0 0 auto;
+    }
+    @media (hover: hover) {
+      :global(a:hover) > .article-cover,
+      :global(.article-list_item:hover) .article-cover {
+        --swing: 38deg;
+      }
+    }
+    :global(a:is(:active, :focus-visible)) > .article-cover,
+    :global(.article-list_item:is(:active, :focus-within)) .article-cover {
+      --swing: 38deg;
+    }
+    .article-cover--open {
+      --swing: 68deg;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .article-cover--open .article-cover_door {
+        animation: door-opens 2.2s var(--ease-settle) backwards;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .article-cover_door {
+        transition: none;
+      }
+    }
+    @keyframes door-opens {
+      from {
+        transform: rotateY(0deg);
+      }
+    }
+  }
+</style>

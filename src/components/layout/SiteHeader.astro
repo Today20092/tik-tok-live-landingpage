@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import portrait from '@/assets/ayoub-portrait.jpg';
 import ThemeControl from './ThemeControl.astro';
+// Pages with a fixed theme leave the control out.
+const { themeControl = true } = Astro.props as { themeControl?: boolean };
 const base = import.meta.env.BASE_URL;
 const current = Astro.url.pathname.slice(base.length).replace(/\/$/, '');
 const links = [
@@ -14,6 +16,11 @@ const links = [
     label: 'Getting to know Islam',
     path: 'start/',
     active: current === 'start',
+  },
+  {
+    label: 'Questions',
+    path: 'questions/',
+    active: current === 'questions',
   },
   {
     label: 'Articles',
@@ -33,6 +40,8 @@ const links = [
     active: current === 'articles/about-me',
   },
   { label: 'Search', path: 'search/', active: current === 'search' },
+  // The homepage section says what support is for before Ko-fi opens.
+  { label: 'Support', path: '#support', active: false },
 ];
 ---
 
@@ -63,7 +72,7 @@ const links = [
           }
           class:list={[
             'site-header_link',
-            active ? 'site-header_link-current' : 'text-muted',
+            active ? 'site-header_link-current' : 'text-muted-foreground',
           ]}
         >
           {label}
@@ -71,7 +80,7 @@ const links = [
       ))}
     </nav>
     <div class="site-header_tools">
-      <ThemeControl />
+      {themeControl && <ThemeControl />}
       <div class="site-header_menu">
         <button
           type="button"
@@ -94,7 +103,7 @@ const links = [
               }
               class:list={[
                 'site-header_link',
-                active ? 'site-header_link-current' : 'text-muted',
+                active ? 'site-header_link-current' : 'text-muted-foreground',
               ]}
             >
               {label}
@@ -113,6 +122,10 @@ const links = [
     menu.addEventListener('beforetoggle', () => {
       menu.style.top = `${button.getBoundingClientRect().bottom + 4}px`;
     });
+    // A same-page link doesn't reload, so close the menu ourselves.
+    menu.addEventListener('click', ({ target }) => {
+      if ((target as Element).closest('a')) menu.hidePopover();
+    });
   } else if (menu && button) {
     // Fallback without the Popover API: toggle the menu with hidden.
     menu.removeAttribute('popover');
@@ -121,6 +134,11 @@ const links = [
     button.addEventListener('click', () => {
       menu.hidden = !menu.hidden;
       button.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    menu.addEventListener('click', ({ target }) => {
+      if (!(target as Element).closest('a')) return;
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
     });
   }
 </script>
@@ -137,7 +155,7 @@ const links = [
     .site-header_menu {
       display: none;
     }
-    @media (width < 48rem) {
+    @media (width < 68rem) {
       .site-header {
         padding-top: var(--space-2);
       }

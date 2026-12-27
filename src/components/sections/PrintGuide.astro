@@ -1,15 +1,18 @@
 ---
 // How to print the files anywhere: the one place for paper, size, folding and
 // print shop settings.
+const downloads = `${import.meta.env.BASE_URL}downloads`;
 const artwork = `${import.meta.env.BASE_URL}downloads/getting-to-know-islam/getting-to-know-islam`;
 ---
 
 <section aria-labelledby="print-guide">
   <h2 id="print-guide">Print these where you live</h2>
   <p>
-    You can print these in any city, and the QR codes work anywhere. Use the
-    brochure file above to print at home. Take the postcards and bookmark to a
-    print shop.
+    You can print these in any city, and the QR codes work anywhere.{' '}
+    <a href={`${artwork}-us-letter.pdf`} download>
+      Download the brochure (PDF)
+    </a>{' '}
+    to print at home. Take the postcards and bookmark to a print shop.
   </p>
 
   <h3>Print the brochure at home</h3>
@@ -49,12 +52,24 @@ const artwork = `${import.meta.env.BASE_URL}downloads/getting-to-know-islam/gett
     <li>
       <strong>Postcards:</strong> 4 × 6 inches. Each PDF page is 4.1 × 6.1
       inches with bleed.{' '}
-      <a href="#getting-to-know-islam-postcards">Get the postcard files</a>.
+      <a
+        href={`${downloads}/getting-to-know-islam-postcards/getting-to-know-islam-postcards.zip`}
+        download
+      >
+        Download all 16 postcards (ZIP)
+      </a>
+      .
     </li>
     <li>
       <strong>Bookmark:</strong> 2 × 7 inches, 16 pt. premium matte or 14 pt.
       uncoated. Matte reads without glare.{' '}
-      <a href="#read-the-quran-bookmark">Get the bookmark file</a>.
+      <a
+        href={`${downloads}/read-the-quran-bookmark/read-the-quran-bookmark-print.pdf`}
+        download
+      >
+        Download the bookmark (PDF)
+      </a>
+      .
     </li>
   </ul>
   <p>

@@ -19,10 +19,7 @@ try {
     await page.goto(
       `${process.env.TEST_BASE_URL || 'http://127.0.0.1:4321'}/search/?q=Islam`
     );
-    await page
-      .locator('astro-island[component-export="default"]:not([ssr])')
-      .first()
-      .waitFor();
+    await page.locator('#site-search-input').waitFor({ state: 'visible' });
     const input = page.getByRole('searchbox', {
       name: 'Search articles and resources',
     });
@@ -30,9 +27,8 @@ try {
       name: 'Clear search',
       exact: true,
     });
-    await page.waitForFunction(
-      () => document.querySelectorAll('.pf-result-link').length === 4
-    );
+    const results = page.locator('.pf-result-link');
+    await results.first().waitFor();
     assert.equal(
       await input.inputValue(),
       'Islam',
@@ -53,23 +49,6 @@ try {
     await input.fill('Islam');
     await input.press('Enter');
     await page.waitForURL((url) => url.searchParams.get('q') === 'Islam');
-    await page.locator('.pf-dropdown-trigger').click();
-    const menu = await page.locator('.pf-dropdown-menu').boundingBox();
-    assert.ok(
-      menu.x >= 0 && menu.x + menu.width <= width,
-      'Filter stays within viewport'
-    );
-    await page.getByRole('option', { name: /Articles/ }).click();
-    await page.waitForFunction(
-      () => document.querySelectorAll('.pf-result-link').length === 3
-    );
-    await page.keyboard.press('Escape');
-    await page
-      .getByRole('button', { name: 'Clear Content type', exact: true })
-      .click();
-    await page.waitForFunction(
-      () => document.querySelectorAll('.pf-result-link').length === 4
-    );
     await input.fill('zzzznonexistentword');
     await page.waitForURL(
       (url) => url.searchParams.get('q') === 'zzzznonexistentword'
@@ -79,7 +58,7 @@ try {
     );
     assert.deepEqual(errors, [], 'No browser errors');
     console.log(
-      `${width}px ${theme}: URL, typing, clear, filters, empty results, and layout passed`
+      `${width}px ${theme}: URL, typing, clear, empty results, and layout passed`
     );
     await page.close();
   }

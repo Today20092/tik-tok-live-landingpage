@@ -1,11 +1,12 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import '@/styles/typeset.css';
+import PageMain from '@/components/ui/PageMain.astro';
 import PrintBrochure from '@/components/sections/PrintBrochure.astro';
 import PrintBookmark from '@/components/sections/PrintBookmark.astro';
 import PrintPostcards from '@/components/sections/PrintPostcards.astro';
 import PrintGuide from '@/components/sections/PrintGuide.astro';
+import PostcardFan from '@/components/ui/PostcardFan.astro';
 import SupportCard from '@/components/ui/SupportCard.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -19,27 +20,25 @@ const base = import.meta.env.BASE_URL;
   path="printables/"
   inlineSupport
 >
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="small"
-    gap="0"
-    class="page-section"
-  >
-    <Heading tag="h1" class="page-title">
-      Free Islamic printables
-    </Heading>
+  <PageMain>
+    <header class="print-opening">
+      <div>
+        <h1 class="page-title">Free Islamic printables</h1>
+        <p>
+          Download free English PDFs for dawah tables and conversations about
+          Islam, then <a href="#print-guide">print them where you live</a>.
+        </p>
+        <p>
+          These materials and our community dawah tables are moving to{' '}
+          <a href="https://ourjamaah.org">Our Jamaah</a>, a volunteer-run
+          project bringing Muslims together.
+        </p>
+      </div>
+      <div class="lamplight">
+        <PostcardFan eager />
+      </div>
+    </header>
     <div class="typeset print-page">
-      <p>
-        Download free English PDFs for dawah tables and conversations about
-        Islam, then <a href="#print-guide">print them where you live</a>.
-      </p>
-      <p>
-        These materials and our community dawah tables are moving to{' '}
-        <a href="https://ourjamaah.org">Our Jamaah</a>, a volunteer-run project
-        bringing Muslims together.
-      </p>
-
       <PrintBrochure />
       <PrintBookmark />
       <PrintPostcards />
@@ -49,7 +48,11 @@ const base = import.meta.env.BASE_URL;
         <h2 id="printables-feedback">Suggestions and requests</h2>
         <p>
           Spotted a mistake, have a concern, or want a printable that isn't here
-          yet? Send me a message on{' '}
+          yet? Email me at{' '}
+          <a href="mailto:salam@ourjamaah.org?subject=Printables">
+            salam@ourjamaah.org
+          </a>{' '}
+          or message me on{' '}
           <a href="https://go.alphabravomedia.co/islam-tiktok">TikTok</a> and
           I'll fix or update the materials, in sha Allah.
         </p>
@@ -66,7 +69,7 @@ const base = import.meta.env.BASE_URL;
         </div>
       </section>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <style>
@@ -75,5 +78,29 @@ const base = import.meta.env.BASE_URL;
   }
   .print-support {
     margin-top: var(--space-4);
+  }
+</style>
+
+<style>
+  @layer components {
+    .print-opening {
+      display: grid;
+      align-items: center;
+      gap: var(--space-8);
+      padding-block: var(--space-6) 3.5rem;
+    }
+    .print-opening p {
+      max-width: 34rem;
+      margin: var(--space-4) 0 0;
+    }
+    .print-opening a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    @media (width >= 48rem) {
+      .print-opening {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
   }
 </style>

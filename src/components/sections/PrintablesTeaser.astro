@@ -1,4 +1,6 @@
 ---
+import { IconPrinter } from '@tabler/icons-react';
+import PostcardFan from '@/components/ui/PostcardFan.astro';
 import HubSection from './HubSection.astro';
 const base = import.meta.env.BASE_URL;
 ---
@@ -8,15 +10,43 @@ const base = import.meta.env.BASE_URL;
   headingClass="section-title pocket-hub_articles-title"
   title="Free Islamic printables"
 >
-  <div class="live-help">
-    <p>
-      Free dawah tabling materials: the Getting to Know Islam pamphlet,
-      postcards, and a Quran bookmark to print and share.
-    </p>
-    <div>
-      <a href={`${base}printables/`} class="control control-outline">
-        Browse printables
+  <div class="printables-teaser lamplight">
+    <PostcardFan />
+    <div class="printables-teaser_text">
+      <p>Postcards, a pamphlet and a Quran bookmark to print and share.</p>
+      <a href={`${base}printables/`} class="control control-primary">
+        <IconPrinter size={18} aria-hidden="true" /> Browse printables
       </a>
     </div>
   </div>
 </HubSection>
+
+<style>
+  @layer components {
+    .printables-teaser {
+      display: grid;
+      align-items: center;
+      gap: var(--space-6);
+      padding-block: var(--space-6);
+    }
+    .printables-teaser_text {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-4);
+    }
+    .printables-teaser_text p {
+      margin: 0;
+      font-size: var(--text-lg);
+    }
+    .printables-teaser_text a {
+      max-width: 100%;
+      white-space: normal;
+    }
+    @media (width >= 48rem) {
+      .printables-teaser {
+        grid-template-columns: 1.1fr 1fr;
+        padding-block: var(--space-8);
+      }
+    }
+  }
+</style>

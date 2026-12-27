@@ -2,8 +2,15 @@
 import verses from '@/data/quran-verses.json';
 import hadith from '@/data/hadith.json';
 
-const entries = Object.fromEntries([
-  ...Object.entries(verses).flatMap(([key, verse]) =>
+interface Props {
+  /** Restrict embedded preview data to URLs referenced on the current page. */
+  usedUrls?: Iterable<string>;
+}
+
+const allowed = Astro.props.usedUrls ? new Set(Astro.props.usedUrls) : null;
+
+const allEntries: [string, string[]][] = [
+  ...Object.entries(verses).flatMap(([key, verse]): [string, string[]][] =>
     verse.translator === 'M. A. S. Abdel Haleem'
       ? [
           [
@@ -17,7 +24,7 @@ const entries = Object.fromEntries([
         ]
       : []
   ),
-  ...Object.values(hadith).map((entry) => [
+  ...Object.values(hadith).map((entry): [string, string[]] => [
     entry.url,
     [
       entry.reference,
@@ -25,7 +32,11 @@ const entries = Object.fromEntries([
       `${entry.translationSource}${'excerpt' in entry && entry.excerpt ? ' · Excerpt' : ''}`,
     ],
   ]),
-]);
+];
+
+const entries = Object.fromEntries(
+  allowed ? allEntries.filter(([url]) => allowed.has(url)) : allEntries
+);
 ---
 
 <div
@@ -67,25 +78,40 @@ const entries = Object.fromEntries([
       data.textContent ?? '{}'
     );
     let timer = 0;
+    let pending: [HTMLAnchorElement, string[]] | undefined;
     let active: HTMLElement | undefined;
     let explicit = false;
+
+    function footnoteText(note: HTMLElement, skipSource?: Element) {
+      let text = '';
+      const walk = (node: Node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          text += node.nodeValue ?? '';
+          return;
+        }
+        if (!(node instanceof Element)) return;
+        if (node === skipSource || node.hasAttribute('data-footnote-backref'))
+          return;
+        for (const child of node.childNodes) walk(child);
+      };
+      walk(note);
+      return text;
+    }
 
     function preview(link: HTMLAnchorElement): string[] | undefined {
       const url = new URL(link.href);
       if (link.hasAttribute('data-footnote-ref')) {
-        const note = document
-          .getElementById(decodeURIComponent(url.hash.slice(1)))
-          ?.cloneNode(true);
-        if (!(note instanceof HTMLElement)) return;
-        note
-          .querySelectorAll('[data-footnote-backref]')
-          .forEach((back) => back.remove());
-        const copy = note.textContent?.trim() ?? '';
-        const sources = note.querySelectorAll('a[href]');
+        const note = document.getElementById(
+          decodeURIComponent(url.hash.slice(1))
+        );
+        if (!note) return;
+        const sources = note.querySelectorAll(
+          'a[href]:not([data-footnote-backref])'
+        );
         if (sources.length === 1) {
-          sources[0].remove();
-          if (!/[\p{L}\p{N}]/u.test(note.textContent ?? '')) return;
+          if (!/[\p{L}\p{N}]/u.test(footnoteText(note, sources[0]))) return;
         }
+        const copy = footnoteText(note).trim();
         return [`Note ${link.textContent?.trim()}`, copy];
       }
       if (
@@ -104,6 +130,7 @@ const entries = Object.fromEntries([
 
     function hide() {
       clearTimeout(timer);
+      pending = undefined;
       if (!explicit && popup?.matches(':popover-open')) popup.hidePopover();
     }
 
@@ -127,6 +154,7 @@ const entries = Object.fromEntries([
     }
 
     const previews = new WeakMap<HTMLAnchorElement, string[]>();
+    const insertions: [HTMLAnchorElement, HTMLButtonElement][] = [];
     document
       .querySelectorAll<HTMLAnchorElement>(
         'a[data-footnote-ref][href], #article-body a[href^="https://quran.com/"], #article-body a[href^="https://sunnah.com/"]'
@@ -152,8 +180,10 @@ const entries = Object.fromEntries([
             button.setAttribute('aria-expanded', 'true');
           }
         });
-        link.after(button);
+        insertions.push([link, button]);
       });
+    // Batch DOM insertions after all queries finish.
+    for (const [link, button] of insertions) link.after(button);
 
     function schedule(event: Event) {
       const link =
@@ -171,7 +201,11 @@ const entries = Object.fromEntries([
       const content = previews.get(link);
       if (!content) return;
       clearTimeout(timer);
-      timer = window.setTimeout(() => show(link, content, false), 400);
+      pending = [link, content];
+      timer = window.setTimeout(() => {
+        pending = undefined;
+        show(link, content, false);
+      }, 400);
     }
 
     function scheduleHide(event: Event) {
@@ -181,6 +215,7 @@ const entries = Object.fromEntries([
           : null;
       if (link && active !== link && popup?.matches(':popover-open')) return;
       clearTimeout(timer);
+      pending = undefined;
       timer = window.setTimeout(hide, 140);
     }
 
@@ -213,7 +248,17 @@ const entries = Object.fromEntries([
     window.addEventListener(
       'scroll',
       () => {
-        if (popup.matches(':popover-open')) hide();
+        if (popup.matches(':popover-open')) {
+          hide();
+        } else if (pending) {
+          // Wait until smooth scroll-into-view settles before opening the preview.
+          const [link, content] = pending;
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            pending = undefined;
+            show(link, content, false);
+          }, 200);
+        }
       },
       { passive: true }
     );

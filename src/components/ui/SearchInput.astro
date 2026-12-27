@@ -1,0 +1,69 @@
+---
+import { IconSearch, IconX } from '@tabler/icons-react';
+import '@/styles/interactions-forms.css';
+---
+
+<div data-slot="input-group" class="group/input-group input-group_div u-h-12">
+  <input
+    data-slot="input-group-control"
+    id="site-search-input"
+    type="search"
+    aria-label="Search articles and resources"
+    placeholder="Search articles and resources"
+    autocomplete="off"
+    enterkeyhint="search"
+    class="input_input input-group_input search-input_inputgroupinput"
+  />
+  <div
+    data-slot="input-group-addon"
+    data-align="inline-start"
+    class="input-group_inputgroupaddonvariants input-group_inline-start"
+    data-search-addon
+  >
+    <IconSearch aria-hidden="true" />
+  </div>
+  <div
+    data-slot="input-group-addon"
+    data-align="inline-end"
+    class="input-group_inputgroupaddonvariants input-group_inline-end"
+    data-search-clear-wrap
+    hidden
+  >
+    <button
+      type="button"
+      data-variant="ghost"
+      data-size="icon-sm"
+      class="control control-ghost control-icon input-group_inputgroupbuttonvariants input-group_icon-sm u-size-11"
+      aria-label="Clear search"
+      data-search-clear
+    >
+      <IconX aria-hidden="true" />
+    </button>
+  </div>
+</div>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#site-search-input');
+  const clearWrap = document.querySelector<HTMLElement>(
+    '[data-search-clear-wrap]'
+  );
+  const clearBtn =
+    document.querySelector<HTMLButtonElement>('[data-search-clear]');
+  const addon = document.querySelector<HTMLElement>('[data-search-addon]');
+
+  if (input && clearWrap && clearBtn) {
+    const sync = () => {
+      clearWrap.hidden = !input.value;
+    };
+    input.addEventListener('input', sync);
+    input.addEventListener('search-sync', sync);
+    addon?.addEventListener('click', () => input.focus());
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      sync();
+      input.focus();
+    });
+    sync();
+  }
+</script>

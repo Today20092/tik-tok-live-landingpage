@@ -101,96 +101,196 @@ import { IconArrowUp, IconList, IconX } from '@tabler/icons-react';
 
   if (article && title && progress && backToTop) {
     const end = document.getElementById('article-resources') ?? article;
-    let pending = false;
+    const dock = backToTop.closest<HTMLElement>('.reading-navigation')!;
+    const summary = contents?.querySelector<HTMLElement>('summary') ?? null;
+    const sections = [
+      ...(contents?.querySelectorAll<HTMLElement>('[data-contents-section]') ??
+        []),
+    ];
+
+    let measurePending = false;
+    let scrollPending = false;
     let desktop = false;
     let mobileOpen = contents?.open ?? false;
-    const update = () => {
-      pending = false;
-      const rootSize = parseFloat(
+
+    // Cached layout geometry — updated only on resize / font load / layout change, never on scroll.
+    let rootSize = 16;
+    let start = 0;
+    let distance = 0;
+    let endBottomDoc = 0;
+    let readingLine = 0;
+    let headingTops: (number | null)[] = [];
+
+    // Last written DOM state — skip redundant writes & style invalidations.
+    let lastHeaderHeight = '';
+    let lastDockSpace = '';
+    let lastProgress = -1;
+    let lastFraction = -1;
+    let lastActive = -2;
+    let lastDockHidden: boolean | null = null;
+    let lastShowContentsHidden: boolean | null = null;
+
+    const updateScroll = () => {
+      scrollPending = false;
+      const scrollY = window.scrollY;
+      const viewH = window.innerHeight;
+      const fraction =
+        distance > 0
+          ? Math.min(1, Math.max(0, (scrollY - start) / distance))
+          : endBottomDoc - scrollY <= viewH
+            ? 1
+            : 0;
+      const pct = Math.round(fraction * 100);
+      if (progress.hidden) progress.hidden = false;
+      if (pct !== lastProgress) {
+        progress.value = pct;
+        lastProgress = pct;
+      }
+      if (rail && fraction !== lastFraction) {
+        rail.style.transform = `scaleY(${fraction})`;
+        lastFraction = fraction;
+      }
+
+      let active = -1;
+      const cutoff = scrollY + readingLine + 1;
+      for (let i = 0; i < headingTops.length; i++) {
+        const top = headingTops[i];
+        if (top !== null && top <= cutoff) active = i;
+      }
+      if (active !== lastActive) {
+        if (lastActive >= 0) {
+          links[lastActive]?.removeAttribute('aria-current');
+          sheetLinks[lastActive]?.removeAttribute('aria-current');
+        }
+        if (active >= 0) {
+          links[active]?.setAttribute('aria-current', 'location');
+          sheetLinks[active]?.setAttribute('aria-current', 'location');
+        }
+        const currentSection = links[active]?.closest('[data-contents-section]');
+        for (const section of sections) {
+          section.classList.toggle('is-active', section === currentSection);
+        }
+        lastActive = active;
+      }
+
+      const dockHidden = scrollY < viewH * 2;
+      const showContentsHidden = desktop || !contents || dockHidden;
+      if (dockHidden !== lastDockHidden) {
+        backToTop.hidden = dockHidden;
+        dock.hidden = dockHidden;
+        lastDockHidden = dockHidden;
+        if (showContents && showContentsHidden !== lastShowContentsHidden) {
+          showContents.hidden = showContentsHidden;
+          lastShowContentsHidden = showContentsHidden;
+        }
+        // Keep focused controls and the page end clear of the dock, even when it wraps.
+        const nextDockSpace = dockHidden
+          ? ''
+          : `${dock.offsetHeight + rootSize * 2.5}px`;
+        if (nextDockSpace !== lastDockSpace) {
+          document.documentElement.style.setProperty(
+            '--reading-dock-space',
+            nextDockSpace
+          );
+          lastDockSpace = nextDockSpace;
+        }
+      } else if (showContents && showContentsHidden !== lastShowContentsHidden) {
+        showContents.hidden = showContentsHidden;
+        lastShowContentsHidden = showContentsHidden;
+        if (!dockHidden) {
+          const nextDockSpace = `${dock.offsetHeight + rootSize * 2.5}px`;
+          if (nextDockSpace !== lastDockSpace) {
+            document.documentElement.style.setProperty(
+              '--reading-dock-space',
+              nextDockSpace
+            );
+            lastDockSpace = nextDockSpace;
+          }
+        }
+      }
+    };
+
+    const measure = () => {
+      measurePending = false;
+      const scrollY = window.scrollY;
+      // Phase 1: batch layout reads before mutating shell / header classes.
+      rootSize = parseFloat(
         getComputedStyle(document.documentElement).fontSize
       );
-      if (shell && siteHeader && page?.parentElement) {
-        shell.classList.toggle(
-          'has-desktop-reader',
-          page.parentElement.getBoundingClientRect().width >= rootSize * 60
-        );
-        shell.style.setProperty(
-          '--article-header-height',
-          `${siteHeader.getBoundingClientRect().height}px`
-        );
-      }
+      const parentWidth = page?.parentElement?.getBoundingClientRect().width;
+      const headerHeight = siteHeader?.getBoundingClientRect().height;
       const nextDesktop = contents
         ? getComputedStyle(contents).position === 'sticky'
         : false;
+
+      // Phase 2: apply shell & contents state changes only when changed.
+      const isDesktopReader =
+        parentWidth !== undefined && parentWidth >= rootSize * 60;
+      if (shell && siteHeader && parentWidth !== undefined) {
+        shell.classList.toggle('has-desktop-reader', isDesktopReader);
+        if (isDesktopReader) {
+          const nextHeaderHeight = `${headerHeight}px`;
+          if (nextHeaderHeight !== lastHeaderHeight) {
+            shell.style.setProperty('--article-header-height', nextHeaderHeight);
+            lastHeaderHeight = nextHeaderHeight;
+          }
+        }
+      }
       if (contents && nextDesktop !== desktop) {
         if (nextDesktop) mobileOpen = contents.open;
         contents.open = nextDesktop || mobileOpen;
-        const summary = contents.querySelector('summary');
         if (summary) summary.tabIndex = nextDesktop ? -1 : 0;
         desktop = nextDesktop;
       }
-      const bounds = article.getBoundingClientRect();
-      const start = bounds.top + window.scrollY;
-      const bottom = end.getBoundingClientRect().bottom;
-      const distance = bottom - bounds.top - window.innerHeight;
-      const fraction =
-        distance > 0
-          ? Math.min(1, Math.max(0, (window.scrollY - start) / distance))
-          : bottom <= window.innerHeight
-            ? 1
-            : 0;
-      progress.hidden = false;
-      progress.value = Math.round(fraction * 100);
-      if (rail) rail.style.transform = `scaleY(${fraction})`;
-      // Use one reading line for both heading clicks and manual scrolling.
-      const readingLine = parseFloat(
-        getComputedStyle(title).scrollMarginBlockStart
-      );
-      let active = -1;
-      headings.forEach((heading, index) => {
-        if (
-          heading &&
-          heading.getClientRects().length &&
-          heading.getBoundingClientRect().top <= readingLine + 1
-        )
-          active = index;
-      });
-      links.forEach((link, index) => {
-        for (const item of [link, sheetLinks[index]]) {
-          if (index === active) item?.setAttribute('aria-current', 'location');
-          else item?.removeAttribute('aria-current');
-        }
-      });
-      const currentSection = links[active]?.closest('[data-contents-section]');
-      contents
-        ?.querySelectorAll('[data-contents-section]')
-        .forEach((section) => {
-          section.classList.toggle('is-active', section === currentSection);
-        });
       page?.classList.add('has-reading-tools');
       progress.classList.toggle('reading-progress--rail', desktop);
-      backToTop.hidden = window.scrollY < window.innerHeight * 2;
-      const dock = backToTop.closest<HTMLElement>('.reading-navigation')!;
-      dock.hidden = backToTop.hidden;
-      // Keep focused controls and the page end clear of the dock, even when it wraps.
-      document.documentElement.style.setProperty(
-        '--reading-dock-space',
-        dock.hidden ? '' : `${dock.offsetHeight + rootSize * 2.5}px`
+
+      // Phase 3: read document positions once for scroll calculations.
+      const bounds = article.getBoundingClientRect();
+      start = bounds.top + scrollY;
+      const bottom = end.getBoundingClientRect().bottom;
+      endBottomDoc = bottom + scrollY;
+      distance = bottom - bounds.top - window.innerHeight;
+      readingLine = parseFloat(getComputedStyle(title).scrollMarginBlockStart);
+      headingTops = headings.map((heading) =>
+        heading && heading.getClientRects().length
+          ? heading.getBoundingClientRect().top + scrollY
+          : null
       );
-      if (showContents)
-        showContents.hidden = desktop || !contents || backToTop.hidden;
+
+      if (lastDockHidden === false) {
+        const nextDockSpace = `${dock.offsetHeight + rootSize * 2.5}px`;
+        if (nextDockSpace !== lastDockSpace) {
+          document.documentElement.style.setProperty(
+            '--reading-dock-space',
+            nextDockSpace
+          );
+          lastDockSpace = nextDockSpace;
+        }
+      }
+
+      updateScroll();
     };
-    const scheduleUpdate = () => {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(update);
+
+    const scheduleMeasure = () => {
+      if (!measurePending) {
+        measurePending = true;
+        requestAnimationFrame(measure);
       }
     };
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    contents?.addEventListener('focusout', scheduleUpdate);
-    new ResizeObserver(scheduleUpdate).observe(document.body);
-    if (siteHeader) new ResizeObserver(scheduleUpdate).observe(siteHeader);
+    const scheduleScroll = () => {
+      if (!scrollPending && !measurePending) {
+        scrollPending = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', scheduleMeasure);
+    contents?.addEventListener('focusout', scheduleScroll);
+    new ResizeObserver(scheduleMeasure).observe(document.body);
+    if (siteHeader) new ResizeObserver(scheduleMeasure).observe(siteHeader);
+    document.fonts?.ready.then(scheduleMeasure);
     backToTop.addEventListener('click', (event) => {
       event.preventDefault();
       title.focus({ preventScroll: true });
@@ -223,6 +323,7 @@ import { IconArrowUp, IconList, IconX } from '@tabler/icons-react';
         showContents?.focus({ preventScroll: true });
       sheet.returnValue = '';
     });
-    update();
+    // Defer initial measurement until after first paint to avoid blocking FCP.
+    scheduleMeasure();
   }
 </script>

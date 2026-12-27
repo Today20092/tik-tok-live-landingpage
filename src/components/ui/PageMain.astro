@@ -1,0 +1,12 @@
+---
+// The <main> of a standard page: site margins, reading width and block padding.
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'main'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<main class:list={['page-section', className]} {...rest}>
+  <div class="page-container">
+    <slot />
+  </div>
+</main>

@@ -32,7 +32,7 @@ assert.ok(
   !homepage.includes('src="https://i.ytimg.com/'),
   'Thumbnails must be optimized locally'
 );
-for (const name of ['ayoub-portrait', 'hqdefault']) {
+for (const name of ['ayoub-portrait', 'mqdefault']) {
   const image = homepage.match(
     new RegExp(`<img\\b[^>]*src="[^"]*/_astro/${name}[._][^"]+\\.webp"[^>]*>`)
   )?.[0];

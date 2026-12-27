@@ -1,31 +1,23 @@
 ---
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
-import SearchInput from '@/components/ui/SearchInput';
+import PageMain from '@/components/ui/PageMain.astro';
+import SearchInput from '@/components/ui/SearchInput.astro';
+import '@/styles/search.css';
 const base = import.meta.env.BASE_URL;
 ---
 
 <HubPage
   title="Search Quran resources | Islam with Ayoub"
-  description="Search Ayoub's Quran articles, reading notes, live session resources, and learning links to find a useful place to begin."
+  description="Search Ayoub's questions about Islam, Quran articles, reading notes and learning links to find a useful place to begin."
   path="search/"
   noindex
 >
-  <Section
-    tag="main"
-    class="page-section"
-    paddingTop="medium"
-    paddingBottom="small"
-    gap="0"
-  >
+  <PageMain class="search-page">
     <div>
       <header class="u-pb-7">
-        <Heading tag="h1" class="page-title">
-          Search the site
-        </Heading>
+        <h1 class="page-title">Search the site</h1>
         <p class="search_p">
-          Find words and phrases in articles and reading resources.
+          Find words and phrases in questions, articles and reading resources.
         </p>
       </header>
       {import.meta.env.DEV ? (
@@ -54,7 +46,7 @@ const base = import.meta.env.BASE_URL;
               bundle-path={`${base}pagefind/`}
               base-url={base}
             ></pagefind-config>
-            <SearchInput client:load />
+            <SearchInput />
             <pagefind-summary></pagefind-summary>
             <pagefind-results></pagefind-results>
           </div>
@@ -138,9 +130,18 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}#books`} class="control control-ghost">
           Books from the live
         </a>
+        <a href={`${base}questions/`} class="control control-outline">
+          See what people ask
+        </a>
+        <a
+          href="mailto:salam@ourjamaah.org?subject=A%20question%20about%20Islam"
+          class="control control-outline"
+        >
+          Email me a question
+        </a>
       </nav>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <style>

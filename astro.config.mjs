@@ -3,13 +3,14 @@ import { URL } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 
+import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
 const excludedFromSitemap = new Set([
   '/search/',
-  '/lumos-preview/',
+  '/design-preview/',
   '/podcast-preview/',
 ]);
 
@@ -22,6 +23,7 @@ export default defineConfig({
     ],
   },
   vite: {
+    plugins: [tailwindcss()],
     server: {
       allowedHosts: ['desktop-ayoub.cuttlefish-coho.ts.net'],
     },

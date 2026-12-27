@@ -3,8 +3,9 @@
 ## Project Context
 
 This is an Astro static landing page for Ayoub's live Quran reading sessions.
-Its purpose is to give viewers a simple, trustworthy link hub for:
+It welcomes people who arrive from TikTok, mostly on phones, and helps them with:
 
+- Joining the live, or following for the next one
 - Reading Quran translations online
 - Ordering free English copies where eligible
 - Finding the physical edition used during live sessions
@@ -23,8 +24,10 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 
 ## Runtime and verification
 
-- Astro 7 static site, React 19 islands, Lumos for Astro (pinned native CSS), Lucide React, and Astro Content Layer collections.
-- Use the pinned pnpm version. Run `pnpm dev`, `pnpm check`, `pnpm lint`, `pnpm build`, and `pnpm preview`; do not create an npm lockfile.
+- Astro 7 static site, React 19 islands, plain CSS with shared tokens plus Tailwind v4 for new components, Tabler icons, GSAP on the homepage, and Astro Content Layer collections.
+- Use the pinned pnpm version. Run `pnpm verify` before a pull request: types, lint, build, content checks and page tests. `pnpm dev` and `pnpm preview` serve the site. Do not create an npm lockfile.
+- Never launch Microsoft Edge: each launch makes a failed Windows sign-in on Ayoub's PC, and ten lock the account. Look at pages through the Browse MCP (Helium). `pnpm test:pages` uses Playwright's own headless browser: `pnpm exec playwright install chromium --only-shell` once per Playwright version.
+- `pnpm check` runs `tsrs` (the Rust port of TypeScript 7.1), which reads `.astro` files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json`. It replaced `astro check` in December 2026 after both found the same 117 planted errors. Keep the `typescript` 6 package: `typescript-eslint` needs it.
 - Before changing Astro configuration, integrations, content APIs, or framework behavior, consult the current official Astro documentation. Astro's docs MCP is the preferred source when available; generated changes still need review and a passing build.
 - For content schemas, import `z` from `astro/zod` and collection utilities from `astro:content`/`astro/loaders`. This keeps schemas aligned with Astro's bundled Zod version.
 - Keep pages server-rendered by default. Use React only for an interactive island and choose the narrowest appropriate `client:*` directive.
@@ -38,7 +41,7 @@ Public assets referenced in code should use `import.meta.env.BASE_URL` or absolu
 - `src/content.config.ts` defines Content Layer collections and validates link content.
 - `src/components/ui/ResourceCard.astro` and `LearningVideos.astro` render resource cards and learning content; `src/styles/home.css` holds the styles the homepage sections share.
 - `src/components/layout/ThemeControl.astro` controls light/dark mode.
-- `src/styles/global.css` imports the Lumos foundation and component styles; shared tokens and patterns live in `src/styles/lumos/`. Keep article prose in `src/styles/typeset.css`.
+- `src/styles/global.css` imports the stylesheets; design values live in `src/styles/tokens.css`. Keep article prose in `src/styles/typeset.css`.
 - `public/robots.txt` and `public/sitemap.xml` support crawlability for audits.
 - `astro.config.mjs` defines the production site URL, Vite plugins, and integrations.
 
@@ -74,13 +77,14 @@ Do not invent contact details. Use the existing public social profiles unless th
 
 ## Styling
 
-Before styling pages or components, changing shared styles, or upgrading Lumos, read [the shared design system](docs/lumos-design-system.md). This project uses a pinned adaptation of Lumos for Astro; follow its local structure and documented overrides when upstream examples differ.
+Before any styling, colour, theme or layout change, read [the design system](docs/design-system.md). Run `pnpm verify` when done.
 
-- Reuse Lumos components and shared site patterns before adding new presentation code.
+- Reuse the shared site patterns before adding new presentation code.
 - Use the shared tokens for color, spacing, typography, reading widths, corners, and controls. Add a named variant when a treatment repeats.
 - Keep component CSS in the components layer. Keep one source of truth for shared styles and show supported variants on the development reference page.
 - Verify changes on all consuming pages in both themes, at narrow widths, with enlarged text, and with keyboard focus.
-- Preserve the quiet, compact resource-hub feel and existing content behavior.
+- Aim for the look the design system describes: an evening scene with large pictures, few words, real depth and smooth motion.
+- Give the means on the spot (the owner's rule, 2026-12-26). When a line invites the visitor to ask, contact, download or buy, put the email link (`salam@ourjamaah.org`), the TikTok link, the file or the shop link right there. Never send them to another page or section to choose again, and label a link by what the tap does ("Email this page", "Watch on TikTok: ...").
 
 ## SEO And Audit Notes
 
@@ -91,7 +95,7 @@ The site has been audited with `squirrel`/squirrelscan. Keep these in mind:
 - Keep `robots.txt` and `sitemap.xml` available at the site root.
 - Cloudflare Pages static hosting should use `pnpm build` with `dist` as the build output directory. Do not add a Worker deploy command such as `npx wrangler versions upload` for this static site.
 - CSP and X-Frame-Options warnings may remain hosting-level limitations unless configured in Cloudflare.
-- The site intentionally stays a single-page landing page. About, contact, and privacy information are compact sections rather than separate pages unless the owner asks otherwise.
+- Contact and privacy information stay compact sections in the footer unless the owner asks for separate pages.
 
 ## Agent skills
 

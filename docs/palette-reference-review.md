@@ -27,7 +27,7 @@ These are adaptations to our existing card roles, not ports of the source themes
 | Scholarly inspired | Scholarly, visual adaptation | `#fbfaf6` / `#335966` | 5.90:1 |
 | Norevia inspired | Norevia, visual adaptation | `#0e1315` / `#6eb4c2` | 6.23:1 |
 
-The minimum includes foreground and secondary text on page, card, hover, hero, and support surfaces, and a conservative bound for black or white geometry at Bold opacity. Main-button text is checked separately against 4.5:1, and focus/control pairs against 3:1. Run `node scripts/check-palettes.mjs`. This is a palette check, not a full accessibility audit.
+The minimum includes foreground and secondary text on page, card, hover, hero, and support surfaces, and a conservative bound for black or white geometry at Bold opacity. Main-button text is checked separately against 4.5:1, and focus/control pairs against 3:1. Run `node scripts/check-contrast.mjs src/styles/tokens.css`. This is a palette check, not a full accessibility audit.
 
 ## Recommendation
 

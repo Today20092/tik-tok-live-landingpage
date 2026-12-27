@@ -2,17 +2,31 @@
 // Companion page for the printed "Getting to Know Islam" pamphlet. The QR code
 // prints go.ayoubabed.xyz/islam, which points here. Content: start/StartContent.mdx.
 import HubPage from '@/layouts/HubPage.astro';
-import Section from '@/components/lumos/Section.astro';
-import Heading from '@/components/lumos/Heading.astro';
+import '@/styles/typeset.css';
+import '@/styles/articles.css';
+import '@/styles/interactions.css';
+import '@/styles/pamphlet.css';
+import PageMain from '@/components/ui/PageMain.astro';
 import ArticleReadingTools from '@/components/article/ArticleReadingTools.astro';
 import ArticleMarginNotes from '@/components/article/ArticleMarginNotes.astro';
 import ArticleContents from '@/components/article/ArticleContents.astro';
 import StartContent, { getHeadings } from '@/components/start/StartContent.mdx';
 import { groupContents } from '@/lib/contents';
 import { getCollection } from 'astro:content';
+import startSource from '@/components/start/StartContent.mdx?raw';
 import { IconArrowDown } from '@tabler/icons-react';
 // The shahada uses the shared Arabic face; articles load it via QuranVerse.
 import '@fontsource/amiri-quran/arabic-400.css';
+
+const previewUrls = [
+  ...new Set(
+    [
+      ...startSource.matchAll(
+        /https:\/\/(?:quran|sunnah)\.com\/[^\s)"'<>?#]+/g
+      ),
+    ].map((match) => match[0].replace(/\/$/, ''))
+  ),
+];
 
 const { contents } = groupContents(getHeadings());
 const videos = (await getCollection('links'))
@@ -21,7 +35,7 @@ const videos = (await getCollection('links'))
 // Most readers finished the pamphlet, so these are next steps, not its topics.
 const jumps = [
   ['read-the-quran', 'Read the Qur’an'],
-  ['questions-people-ask', 'Get a question answered'],
+  ['questions-people-ask', 'Common questions'],
   ['visiting-a-mosque', 'Visit a mosque'],
   ['talk-to-someone', 'Talk to a person'],
 ];
@@ -31,6 +45,7 @@ const jumps = [
   title="Getting to Know Islam | Islam with Ayoub"
   description="Next steps after the printed pamphlet. Read the Qur'an, get common questions answered, visit a mosque, talk to a person, and learn what Muslims believe."
   path="start/"
+  previewUrls={previewUrls}
 >
   <ArticleReadingTools />
   <ArticleMarginNotes />
@@ -39,14 +54,7 @@ const jumps = [
     // correction below, so a linked page opens without one.
     if (location.hash) document.documentElement.style.scrollBehavior = 'auto';
   </script>
-  <Section
-    tag="main"
-    paddingTop="small"
-    paddingBottom="small"
-    gap="0"
-    data-pagefind-body=""
-    class="page-section article-reader"
-  >
+  <PageMain data-pagefind-body="" class="article-reader">
     <div class="article-page article-page--reader has-contents start-page">
       <header class="article-page_header start-hero">
         <img
@@ -57,17 +65,16 @@ const jumps = [
           alt=""
         />
         <span class="start-hero_rule" aria-hidden="true"></span>
-        <Heading
-          tag="h1"
+        <h1
           id="article-top"
           tabindex="-1"
           data-pagefind-meta="title"
           class="page-title start-hero_title"
         >
           Getting to Know Islam
-        </Heading>
+        </h1>
         <p class="start-hero_lede">
-          Finished the pamphlet? Here is what you can do next.
+          Welcome, whether you just arrived or finished the pamphlet.
         </p>
         <nav aria-label="Jump to a section">
           <ul class="start-hero_jumps">
@@ -95,7 +102,7 @@ const jumps = [
         </article>
       </div>
     </div>
-  </Section>
+  </PageMain>
 </HubPage>
 
 <script>

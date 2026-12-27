@@ -2,7 +2,7 @@
 
 ## Implementation update
 
-The selected Scholarly inspired palette now supersedes the green light-theme colors below: warm ivory `#fbfaf6`, ink `#161918`, secondary text `#45433e`, and blue-teal primary `#335966`. Lattice repeats at 96px by default; the development rosette option repeats at 112px. `node scripts/check-palettes.mjs` verifies a conservative minimum text contrast of 5.90:1, including the strongest available pattern setting. Primary text passes 4.5:1 and tested focus/control pairs pass 3:1. Earlier measurements remain as historical records.
+The selected Scholarly inspired palette now supersedes the green light-theme colors below: warm ivory `#fbfaf6`, ink `#161918`, secondary text `#45433e`, and blue-teal primary `#335966`. Lattice repeats at 96px by default; the development rosette option repeats at 112px. `node scripts/check-contrast.mjs src/styles/tokens.css` verifies a conservative minimum text contrast of 5.90:1, including the strongest available pattern setting. Primary text passes 4.5:1 and tested focus/control pairs pass 3:1. Earlier measurements remain as historical records.
 
 All recommendations below were applied on September 11, 2026. The original review is retained as the before-state record.
 

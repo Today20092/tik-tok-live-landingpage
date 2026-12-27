@@ -1,0 +1,12 @@
+[Unit]
+Description=Tell the Islam with Ayoub site when Ayoub is live on TikTok
+
+[Service]
+ExecStart=%h/.local/bin/tiktok-live https://islam.ayoubabed.xyz/api/live %h/.config/tiktok-live/header
+Restart=always
+RestartSec=30
+NoNewPrivileges=yes
+MemoryMax=32M
+
+[Install]
+WantedBy=default.target

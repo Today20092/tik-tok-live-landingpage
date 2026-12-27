@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { IconArrowUpRight, IconPlayerPlay } from '@tabler/icons-react';
 import type { CollectionEntry } from 'astro:content';
+import '@/styles/hub.css';
 interface Props {
   videos: CollectionEntry<'links'>['data'][];
   /** inline: quiet list rows for article pages; default: hub cards. */
@@ -59,7 +60,7 @@ const orderedVideos = videos.toSorted((a, b) => order(a) - order(b));
               <a href={link.url}>
                 {title}
                 <IconArrowUpRight size={16} aria-hidden="true" />
-                <span class="sr-only"> (YouTube playlist)</span>
+                <span class="visually-hidden"> (YouTube playlist)</span>
               </a>
             </h3>
             <p class="learning-videos_byline">
