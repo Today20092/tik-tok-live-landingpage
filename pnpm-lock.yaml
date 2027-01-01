@@ -21,8 +21,8 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/amiri-quran':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@tabler/icons-react':
         specifier: ^3.61.0
         version: 3.61.0(react@19.3.1)
@@ -701,8 +701,8 @@ packages:
   '@fontsource-variable/source-serif-4@5.3.2':
     resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
 
-  '@fontsource/amiri-quran@5.3.1':
-    resolution: {integrity: sha512-BxhTsQ1wxULIwkAxC4wNXV3jTrn5nCaB7NSKEDC/LE+YuSGlXtlqPRRgpfNPx0Vfc2rWQFeyXZayzJUR/pX06A==}
+  '@fontsource/amiri-quran@6.0.0':
+    resolution: {integrity: sha512-jl4V7+Li14qjMR93jhYo2q1o1t+S9T7ywW/7Fs5CxWhZRAOJhdUvbFRhnICtlxk8SmZlnm6trXbXOE1hbe2/RA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3906,7 +3906,7 @@ snapshots:
 
   '@fontsource-variable/source-serif-4@5.3.2': {}
 
-  '@fontsource/amiri-quran@5.3.1': {}
+  '@fontsource/amiri-quran@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
