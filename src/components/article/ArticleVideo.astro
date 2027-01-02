@@ -1,14 +1,19 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { IconPlayerPlay } from '@tabler/icons-react';
 import '@/styles/hub.css';
 
 interface Props {
   videoId: string;
+  thumbnail?: ImageMetadata;
   title: string;
   channel: string;
 }
-const { videoId, title, channel } = Astro.props;
+const { videoId, title, channel, thumbnail } = Astro.props;
+const source = thumbnail
+  ? { src: thumbnail }
+  : { src: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`, width: 480, height: 360 };
 const href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
 ---
 
@@ -19,10 +24,8 @@ const href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
     aria-label={`Watch ${title} on YouTube`}
   >
     <Image
-      src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+      {...source}
       alt=""
-      width={480}
-      height={360}
       widths={[320, 480]}
       sizes="(max-width: 480px) 90vw, 480px"
       loading="lazy"
