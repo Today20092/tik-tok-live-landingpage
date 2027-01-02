@@ -121,7 +121,7 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
         return (
           <li class:list={{ 'ranking_item--top': ranked && index < 3 }}>
             <details id={row.id}>
-              <summary>
+              <summary class="row-feedback">
                 {ranked && (
                   <span class="ranking_place" aria-hidden="true">
                     {index + 1}
@@ -338,6 +338,8 @@ const badge = 'h-auto text-sm font-normal whitespace-normal';
       column-gap: var(--space-3);
       align-items: start;
       padding-block: var(--space-4);
+      margin-inline: calc(-1 * var(--space-2));
+      padding-inline: var(--space-2);
       cursor: pointer;
       list-style: none;
     }

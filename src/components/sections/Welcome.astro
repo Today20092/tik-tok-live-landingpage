@@ -49,15 +49,15 @@ const base = import.meta.env.BASE_URL;
     </p>
     <LiveStatus />
     <nav class="home-quick-links" aria-label="Quick access">
-      <a href="#live-quran">
+      <a class="row-feedback" href="#live-quran">
         <IconBook2 size={28} stroke={1.5} aria-hidden="true" />
         Which Quran is this?
       </a>
-      <a href="#questions">
+      <a class="row-feedback" href="#questions">
         <IconMessageQuestion size={28} stroke={1.5} aria-hidden="true" />
         Common questions
       </a>
-      <a href={`${base}start/`}>
+      <a class="row-feedback" href={`${base}start/`}>
         <IconCompass size={28} stroke={1.5} aria-hidden="true" />
         New to Islam
       </a>
@@ -186,15 +186,13 @@ const base = import.meta.env.BASE_URL;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
-    .home-quick-links a + a {
-      border-left: 1px solid var(--border);
-    }
-    .home-quick-links a:first-child {
-      padding-left: 0;
-    }
-    .home-quick-links a:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .home-quick-links :global(svg) {
+        transition: translate var(--hover-duration) var(--ease-settle);
+      }
+      .home-quick-links a:is(:hover, :focus-visible) :global(svg) {
+        translate: 0 -2px;
+      }
     }
     .home-quick-links :global(svg) {
       color: var(--lamp);
@@ -214,12 +212,6 @@ const base = import.meta.env.BASE_URL;
       }
       .home-quick-links {
         grid-template-columns: minmax(0, 1fr);
-      }
-      .home-quick-links a + a {
-        border-left: 0;
-      }
-      .home-quick-links a {
-        padding-left: 0;
       }
     }
     @media (width >= 48rem) {

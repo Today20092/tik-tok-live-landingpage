@@ -1,3 +1,23 @@
+.row-feedback {
+  --row-highlight: color-mix(in oklab, var(--primary) 9%, transparent);
+  border-radius: var(--radius-small);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color var(--hover-duration) var(--ease-settle);
+  }
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--row-highlight);
+    }
+  }
+  &:focus-visible {
+    background-color: var(--row-highlight);
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--primary) 16%, transparent);
+    transition-duration: 0s;
+  }
+}
+
 .page-width {
   width: 100%;
   max-width: var(--max-width-main);

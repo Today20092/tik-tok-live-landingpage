@@ -155,7 +155,7 @@ const paidEditions = [
   <div class="shops">
     {shops.map(({ book, sellers }) => (
       <details class="shop-list">
-        <summary>
+        <summary class="row-feedback">
           <IconShoppingBag size={20} stroke={1.5} aria-hidden="true" />
           <span>Where to buy {book}</span>
           <IconChevronDown size={18} aria-hidden="true" />
@@ -168,7 +168,7 @@ const paidEditions = [
       </details>
     ))}
     <details class="shop-list shop-list--editions">
-      <summary>
+      <summary class="row-feedback">
         <IconBooks size={20} stroke={1.5} aria-hidden="true" />
         <span>Other Quran editions to buy</span>
         <IconChevronDown size={18} aria-hidden="true" />
@@ -353,11 +353,6 @@ const paidEditions = [
     }
     .shop-list[open] summary :global(svg:last-child) {
       rotate: 180deg;
-    }
-    @media (hover: hover) {
-      .shop-list summary:hover {
-        background: var(--accent);
-      }
     }
     .shop-list > ul {
       margin: 0;
